@@ -19,3 +19,19 @@ From "Pending":
 
 From "Next steps":
 None planned for the SEO work. The unrelated items under Pending are the only open work.
+
+## 11/11/2026 — trimmed from STATUS.md
+
+From "Current state":
+- **Daily ingest fails from GitHub Actions.** Since about 09/10 runners get `UND_ERR_CONNECT_TIMEOUT` to data.gov.in, while a request from India worked on 13/10; the network cause is unconfirmed. A manual `npm run ingest` from the owner's PC on 13/10 saved 6,435 rows (data now 13/10). The 25/09–12/10 gap stays.
+- Brief for `/` is drafted at `seo/briefs/home.md`, awaiting owner approval.
+- Search Console (13/10): 3 of 8 pages indexed; 5 "Discovered - currently not indexed". No conflict with shrinivasn.com (all canonicals self-referencing).
+
+From "Pending":
+- Owner: Request indexing in Search Console for the 5 previously uncrawled pages and the new posts after deployment.
+- Remaining SEO work: owner approval for `seo/briefs/home.md`; per-state live-data pages; older-page and playground briefs.
+
+From "Next up (start here)":
+1. Decide how the daily ingest runs from India (self-hosted runner or other); until then run `npm run ingest` in `backend/` by hand.
+2. Re-export Search Console Performance ~27/10 into `seo/data/` and compare with `seo/data/perf-2026-10-13/`.
+3. Monitor indexing of the new posts in Search Console; prepare the planned per-state live-data pages after the home brief decision.
