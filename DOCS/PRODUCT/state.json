@@ -181,7 +181,12 @@
     }
   },
   "approvals": {
-    "plan": null,
+    "plan": {
+      "hash": "c0658a4e54b728bbbd5cc15191693f0419610aad46b8ce294cc4201731d2aef0",
+      "at": "2026-11-27T17:20:33.804Z",
+      "by": "owner",
+      "words": "ok go with your recommended properly \"go ahead\""
+    },
     "design": null,
     "result": null
   },
@@ -191,5 +196,10 @@
     "start": "652c5398f6ba096be1d0f2362cb85e50721b5de2",
     "at": "2026-11-27T16:53:29.096Z",
     "plan_at_start": "59bcdbefd6e5adad82a27ad8a5df03809c40af2429b98485dacfe1162797d276"
+  },
+  "journeys": {
+    "J1": "Daily Mandi Price Ingestion",
+    "J2": "Query Supported States, Commodities & Markets",
+    "J3": "Query Latest Prices & Price History"
   }
 }

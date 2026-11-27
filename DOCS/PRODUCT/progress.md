@@ -43,6 +43,7 @@
 - 2026-11-27 Specify: QA checks and fix-reproduction tests completed (`backend/test/{helpers,ingest,api,quality}.test.js`); `usage-report` returned 0 because Antigravity subagent session logs are not in Claude session logs, so QA token count is logged as `not reported`.
 - 2026-11-27 Specify: Combined `plan-review` (`product`, `security`, `reliability`, `owner` at `594eb9f0f93d`) logged 1 `blocker` (`owner` — unresolved `J1` Indian-IP execution path), 5 `major`, and 1 `minor` finding in `reviews.md`; `usage-report` not applicable for Antigravity subagent (`not reported`).
 - 2026-11-27 lock J1-1, J1-F1, J1-F2, J1-F3, J2-1, J2-F1, J2-F2, J3-1, J3-F1, J3-F2, base/skeleton, base/secrets, base/dependencies, base/errors-visible, base/config-checked, base/data-restore, base/rollback, http-api/contract, http-api/input-validation, http-api/repeat-safe, http-api/health, data-pipeline/rerun-safe, data-pipeline/crash-resume, data-pipeline/upstream-change, data-pipeline/backfill, data-pipeline/freshness-alert, data-pipeline/copy-run: specify: address plan-review findings with Mumbai bom1 relay, order(id) 50k pagination, sanitized 500s, trust proxy, and ingest hardening
+- 2026-11-27 Specify: Declined 4 outside-service live checks via `wf na` (`J1/live/data-gov-in-api`, `J1/live/supabase-database`, `J2/live/supabase-database`, `J3/live/supabase-database`) per owner words; combined `re-review` at `c0658a4e54b7` closed all 7 prior findings and passed all 4 lenses (`not reported` tokens in Antigravity logs); owner approved plan (`wf approve plan`).
 
 ## Problems
 
@@ -54,4 +55,5 @@
 | Date | Stage | Role | Effort | How started | Tokens | Minutes |
 |---|---|---|---|---|---|---|
 | 2026-11-27 | specify | qa | standard | subagent (self) | not reported | 7 |
+| 2026-11-27 | specify | reviewer | standard | subagent (self) | not reported | 2 |
 | 2026-11-27 | specify | reviewer | standard | subagent (self) | not reported | 2 |
