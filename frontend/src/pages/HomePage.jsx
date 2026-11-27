@@ -177,16 +177,44 @@ export default function HomePage() {
         {latestIngestTime && (
           <div style={{
             padding: '0.75rem 1.25rem',
-            borderTop: '1px solid var(--border-subtle)',
-            color: 'var(--text-muted)',
-            fontSize: '0.78rem',
+            borderTop: isStale
+              ? '1px solid rgba(232, 196, 104, 0.28)'
+              : '1px solid rgba(74, 222, 128, 0.25)',
+            background: isStale
+              ? 'rgba(232, 196, 104, 0.08)'
+              : 'rgba(74, 222, 128, 0.08)',
+            color: 'var(--text-secondary)',
+            fontSize: '0.8rem',
             display: 'flex',
-            alignItems: 'flex-start',
-            gap: '0.4rem',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '0.6rem',
             flexWrap: 'wrap'
           }}>
-            <Clock size={12} style={{ flexShrink: 0, marginTop: '0.15rem' }} />
-            <span style={{ minWidth: 0, wordBreak: 'break-word' }}>Ingested {latestIngestTime} IST{recordCount != null ? ` · ${recordCount} records returned for ${selectedState}` : ''}</span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', minWidth: 0 }}>
+              <Clock size={13} color={isStale ? 'var(--status-warn)' : 'var(--status-online)'} style={{ flexShrink: 0 }} />
+              <span style={{ minWidth: 0, wordBreak: 'break-word' }}>
+                Ingested <strong style={{ color: 'var(--text-primary)', fontWeight: 600 }}>{latestIngestTime} IST</strong>
+                {recordCount != null ? ` · ${recordCount} records returned for ${selectedState}` : ''}
+              </span>
+            </div>
+            {newestArrival && (
+              <span style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.35rem',
+                padding: '0.2rem 0.55rem',
+                borderRadius: '9999px',
+                fontSize: '0.74rem',
+                fontWeight: 600,
+                background: isStale ? 'rgba(232, 196, 104, 0.16)' : 'rgba(74, 222, 128, 0.14)',
+                border: `1px solid ${isStale ? 'rgba(232, 196, 104, 0.4)' : 'rgba(74, 222, 128, 0.35)'}`,
+                color: isStale ? 'var(--status-warn)' : 'var(--status-online)'
+              }}>
+                {isStale ? <AlertCircle size={12} /> : <CheckCircle2 size={12} />}
+                {isStale ? `Latest ${formatArrivalDate(newestArrival)}` : `Current · ${formatArrivalDate(newestArrival)}`}
+              </span>
+            )}
           </div>
         )}
       </div>
