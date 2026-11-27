@@ -1,0 +1,49 @@
+{
+  "manifest_version": 1,
+  "slug": "mandi",
+  "name": "Mandi Price API",
+  "one_liner": "Free, keyless API for daily wholesale crop prices across India, from data.gov.in.",
+  "category": "Government",
+  "repo": "https://github.com/shrinivas-sn/mandi-api",
+  "source": {
+    "name": "Agmarknet / Open Government Data (OGD) Platform India (data.gov.in)",
+    "url": "https://data.gov.in",
+    "license": "Government Open Data License - India (GODL)"
+  },
+  "not_provided": [
+    "states outside Maharashtra, Uttar Pradesh, Punjab, Madhya Pradesh, and Karnataka",
+    "live intraday auction ticks"
+  ],
+  "stack": {
+    "runtime": "node>=22",
+    "backend": "express, supabase",
+    "frontend": "react+vite, prerendered"
+  },
+  "deploy": {
+    "portal_url": "https://mandi-api.vercel.app",
+    "api_base_url": "https://mandi-api.onrender.com",
+    "health_path": "/health",
+    "warmup_path": "/health"
+  },
+  "routes": [
+    { "path": "/", "base": "portal", "kind": "page" },
+    { "path": "/playground", "base": "portal", "kind": "page" },
+    { "path": "/docs", "base": "portal", "kind": "page" },
+    { "path": "/status", "base": "portal", "kind": "page" },
+    { "path": "/v1/states", "base": "api", "kind": "api" },
+    { "path": "/v1/commodities?state=Maharashtra", "base": "api", "kind": "api" },
+    { "path": "/v1/markets?state=Maharashtra", "base": "api", "kind": "api" },
+    { "path": "/v1/prices?state=Maharashtra&commodity=Onion", "base": "api", "kind": "api" },
+    { "path": "/v1/prices/history?state=Maharashtra&commodity=Onion", "base": "api", "kind": "api" },
+    { "path": "/health", "base": "api", "kind": "api" }
+  ],
+  "submission": {
+    "terms": ["mandi", "agmarknet", "wholesale crop prices", "agricultural market prices India"],
+    "targets": [
+      {
+        "repo": "public-apis/public-apis",
+        "pr": 6789
+      }
+    ]
+  }
+}

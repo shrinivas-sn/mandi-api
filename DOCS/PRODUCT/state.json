@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "size": "small",
+  "size_reason": "bug fix on existing mandi-api ingestion and backend endpoints",
+  "profiles": [
+    "base",
+    "http-api",
+    "data-pipeline"
+  ],
+  "skips": {
+    "design": "no visual changes in this backend and ingestion fix"
+  },
+  "na": {},
+  "locks": {
+    "J1-1": {
+      "sha256": "46b44de03177c01e82bcb55b141afa7cbb5e2ac0de06888d040baffde4eec45b",
+      "at": "2026-11-27T17:04:17.110Z",
+      "reason": "specify: fix J1-1 state trim assertion and lock all QA checks",
+      "count": 2
+    },
+    "J1-F1": {
+      "sha256": "0f26db6ec3068a0e38a710b4222b7c5560a07dbc025f67b44bd8b20d56b1a337",
+      "at": "2026-11-27T17:04:17.110Z",
+      "reason": "specify: fix J1-1 state trim assertion and lock all QA checks",
+      "count": 2
+    },
+    "J1-F2": {
+      "sha256": "4f2d91b8f1e16fd237aa5f2faa64c51df5eaf36b271b9d9f8150ded668f611bd",
+      "at": "2026-11-27T17:04:17.110Z",
+      "reason": "specify: fix J1-1 state trim assertion and lock all QA checks",
+      "count": 2
+    },
+    "J1-F3": {
+      "sha256": "120728e86e00fa1bf6b572e62cd8a7ff50563f43933cfca2253061d9af1649f7",
+      "at": "2026-11-27T17:04:17.110Z",
+      "reason": "specify: fix J1-1 state trim assertion and lock all QA checks",
+      "count": 2
+    },
+    "J2-1": {
+      "sha256": "64c6f7d10f882b5dfea6817ba3c2c0088160dee8db1842f3b8f94106fa907e33",
+      "at": "2026-11-27T17:04:17.110Z",
+      "reason": "specify: fix J1-1 state trim assertion and lock all QA checks",
+      "count": 2
+    },
+    "J2-F1": {
+      "sha256": "86ce19749daabcf87d5f703d2df79a78c82b599415d583f6f7f0e0a4813c614a",
+      "at": "2026-11-27T17:04:17.110Z",
+      "reason": "specify: fix J1-1 state trim assertion and lock all QA checks",
+      "count": 2
+    },
+    "J2-F2": {
+      "sha256": "18bf5a23ea0e1c8bdbd0a1bd32fd918fe1b0881fef8ed2d7080db92a50ba94aa",
+      "at": "2026-11-27T17:04:17.110Z",
+      "reason": "specify: fix J1-1 state trim assertion and lock all QA checks",
+      "count": 2
+    },
+    "J3-1": {
+      "sha256": "e2456ac93d4c846ca2fc01c131d0e781a782ac23c93ce19e44b85121e93e6efd",
+      "at": "2026-11-27T17:04:17.110Z",
+      "reason": "specify: fix J1-1 state trim assertion and lock all QA checks",
+      "count": 2
+    },
+    "J3-F1": {
+      "sha256": "36482622fe11308cb715d248498347162ded59f8ccc23027f63ca399e5a4c053",
+      "at": "2026-11-27T17:04:17.110Z",
+      "reason": "specify: fix J1-1 state trim assertion and lock all QA checks",
+      "count": 2
+    },
+    "J3-F2": {
+      "sha256": "3e7bc0de0749feafa3950f49505c0d577fe084294fd3b33544a03eb6b7b82bc0",
+      "at": "2026-11-27T17:04:17.110Z",
+      "reason": "specify: fix J1-1 state trim assertion and lock all QA checks",
+      "count": 2
+    },
+    "base/skeleton": {
+      "sha256": "e2d3a9c5453807828a5ce0d53fd7109d545666efce680dbcec371beb61abc19b",
+      "at": "2026-11-27T17:04:17.110Z",
+      "reason": "specify: fix J1-1 state trim assertion and lock all QA checks",
+      "count": 2
+    },
+    "base/secrets": {
+      "sha256": "c04b8643da3e4f646827c5747d33694370609156b57a68cc95152f65cfcadfea",
+      "at": "2026-11-27T17:04:17.110Z",
+      "reason": "specify: fix J1-1 state trim assertion and lock all QA checks",
+      "count": 2
+    },
+    "base/dependencies": {
+      "sha256": "04547c19353e0e5b11f5cfe481210972113acac170dd7a62f52dd807b066f412",
+      "at": "2026-11-27T17:04:17.110Z",
+      "reason": "specify: fix J1-1 state trim assertion and lock all QA checks",
+      "count": 2
+    },
+    "base/errors-visible": {
+      "sha256": "df5eef0bd530fc4da8bbb50e41ddf2f72fc129889fee81e3d8f31dffa5746c7a",
+      "at": "2026-11-27T17:04:17.110Z",
+      "reason": "specify: fix J1-1 state trim assertion and lock all QA checks",
+      "count": 2
+    },
+    "base/config-checked": {
+      "sha256": "0d41fdfc4bb6d810164940a310a4e7eeeae8f68199799fa8859f0dd5a9f19bc6",
+      "at": "2026-11-27T17:04:17.110Z",
+      "reason": "specify: fix J1-1 state trim assertion and lock all QA checks",
+      "count": 2
+    },
+    "base/data-restore": {
+      "sha256": "296bebec7a4c11fa2bd30c8523a97f11b3e5903217d2119d5f1e835e57462b0a",
+      "at": "2026-11-27T17:04:17.110Z",
+      "reason": "specify: fix J1-1 state trim assertion and lock all QA checks",
+      "count": 2
+    },
+    "base/rollback": {
+      "sha256": "7ad6db4b5f3dbe70097b9b107ca1014860d769c5f91ed1c90cb91ea5af98893d",
+      "at": "2026-11-27T17:04:17.110Z",
+      "reason": "specify: fix J1-1 state trim assertion and lock all QA checks",
+      "count": 2
+    },
+    "http-api/contract": {
+      "sha256": "35fe6af89253c811285d961484fca2f635f27f28b83225ae58dd7d99ffcb7914",
+      "at": "2026-11-27T17:04:17.110Z",
+      "reason": "specify: fix J1-1 state trim assertion and lock all QA checks",
+      "count": 2
+    },
+    "http-api/input-validation": {
+      "sha256": "6dfb544915b0a772c99c43d1b8a2971a8a77a0912e6b7e9cf9fcc7e79ce6d2ee",
+      "at": "2026-11-27T17:04:17.110Z",
+      "reason": "specify: fix J1-1 state trim assertion and lock all QA checks",
+      "count": 2
+    },
+    "http-api/repeat-safe": {
+      "sha256": "009790192529274bc566de21d83c6f21f2761fa76bd498326a4455ec2f309784",
+      "at": "2026-11-27T17:04:17.110Z",
+      "reason": "specify: fix J1-1 state trim assertion and lock all QA checks",
+      "count": 2
+    },
+    "http-api/health": {
+      "sha256": "83aa0680314cd4ecf925270c4399c72ef94befdd08ec4ca337ca1f3e28b95ad8",
+      "at": "2026-11-27T17:04:17.110Z",
+      "reason": "specify: fix J1-1 state trim assertion and lock all QA checks",
+      "count": 2
+    },
+    "data-pipeline/rerun-safe": {
+      "sha256": "b640ceff972313a6713a4a38762a2cfa364dda4dc225a4d5c947df888ac203db",
+      "at": "2026-11-27T17:04:17.110Z",
+      "reason": "specify: fix J1-1 state trim assertion and lock all QA checks",
+      "count": 2
+    },
+    "data-pipeline/crash-resume": {
+      "sha256": "e7399ace4149121d25a5b7d0b60ca089000a861b2f7fbffbf2210d21bd0659b7",
+      "at": "2026-11-27T17:04:17.110Z",
+      "reason": "specify: fix J1-1 state trim assertion and lock all QA checks",
+      "count": 2
+    },
+    "data-pipeline/upstream-change": {
+      "sha256": "eb1a9460d90f673cb25ad96877b72a5b9fd12561ff1a6c06b37b79652114edc6",
+      "at": "2026-11-27T17:04:17.110Z",
+      "reason": "specify: fix J1-1 state trim assertion and lock all QA checks",
+      "count": 2
+    },
+    "data-pipeline/backfill": {
+      "sha256": "5905f578ff80d4345ba9b0f9ca8ef291b276b67ea9e2f8c15a0e5a0082f2d194",
+      "at": "2026-11-27T17:04:17.110Z",
+      "reason": "specify: fix J1-1 state trim assertion and lock all QA checks",
+      "count": 2
+    },
+    "data-pipeline/freshness-alert": {
+      "sha256": "7e7fa80ac1d44532250f9470996897660779a0b0cf47d633540c0ea60a26362e",
+      "at": "2026-11-27T17:04:17.110Z",
+      "reason": "specify: fix J1-1 state trim assertion and lock all QA checks",
+      "count": 2
+    },
+    "data-pipeline/copy-run": {
+      "sha256": "a0c649e517522b9bade62f16f8a8fdf5d1f8a90a2c9600b7ee90a2a49321779a",
+      "at": "2026-11-27T17:04:17.110Z",
+      "reason": "specify: fix J1-1 state trim assertion and lock all QA checks",
+      "count": 2
+    }
+  },
+  "approvals": {
+    "plan": null,
+    "design": null,
+    "result": null
+  },
+  "job": {
+    "kind": "fix",
+    "reason": "fix daily ingestion failing on CI and backend 1000-row truncation bugs",
+    "start": "652c5398f6ba096be1d0f2362cb85e50721b5de2",
+    "at": "2026-11-27T16:53:29.096Z",
+    "plan_at_start": "59bcdbefd6e5adad82a27ad8a5df03809c40af2429b98485dacfe1162797d276"
+  }
+}

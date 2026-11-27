@@ -1,0 +1,482 @@
+{
+  "version": 1,
+  "checks": [
+    {
+      "id": "J1-1",
+      "kind": "journey",
+      "journey": "J1",
+      "says": "WHEN daily ingestion fetches paginated records for all 5 supported states, trims string fields, converts DD/MM/YYYY arrival dates, and deduplicates THEN every state saves clean records into mandi_prices without trailing-space duplicates",
+      "run": "node --test --test-name-pattern=\"J1-1:\" backend/test/ingest.test.js",
+      "files": [
+        "backend/test/ingest.test.js",
+        "backend/test/helpers.js"
+      ],
+      "covers": [
+        "backend/scripts/ingest.js",
+        "backend/scripts/states.config.js"
+      ],
+      "release": "v1",
+      "angles": [
+        "before-after",
+        "data-life",
+        "user-told"
+      ]
+    },
+    {
+      "id": "J1-F1",
+      "kind": "failure",
+      "journey": "J1",
+      "depends": "data.gov.in API",
+      "says": "WHEN data.gov.in hangs, times out, or returns HTTP errors across retries THEN fetch uses AbortSignal.timeout instead of hanging, logs the root cause, and the run exits 1",
+      "run": "node --test --test-name-pattern=\"J1-F1:\" backend/test/ingest.test.js",
+      "files": [
+        "backend/test/ingest.test.js",
+        "backend/test/helpers.js"
+      ],
+      "covers": [
+        "backend/scripts/ingest.js"
+      ],
+      "release": "v1",
+      "angles": [
+        "outside-fails",
+        "owner-sees"
+      ]
+    },
+    {
+      "id": "J1-F2",
+      "kind": "failure",
+      "journey": "J1",
+      "depends": "data.gov.in API",
+      "says": "WHEN data.gov.in sends malformed non-DD/MM/YYYY arrival dates or empty state records THEN invalid dates are dropped before upsert and zero-saved runs exit 1 with a warning",
+      "run": "node --test --test-name-pattern=\"J1-F2:\" backend/test/ingest.test.js",
+      "files": [
+        "backend/test/ingest.test.js",
+        "backend/test/helpers.js"
+      ],
+      "covers": [
+        "backend/scripts/ingest.js"
+      ],
+      "release": "v1",
+      "angles": [
+        "hostile-input",
+        "outside-fails"
+      ]
+    },
+    {
+      "id": "J1-F3",
+      "kind": "failure",
+      "journey": "J1",
+      "depends": "Supabase database",
+      "says": "WHEN Supabase rejects an upsert or reports mandi_prices missing (PGRST205) THEN ingestion logs the actionable database error and exits 1",
+      "run": "node --test --test-name-pattern=\"J1-F3:\" backend/test/ingest.test.js",
+      "files": [
+        "backend/test/ingest.test.js",
+        "backend/test/helpers.js"
+      ],
+      "covers": [
+        "backend/scripts/ingest.js",
+        "backend/src/db.js"
+      ],
+      "release": "v1",
+      "angles": [
+        "outside-fails",
+        "owner-sees"
+      ]
+    },
+    {
+      "id": "J2-1",
+      "kind": "journey",
+      "journey": "J2",
+      "says": "WHEN a caller requests /v1/states, /v1/commodities, or /v1/markets?state=... even beyond 1,000 database rows THEN all supported states, complete distinct commodities, and sorted markets with districts are returned",
+      "run": "node --test --test-name-pattern=\"J2-1:\" backend/test/api.test.js",
+      "files": [
+        "backend/test/api.test.js",
+        "backend/test/helpers.js"
+      ],
+      "covers": [
+        "backend/src/index.js",
+        "backend/src/controllers/states.js",
+        "backend/src/controllers/commodities.js",
+        "backend/src/controllers/markets.js",
+        "backend/src/validators.js"
+      ],
+      "release": "v1",
+      "angles": [
+        "before-after",
+        "twice-or-together",
+        "user-told"
+      ]
+    },
+    {
+      "id": "J2-F1",
+      "kind": "failure",
+      "journey": "J2",
+      "depends": "Supabase database",
+      "says": "WHEN Supabase returns a query error on /v1/commodities or /v1/markets THEN the API responds with HTTP 500 JSON error instead of silently returning 200 []",
+      "run": "node --test --test-name-pattern=\"J2-F1:\" backend/test/api.test.js",
+      "files": [
+        "backend/test/api.test.js",
+        "backend/test/helpers.js"
+      ],
+      "covers": [
+        "backend/src/index.js",
+        "backend/src/controllers/commodities.js",
+        "backend/src/controllers/markets.js",
+        "backend/src/validators.js"
+      ],
+      "release": "v1",
+      "angles": [
+        "outside-fails",
+        "owner-sees"
+      ]
+    },
+    {
+      "id": "J2-F2",
+      "kind": "failure",
+      "journey": "J2",
+      "depends": "Supabase database",
+      "says": "WHEN a caller omits state on /v1/markets or passes an unknown state to /v1/commodities or /v1/markets THEN the API returns 400 MISSING_PARAM or 404 INVALID_STATE",
+      "run": "node --test --test-name-pattern=\"J2-F2:\" backend/test/api.test.js",
+      "files": [
+        "backend/test/api.test.js",
+        "backend/test/helpers.js"
+      ],
+      "covers": [
+        "backend/src/index.js",
+        "backend/src/controllers/commodities.js",
+        "backend/src/controllers/markets.js",
+        "backend/src/validators.js"
+      ],
+      "release": "v1",
+      "angles": [
+        "hostile-input",
+        "user-told"
+      ]
+    },
+    {
+      "id": "J3-1",
+      "kind": "journey",
+      "journey": "J3",
+      "says": "WHEN a caller queries /v1/prices or /v1/prices/history including series exceeding 1,000 rows THEN /v1/prices returns up to 200 sorted rows and /v1/prices/history returns complete daily averages or market series with latest_fetched_at",
+      "run": "node --test --test-name-pattern=\"J3-1:\" backend/test/api.test.js",
+      "files": [
+        "backend/test/api.test.js",
+        "backend/test/helpers.js"
+      ],
+      "covers": [
+        "backend/src/index.js",
+        "backend/src/controllers/prices.js",
+        "backend/src/validators.js"
+      ],
+      "release": "v1",
+      "angles": [
+        "before-after",
+        "twice-or-together",
+        "user-told"
+      ]
+    },
+    {
+      "id": "J3-F1",
+      "kind": "failure",
+      "journey": "J3",
+      "depends": "Supabase database",
+      "says": "WHEN Supabase returns a query error on /v1/prices or /v1/prices/history THEN the API responds with HTTP 500 JSON error instead of silently returning 200 []",
+      "run": "node --test --test-name-pattern=\"J3-F1:\" backend/test/api.test.js",
+      "files": [
+        "backend/test/api.test.js",
+        "backend/test/helpers.js"
+      ],
+      "covers": [
+        "backend/src/index.js",
+        "backend/src/controllers/prices.js",
+        "backend/src/validators.js"
+      ],
+      "release": "v1",
+      "angles": [
+        "outside-fails",
+        "owner-sees"
+      ]
+    },
+    {
+      "id": "J3-F2",
+      "kind": "failure",
+      "journey": "J3",
+      "depends": "Supabase database",
+      "says": "WHEN a caller omits required query params or sends invalid YYYY-MM-DD dates or an unknown state to /v1/prices or /v1/prices/history THEN the API returns 400 MISSING_PARAM, 400 INVALID_DATE, or 404 INVALID_STATE",
+      "run": "node --test --test-name-pattern=\"J3-F2:\" backend/test/api.test.js",
+      "files": [
+        "backend/test/api.test.js",
+        "backend/test/helpers.js"
+      ],
+      "covers": [
+        "backend/src/index.js",
+        "backend/src/controllers/prices.js",
+        "backend/src/validators.js"
+      ],
+      "release": "v1",
+      "angles": [
+        "hostile-input",
+        "user-told"
+      ]
+    },
+    {
+      "id": "base/skeleton",
+      "kind": "quality",
+      "says": "WHEN someone starts from a clean checkout and follows only the README THEN the product starts and one path works end to end",
+      "run": "node --test --test-name-pattern=\"base/skeleton:\" backend/test/quality.test.js",
+      "files": [
+        "backend/test/quality.test.js",
+        "backend/test/helpers.js"
+      ],
+      "covers": [
+        "backend/src/index.js",
+        "backend/src/controllers/states.js",
+        "backend/src/controllers/prices.js",
+        "README.md"
+      ],
+      "release": "v1"
+    },
+    {
+      "id": "base/secrets",
+      "kind": "quality",
+      "says": "WHEN the repository is scanned THEN no key, token or password is committed in tracked files or exposed to the frontend and every secret is read from the environment",
+      "run": "node --test --test-name-pattern=\"base/secrets:\" backend/test/quality.test.js",
+      "files": [
+        "backend/test/quality.test.js"
+      ],
+      "covers": [
+        "backend/src/db.js",
+        "backend/scripts/ingest.js",
+        "backend/.env.example",
+        "frontend/src/"
+      ],
+      "release": "v1"
+    },
+    {
+      "id": "base/dependencies",
+      "kind": "quality",
+      "says": "WHEN the backend production dependencies are audited THEN no known high or critical vulnerability is left without a recorded reason",
+      "run": "node --test --test-name-pattern=\"base/dependencies:\" backend/test/quality.test.js",
+      "files": [
+        "backend/test/quality.test.js"
+      ],
+      "covers": [
+        "backend/package.json",
+        "backend/package-lock.json"
+      ],
+      "release": "v1"
+    },
+    {
+      "id": "base/errors-visible",
+      "kind": "quality",
+      "says": "WHEN something fails during API queries or ingestion THEN the failure is logged with cause detail and surfaced as an error status instead of silent 200 empty data",
+      "run": "node --test --test-name-pattern=\"base/errors-visible:\" backend/test/quality.test.js",
+      "files": [
+        "backend/test/quality.test.js",
+        "backend/test/helpers.js"
+      ],
+      "covers": [
+        "backend/src/index.js",
+        "backend/src/controllers/",
+        "backend/scripts/ingest.js"
+      ],
+      "release": "v1"
+    },
+    {
+      "id": "base/config-checked",
+      "kind": "quality",
+      "says": "WHEN the ingestion script starts with a required setting missing THEN it stops at once with a message naming that setting",
+      "run": "node --test --test-name-pattern=\"base/config-checked:\" backend/test/quality.test.js",
+      "files": [
+        "backend/test/quality.test.js",
+        "backend/test/helpers.js"
+      ],
+      "covers": [
+        "backend/scripts/ingest.js"
+      ],
+      "release": "v1"
+    },
+    {
+      "id": "base/data-restore",
+      "kind": "quality",
+      "says": "WHEN stored mandi price data is restored into an empty store matching schema.sql THEN the API starts and serves the exact same records",
+      "run": "node --test --test-name-pattern=\"base/data-restore:\" backend/test/quality.test.js",
+      "files": [
+        "backend/test/quality.test.js",
+        "backend/test/helpers.js"
+      ],
+      "covers": [
+        "backend/schema.sql",
+        "backend/scripts/ingest.js",
+        "backend/src/index.js"
+      ],
+      "release": "v1"
+    },
+    {
+      "id": "base/rollback",
+      "kind": "release",
+      "says": "WHEN the previous or updated API reads existing mandi_prices schema rows THEN it starts cleanly and serves valid responses without breaking existing data",
+      "run": "node --test --test-name-pattern=\"base/rollback:\" backend/test/quality.test.js",
+      "files": [
+        "backend/test/quality.test.js",
+        "backend/test/helpers.js"
+      ],
+      "covers": [
+        "backend/schema.sql",
+        "backend/src/index.js",
+        "backend/src/controllers/"
+      ],
+      "release": "v1"
+    },
+    {
+      "id": "http-api/contract",
+      "kind": "quality",
+      "says": "WHEN the documented API endpoints are compared with the running service THEN every endpoint path, response field, and status code matches",
+      "run": "node --test --test-name-pattern=\"http-api/contract:\" backend/test/api.test.js",
+      "files": [
+        "backend/test/api.test.js",
+        "backend/test/helpers.js"
+      ],
+      "covers": [
+        "backend/src/index.js",
+        "backend/src/controllers/",
+        "backend/src/validators.js",
+        "README.md"
+      ],
+      "release": "v1"
+    },
+    {
+      "id": "http-api/input-validation",
+      "kind": "quality",
+      "says": "WHEN a request has missing parameters, invalid dates, unknown state, or unknown route THEN the service answers with a clear client error and writes nothing",
+      "run": "node --test --test-name-pattern=\"http-api/input-validation:\" backend/test/api.test.js",
+      "files": [
+        "backend/test/api.test.js",
+        "backend/test/helpers.js"
+      ],
+      "covers": [
+        "backend/src/index.js",
+        "backend/src/validators.js",
+        "backend/src/controllers/"
+      ],
+      "release": "v1"
+    },
+    {
+      "id": "http-api/repeat-safe",
+      "kind": "quality",
+      "says": "WHEN the same API query request is sent twice THEN it returns the same data and performs zero database writes",
+      "run": "node --test --test-name-pattern=\"http-api/repeat-safe:\" backend/test/api.test.js",
+      "files": [
+        "backend/test/api.test.js",
+        "backend/test/helpers.js"
+      ],
+      "covers": [
+        "backend/src/index.js",
+        "backend/src/controllers/"
+      ],
+      "release": "v1"
+    },
+    {
+      "id": "http-api/health",
+      "kind": "quality",
+      "says": "WHEN the health endpoint is called THEN it answers within one second with HTTP 200 and service status JSON",
+      "run": "node --test --test-name-pattern=\"http-api/health:\" backend/test/api.test.js",
+      "files": [
+        "backend/test/api.test.js",
+        "backend/test/helpers.js"
+      ],
+      "covers": [
+        "backend/src/index.js"
+      ],
+      "release": "v1"
+    },
+    {
+      "id": "data-pipeline/rerun-safe",
+      "kind": "quality",
+      "says": "WHEN the ingestion job is executed twice on the same input THEN the stored mandi_prices rows are identical with no duplicates",
+      "run": "node --test --test-name-pattern=\"data-pipeline/rerun-safe:\" backend/test/ingest.test.js",
+      "files": [
+        "backend/test/ingest.test.js",
+        "backend/test/helpers.js"
+      ],
+      "covers": [
+        "backend/scripts/ingest.js"
+      ],
+      "release": "v1"
+    },
+    {
+      "id": "data-pipeline/crash-resume",
+      "kind": "quality",
+      "says": "WHEN an ingestion run stops partway through and is started again THEN it finishes with complete, non-duplicated rows across all 5 states",
+      "run": "node --test --test-name-pattern=\"data-pipeline/crash-resume:\" backend/test/ingest.test.js",
+      "files": [
+        "backend/test/ingest.test.js",
+        "backend/test/helpers.js"
+      ],
+      "covers": [
+        "backend/scripts/ingest.js"
+      ],
+      "release": "v1"
+    },
+    {
+      "id": "data-pipeline/upstream-change",
+      "kind": "quality",
+      "says": "WHEN upstream records arrive with malformed dates or missing records array THEN invalid rows are rejected with a clear message instead of writing corrupt data",
+      "run": "node --test --test-name-pattern=\"data-pipeline/upstream-change:\" backend/test/ingest.test.js",
+      "files": [
+        "backend/test/ingest.test.js",
+        "backend/test/helpers.js"
+      ],
+      "covers": [
+        "backend/scripts/ingest.js"
+      ],
+      "release": "v1"
+    },
+    {
+      "id": "data-pipeline/backfill",
+      "kind": "quality",
+      "says": "WHEN the ingestion job runs on historical arrival_date records THEN it stores those exact past YYYY-MM-DD dates for history queries",
+      "run": "node --test --test-name-pattern=\"data-pipeline/backfill:\" backend/test/ingest.test.js",
+      "files": [
+        "backend/test/ingest.test.js",
+        "backend/test/helpers.js"
+      ],
+      "covers": [
+        "backend/scripts/ingest.js",
+        "backend/src/controllers/prices.js"
+      ],
+      "release": "v1"
+    },
+    {
+      "id": "data-pipeline/freshness-alert",
+      "kind": "quality",
+      "says": "WHEN ingestion fails to save a state THEN the job exits 1 to trigger CI failure alerts and successful runs stamp fetched_at for freshness tracking",
+      "run": "node --test --test-name-pattern=\"data-pipeline/freshness-alert:\" backend/test/ingest.test.js",
+      "files": [
+        "backend/test/ingest.test.js",
+        "backend/test/helpers.js"
+      ],
+      "covers": [
+        "backend/scripts/ingest.js",
+        ".github/workflows/daily-ingest.yml"
+      ],
+      "release": "v1"
+    },
+    {
+      "id": "data-pipeline/copy-run",
+      "kind": "release",
+      "says": "WHEN a full ingestion run executes on real-shaped multi-page records across all 5 states into an isolated store copy THEN it exits 0 and passes API data checks",
+      "run": "node --test --test-name-pattern=\"data-pipeline/copy-run:\" backend/test/ingest.test.js",
+      "files": [
+        "backend/test/ingest.test.js",
+        "backend/test/helpers.js"
+      ],
+      "covers": [
+        "backend/scripts/ingest.js",
+        "backend/scripts/states.config.js",
+        "backend/src/index.js"
+      ],
+      "release": "v1"
+    }
+  ]
+}

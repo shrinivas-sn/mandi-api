@@ -4,7 +4,7 @@ Single running log — update in place each session, don't fork new files or app
 without pruning stale lines. This is the primary source `/recap` reads for "where
 things stand." Trimmed lines go to `DOCS/WORK/archive.md`.
 
-Project/worktree: `E:\mandi-api` (repo `shrinivas-sn/mandi-api`, branch `main`). Last updated 11/11/2026.
+Project/worktree: `E:\OSC\api-projects\projects\mandi-api` (repo `shrinivas-sn/mandi-api`, branch `main`). Last updated 11/11/2026.
 
 ## Current state
 - Frontend `frontend/` (React + Vite, prerendered per route for SEO). Backend `backend/` on Render, data in Supabase (separate account, not connected to Claude).
