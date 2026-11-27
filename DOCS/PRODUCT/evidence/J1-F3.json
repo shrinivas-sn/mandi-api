@@ -1,12 +1,12 @@
 {
   "id": "J1-F3",
   "exit": 0,
-  "at": "2026-11-27T17:31:48.480Z",
-  "ms": 2511,
-  "head": "a27f66828e6475c2536dcb28c3b815daba8f8bbf",
+  "at": "2026-11-27T17:39:23.130Z",
+  "ms": 2497,
+  "head": "e0951d469b88a94702f3dd76fbe2be04d3d73a05",
   "dirty": false,
   "fingerprint": "155f743e5a4e78a039589d15d7a26c77d709f78726e6b171345d34e18ab595b9",
-  "tail": "TAP version 13\n# Subtest: J1-F3: logs actionable Supabase PGRST205 error, fails partial-batch upsert errors, and exits 1\nok 1 - J1-F3: logs actionable Supabase PGRST205 error, fails partial-batch upsert errors, and exits 1\n  ---\n  duration_ms: 2259.2061\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2351.1307",
+  "tail": "TAP version 13\n# Subtest: J1-F3: logs actionable Supabase PGRST205 error, fails partial-batch upsert errors, and exits 1\nok 1 - J1-F3: logs actionable Supabase PGRST205 error, fails partial-batch upsert errors, and exits 1\n  ---\n  duration_ms: 2244.1205\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2337.865",
   "history": [
     {
       "exit": 1,
@@ -24,6 +24,12 @@
       "exit": 0,
       "at": "2026-11-27T17:31:48.480Z",
       "head": "a27f66828e6475c2536dcb28c3b815daba8f8bbf",
+      "fingerprint": "155f743e5a4e78a039589d15d7a26c77d709f78726e6b171345d34e18ab595b9"
+    },
+    {
+      "exit": 0,
+      "at": "2026-11-27T17:39:23.130Z",
+      "head": "e0951d469b88a94702f3dd76fbe2be04d3d73a05",
       "fingerprint": "155f743e5a4e78a039589d15d7a26c77d709f78726e6b171345d34e18ab595b9"
     }
   ]

@@ -1,12 +1,12 @@
 {
   "id": "base/rollback",
   "exit": 0,
-  "at": "2026-11-27T17:32:06.901Z",
-  "ms": 1048,
-  "head": "a27f66828e6475c2536dcb28c3b815daba8f8bbf",
+  "at": "2026-11-27T17:39:41.633Z",
+  "ms": 1055,
+  "head": "e0951d469b88a94702f3dd76fbe2be04d3d73a05",
   "dirty": false,
   "fingerprint": "7d1be18be954ac7e3f68827b1db3a388bb08d74dfcd704f804538054dae38c91",
-  "tail": "TAP version 13\n# Subtest: base/rollback: API reads existing mandi_prices schema rows cleanly including nullable columns\nok 1 - base/rollback: API reads existing mandi_prices schema rows cleanly including nullable columns\n  ---\n  duration_ms: 726.611\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 874.4905",
+  "tail": "TAP version 13\n# Subtest: base/rollback: API reads existing mandi_prices schema rows cleanly including nullable columns\nok 1 - base/rollback: API reads existing mandi_prices schema rows cleanly including nullable columns\n  ---\n  duration_ms: 738.5174\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 886.7334",
   "history": [
     {
       "exit": 1,
@@ -24,6 +24,12 @@
       "exit": 0,
       "at": "2026-11-27T17:32:06.901Z",
       "head": "a27f66828e6475c2536dcb28c3b815daba8f8bbf",
+      "fingerprint": "7d1be18be954ac7e3f68827b1db3a388bb08d74dfcd704f804538054dae38c91"
+    },
+    {
+      "exit": 0,
+      "at": "2026-11-27T17:39:41.633Z",
+      "head": "e0951d469b88a94702f3dd76fbe2be04d3d73a05",
       "fingerprint": "7d1be18be954ac7e3f68827b1db3a388bb08d74dfcd704f804538054dae38c91"
     }
   ]
