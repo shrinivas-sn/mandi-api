@@ -1,17 +1,23 @@
 {
   "id": "http-api/input-validation",
-  "exit": 1,
-  "at": "2026-11-27T17:21:39.148Z",
-  "ms": 603,
-  "head": "ca79fac8bb7e2b92dcbe9950b052b831929f4c78",
-  "dirty": true,
+  "exit": 0,
+  "at": "2026-11-27T17:29:00.730Z",
+  "ms": 1035,
+  "head": "60d0a73ca46956eab7ef8517b497f85204698d1a",
+  "dirty": false,
   "fingerprint": "c77681312bb657cff2885f7bba996a8fe6d60ce595392a4a389d2a02f8f62be2",
-  "tail": "TAP version 13\n# Subtest: http-api/input-validation: bad requests return client errors and perform zero writes\nnot ok 1 - http-api/input-validation: bad requests return client errors and perform zero writes\n  ---\n  duration_ms: 352.9798\n  type: 'test'\n  location: 'E:\\\\OSC\\\\api-projects\\\\projects\\\\mandi-api\\\\backend\\\\test\\\\api.test.js:306:1'\n  failureType: 'testCodeFailure'\n  error: 'backend/src/index.js must export createApp({ supabaseClient }) without auto-listening on require(): MISSING_CREATE_APP'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    loadCreateApp (E:\\OSC\\api-projects\\projects\\mandi-api\\backend\\test\\helpers.js:207:11)\n    withServer (E:\\OSC\\api-projects\\projects\\mandi-api\\backend\\test\\helpers.js:221:21)\n    TestContext.<anonymous> (E:\\OSC\\api-projects\\projects\\mandi-api\\backend\\test\\api.test.js:309:9)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 441.342",
+  "tail": "TAP version 13\n# Subtest: http-api/input-validation: bad requests return client errors and perform zero writes\nok 1 - http-api/input-validation: bad requests return client errors and perform zero writes\n  ---\n  duration_ms: 723.6403\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 879.2257",
   "history": [
     {
       "exit": 1,
       "at": "2026-11-27T17:21:39.148Z",
       "head": "ca79fac8bb7e2b92dcbe9950b052b831929f4c78",
+      "fingerprint": "c77681312bb657cff2885f7bba996a8fe6d60ce595392a4a389d2a02f8f62be2"
+    },
+    {
+      "exit": 0,
+      "at": "2026-11-27T17:29:00.730Z",
+      "head": "60d0a73ca46956eab7ef8517b497f85204698d1a",
       "fingerprint": "c77681312bb657cff2885f7bba996a8fe6d60ce595392a4a389d2a02f8f62be2"
     }
   ]

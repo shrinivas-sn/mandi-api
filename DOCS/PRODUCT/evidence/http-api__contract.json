@@ -1,17 +1,23 @@
 {
   "id": "http-api/contract",
-  "exit": 1,
-  "at": "2026-11-27T17:21:38.433Z",
-  "ms": 640,
-  "head": "ca79fac8bb7e2b92dcbe9950b052b831929f4c78",
-  "dirty": true,
+  "exit": 0,
+  "at": "2026-11-27T17:28:59.576Z",
+  "ms": 1066,
+  "head": "60d0a73ca46956eab7ef8517b497f85204698d1a",
+  "dirty": false,
   "fingerprint": "d0fd09b4889265fbe3f198bb152a90ea3c93527e48ffefba369f7b2ef5446fcd",
-  "tail": "TAP version 13\n# Subtest: http-api/contract: all documented endpoints and trust proxy setting match standardized envelopes and routes\nnot ok 1 - http-api/contract: all documented endpoints and trust proxy setting match standardized envelopes and routes\n  ---\n  duration_ms: 382.7776\n  type: 'test'\n  location: 'E:\\\\OSC\\\\api-projects\\\\projects\\\\mandi-api\\\\backend\\\\test\\\\api.test.js:265:1'\n  failureType: 'testCodeFailure'\n  error: 'backend/src/index.js must export createApp({ supabaseClient }) without auto-listening on require(): MISSING_CREATE_APP'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    loadCreateApp (E:\\OSC\\api-projects\\projects\\mandi-api\\backend\\test\\helpers.js:207:11)\n    withServer (E:\\OSC\\api-projects\\projects\\mandi-api\\backend\\test\\helpers.js:221:21)\n    TestContext.<anonymous> (E:\\OSC\\api-projects\\projects\\mandi-api\\backend\\test\\api.test.js:268:9)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 473.6988",
+  "tail": "TAP version 13\n# Subtest: http-api/contract: all documented endpoints and trust proxy setting match standardized envelopes and routes\nok 1 - http-api/contract: all documented endpoints and trust proxy setting match standardized envelopes and routes\n  ---\n  duration_ms: 817.9648\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 910.4776",
   "history": [
     {
       "exit": 1,
       "at": "2026-11-27T17:21:38.433Z",
       "head": "ca79fac8bb7e2b92dcbe9950b052b831929f4c78",
+      "fingerprint": "d0fd09b4889265fbe3f198bb152a90ea3c93527e48ffefba369f7b2ef5446fcd"
+    },
+    {
+      "exit": 0,
+      "at": "2026-11-27T17:28:59.576Z",
+      "head": "60d0a73ca46956eab7ef8517b497f85204698d1a",
       "fingerprint": "d0fd09b4889265fbe3f198bb152a90ea3c93527e48ffefba369f7b2ef5446fcd"
     }
   ]

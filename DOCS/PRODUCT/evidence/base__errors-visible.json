@@ -1,17 +1,23 @@
 {
   "id": "base/errors-visible",
-  "exit": 1,
-  "at": "2026-11-27T17:21:28.441Z",
-  "ms": 780,
-  "head": "ca79fac8bb7e2b92dcbe9950b052b831929f4c78",
-  "dirty": true,
+  "exit": 0,
+  "at": "2026-11-27T17:28:53.147Z",
+  "ms": 1170,
+  "head": "60d0a73ca46956eab7ef8517b497f85204698d1a",
+  "dirty": false,
   "fingerprint": "400fb1636d3d8d93bdd9171b5ce9f1e7fc7f13e8cb7f0003d04ccee4adee1ea7",
-  "tail": "TAP version 13\n# Subtest: base/errors-visible: ingestion and HTTP API surface errors visibly instead of silent 200 []\nnot ok 1 - base/errors-visible: ingestion and HTTP API surface errors visibly instead of silent 200 []\n  ---\n  duration_ms: 530.3062\n  type: 'test'\n  location: 'E:\\\\OSC\\\\api-projects\\\\projects\\\\mandi-api\\\\backend\\\\test\\\\quality.test.js:113:1'\n  failureType: 'testCodeFailure'\n  error: 'backend/src/index.js must export createApp({ supabaseClient }) without auto-listening on require(): MISSING_CREATE_APP'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    loadCreateApp (E:\\OSC\\api-projects\\projects\\mandi-api\\backend\\test\\helpers.js:207:11)\n    withServer (E:\\OSC\\api-projects\\projects\\mandi-api\\backend\\test\\helpers.js:221:21)\n    TestContext.<anonymous> (E:\\OSC\\api-projects\\projects\\mandi-api\\backend\\test\\quality.test.js:123:9)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 621.1445",
+  "tail": "TAP version 13\n# Database query error in /v1/commodities: { message: 'db down', code: 'ECONNREFUSED' }\n# Database query error in /v1/markets: { message: 'db down', code: 'ECONNREFUSED' }\n# Database query error in /v1/prices: { message: 'db down', code: 'ECONNREFUSED' }\n# Subtest: base/errors-visible: ingestion and HTTP API surface errors visibly instead of silent 200 []\nok 1 - base/errors-visible: ingestion and HTTP API surface errors visibly instead of silent 200 []\n  ---\n  duration_ms: 881.678\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 1015.8773",
   "history": [
     {
       "exit": 1,
       "at": "2026-11-27T17:21:28.441Z",
       "head": "ca79fac8bb7e2b92dcbe9950b052b831929f4c78",
+      "fingerprint": "400fb1636d3d8d93bdd9171b5ce9f1e7fc7f13e8cb7f0003d04ccee4adee1ea7"
+    },
+    {
+      "exit": 0,
+      "at": "2026-11-27T17:28:53.147Z",
+      "head": "60d0a73ca46956eab7ef8517b497f85204698d1a",
       "fingerprint": "400fb1636d3d8d93bdd9171b5ce9f1e7fc7f13e8cb7f0003d04ccee4adee1ea7"
     }
   ]

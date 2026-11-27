@@ -1,17 +1,23 @@
 {
   "id": "J1-F2",
-  "exit": 1,
-  "at": "2026-11-27T17:21:13.887Z",
-  "ms": 2404,
-  "head": "ca79fac8bb7e2b92dcbe9950b052b831929f4c78",
-  "dirty": true,
+  "exit": 0,
+  "at": "2026-11-27T17:28:36.898Z",
+  "ms": 2429,
+  "head": "60d0a73ca46956eab7ef8517b497f85204698d1a",
+  "dirty": false,
   "fingerprint": "a9a9560d4bf54bbfa998ea88a3586eb173f87ee6c4f78862c84247e8f78953f8",
-  "tail": "TAP version 13\n# Subtest: J1-F2: rejects malformed non-DD/MM/YYYY dates, turns non-numeric prices into null, and exits 1 on zero saved records\nnot ok 1 - J1-F2: rejects malformed non-DD/MM/YYYY dates, turns non-numeric prices into null, and exits 1 on zero saved records\n  ---\n  duration_ms: 2157.0119\n  type: 'test'\n  location: 'E:\\\\OSC\\\\api-projects\\\\projects\\\\mandi-api\\\\backend\\\\test\\\\ingest.test.js:216:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    zero-saved state must fail ingestion with exit 1\n    \n    0 !== 1\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 1\n  actual: 0\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (E:\\OSC\\api-projects\\projects\\mandi-api\\backend\\test\\ingest.test.js:232:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2249.42",
+  "tail": "TAP version 13\n# Subtest: J1-F2: rejects malformed non-DD/MM/YYYY dates, turns non-numeric prices into null, and exits 1 on zero saved records\nok 1 - J1-F2: rejects malformed non-DD/MM/YYYY dates, turns non-numeric prices into null, and exits 1 on zero saved records\n  ---\n  duration_ms: 2170.257\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2257.3178",
   "history": [
     {
       "exit": 1,
       "at": "2026-11-27T17:21:13.887Z",
       "head": "ca79fac8bb7e2b92dcbe9950b052b831929f4c78",
+      "fingerprint": "a9a9560d4bf54bbfa998ea88a3586eb173f87ee6c4f78862c84247e8f78953f8"
+    },
+    {
+      "exit": 0,
+      "at": "2026-11-27T17:28:36.898Z",
+      "head": "60d0a73ca46956eab7ef8517b497f85204698d1a",
       "fingerprint": "a9a9560d4bf54bbfa998ea88a3586eb173f87ee6c4f78862c84247e8f78953f8"
     }
   ]

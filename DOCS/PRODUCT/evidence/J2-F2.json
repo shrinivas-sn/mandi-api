@@ -1,17 +1,23 @@
 {
   "id": "J2-F2",
-  "exit": 1,
-  "at": "2026-11-27T17:21:21.240Z",
-  "ms": 662,
-  "head": "ca79fac8bb7e2b92dcbe9950b052b831929f4c78",
-  "dirty": true,
+  "exit": 0,
+  "at": "2026-11-27T17:28:43.682Z",
+  "ms": 1025,
+  "head": "60d0a73ca46956eab7ef8517b497f85204698d1a",
+  "dirty": false,
   "fingerprint": "bba09b44bd91789333e4343ccb61d4f66ea300a9e48df2cbe757789959201a63",
-  "tail": "TAP version 13\n# Subtest: J2-F2: validates missing or unknown state on /v1/commodities and /v1/markets\nnot ok 1 - J2-F2: validates missing or unknown state on /v1/commodities and /v1/markets\n  ---\n  duration_ms: 391.9924\n  type: 'test'\n  location: 'E:\\\\OSC\\\\api-projects\\\\projects\\\\mandi-api\\\\backend\\\\test\\\\api.test.js:136:1'\n  failureType: 'testCodeFailure'\n  error: 'backend/src/index.js must export createApp({ supabaseClient }) without auto-listening on require(): MISSING_CREATE_APP'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    loadCreateApp (E:\\OSC\\api-projects\\projects\\mandi-api\\backend\\test\\helpers.js:207:11)\n    withServer (E:\\OSC\\api-projects\\projects\\mandi-api\\backend\\test\\helpers.js:221:21)\n    TestContext.<anonymous> (E:\\OSC\\api-projects\\projects\\mandi-api\\backend\\test\\api.test.js:139:9)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 488.3875",
+  "tail": "TAP version 13\n# Subtest: J2-F2: validates missing or unknown state on /v1/commodities and /v1/markets\nok 1 - J2-F2: validates missing or unknown state on /v1/commodities and /v1/markets\n  ---\n  duration_ms: 737.6365\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 868.2961",
   "history": [
     {
       "exit": 1,
       "at": "2026-11-27T17:21:21.240Z",
       "head": "ca79fac8bb7e2b92dcbe9950b052b831929f4c78",
+      "fingerprint": "bba09b44bd91789333e4343ccb61d4f66ea300a9e48df2cbe757789959201a63"
+    },
+    {
+      "exit": 0,
+      "at": "2026-11-27T17:28:43.682Z",
+      "head": "60d0a73ca46956eab7ef8517b497f85204698d1a",
       "fingerprint": "bba09b44bd91789333e4343ccb61d4f66ea300a9e48df2cbe757789959201a63"
     }
   ]

@@ -60,10 +60,10 @@
       "count": 3
     },
     "J3-1": {
-      "sha256": "3ee88963e4fe0134c9a672008661aab462b73acb83700f8d654f03626b64c96e",
-      "at": "2026-11-27T17:17:48.132Z",
-      "reason": "specify: address plan-review findings with Mumbai bom1 relay, order(id) 50k pagination, sanitized 500s, trust proxy, and ingest hardening",
-      "count": 3
+      "sha256": "1df03aab1de3942e24fb4d7f1baa8683713528e09db157aa961fc6456b031797",
+      "at": "2026-11-27T17:30:58.841Z",
+      "reason": "build: fix J3-1 Mandi-1 vs Mandi-10 fixture collision",
+      "count": 4
     },
     "J3-F1": {
       "sha256": "ec80c09916f4fa58166bbbc6c36b568858e2e89b84397b602b5e49b091d24a08",

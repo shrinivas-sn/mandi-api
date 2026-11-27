@@ -1,17 +1,23 @@
 {
   "id": "J1-F3",
-  "exit": 1,
-  "at": "2026-11-27T17:21:18.557Z",
-  "ms": 4559,
-  "head": "ca79fac8bb7e2b92dcbe9950b052b831929f4c78",
-  "dirty": true,
+  "exit": 0,
+  "at": "2026-11-27T17:28:39.506Z",
+  "ms": 2494,
+  "head": "60d0a73ca46956eab7ef8517b497f85204698d1a",
+  "dirty": false,
   "fingerprint": "155f743e5a4e78a039589d15d7a26c77d709f78726e6b171345d34e18ab595b9",
-  "tail": "TAP version 13\n# Subtest: J1-F3: logs actionable Supabase PGRST205 error, fails partial-batch upsert errors, and exits 1\nnot ok 1 - J1-F3: logs actionable Supabase PGRST205 error, fails partial-batch upsert errors, and exits 1\n  ---\n  duration_ms: 4301.4429\n  type: 'test'\n  location: 'E:\\\\OSC\\\\api-projects\\\\projects\\\\mandi-api\\\\backend\\\\test\\\\ingest.test.js:243:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    partial batch upsert failure must never exit 0\n    \n    0 !== 1\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 1\n  actual: 0\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (E:\\OSC\\api-projects\\projects\\mandi-api\\backend\\test\\ingest.test.js:264:10)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 4387.8454",
+  "tail": "TAP version 13\n# Subtest: J1-F3: logs actionable Supabase PGRST205 error, fails partial-batch upsert errors, and exits 1\nok 1 - J1-F3: logs actionable Supabase PGRST205 error, fails partial-batch upsert errors, and exits 1\n  ---\n  duration_ms: 2242.5969\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2327.5647",
   "history": [
     {
       "exit": 1,
       "at": "2026-11-27T17:21:18.557Z",
       "head": "ca79fac8bb7e2b92dcbe9950b052b831929f4c78",
+      "fingerprint": "155f743e5a4e78a039589d15d7a26c77d709f78726e6b171345d34e18ab595b9"
+    },
+    {
+      "exit": 0,
+      "at": "2026-11-27T17:28:39.506Z",
+      "head": "60d0a73ca46956eab7ef8517b497f85204698d1a",
       "fingerprint": "155f743e5a4e78a039589d15d7a26c77d709f78726e6b171345d34e18ab595b9"
     }
   ]

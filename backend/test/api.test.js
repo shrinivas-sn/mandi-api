@@ -165,7 +165,7 @@ test('J3-1: /v1/prices caps at 200 latest rows and /v1/prices/history aggregates
       historyRows.push({
         state: 'Punjab',
         district: `Dist-${m}`,
-        market: `Mandi-${m}`,
+        market: `Mandi-${String(m).padStart(2, '0')}`,
         commodity: 'Onion',
         variety: 'Local',
         grade: 'FAQ',
@@ -195,7 +195,7 @@ test('J3-1: /v1/prices caps at 200 latest rows and /v1/prices/history aggregates
     assert.equal(histBody.data.length, 125, 'history series exceeding 1,000 rows must not truncate early/late dates');
     assert.equal(histBody.data[124].data_points, 10);
 
-    const mktHistRes = await fetch(`${baseUrl}/v1/prices/history?state=Punjab&commodity=Onion&market=Mandi-1`);
+    const mktHistRes = await fetch(`${baseUrl}/v1/prices/history?state=Punjab&commodity=Onion&market=Mandi-01`);
     assert.equal(mktHistRes.status, 200);
     const mktHistBody = await mktHistRes.json();
     assert.equal(mktHistBody.meta.mode, 'MARKET_SPECIFIC');

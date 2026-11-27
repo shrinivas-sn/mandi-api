@@ -1,17 +1,23 @@
 {
   "id": "data-pipeline/copy-run",
-  "exit": 1,
-  "at": "2026-11-27T17:22:01.479Z",
-  "ms": 2787,
-  "head": "ca79fac8bb7e2b92dcbe9950b052b831929f4c78",
-  "dirty": true,
+  "exit": 0,
+  "at": "2026-11-27T17:29:24.013Z",
+  "ms": 3119,
+  "head": "60d0a73ca46956eab7ef8517b497f85204698d1a",
+  "dirty": false,
   "fingerprint": "61738e22da43ba1237c6e6c462ec802c719d4d0385f64d20c64368290c80a5fc",
-  "tail": "TAP version 13\n# Subtest: data-pipeline/copy-run: full multi-state run completes on real-shaped copy and passes API queries\nnot ok 1 - data-pipeline/copy-run: full multi-state run completes on real-shaped copy and passes API queries\n  ---\n  duration_ms: 2532.2087\n  type: 'test'\n  location: 'E:\\\\OSC\\\\api-projects\\\\projects\\\\mandi-api\\\\backend\\\\test\\\\ingest.test.js:340:1'\n  failureType: 'testCodeFailure'\n  error: 'backend/src/index.js must export createApp({ supabaseClient }) without auto-listening on require(): MISSING_CREATE_APP'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    loadCreateApp (E:\\OSC\\api-projects\\projects\\mandi-api\\backend\\test\\helpers.js:207:11)\n    withServer (E:\\OSC\\api-projects\\projects\\mandi-api\\backend\\test\\helpers.js:221:21)\n    TestContext.<anonymous> (E:\\OSC\\api-projects\\projects\\mandi-api\\backend\\test\\ingest.test.js:347:9)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2621.9374",
+  "tail": "TAP version 13\n# Subtest: data-pipeline/copy-run: full multi-state run completes on real-shaped copy and passes API queries\nok 1 - data-pipeline/copy-run: full multi-state run completes on real-shaped copy and passes API queries\n  ---\n  duration_ms: 2866.5654\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2961.7688",
   "history": [
     {
       "exit": 1,
       "at": "2026-11-27T17:22:01.479Z",
       "head": "ca79fac8bb7e2b92dcbe9950b052b831929f4c78",
+      "fingerprint": "61738e22da43ba1237c6e6c462ec802c719d4d0385f64d20c64368290c80a5fc"
+    },
+    {
+      "exit": 0,
+      "at": "2026-11-27T17:29:24.013Z",
+      "head": "60d0a73ca46956eab7ef8517b497f85204698d1a",
       "fingerprint": "61738e22da43ba1237c6e6c462ec802c719d4d0385f64d20c64368290c80a5fc"
     }
   ]

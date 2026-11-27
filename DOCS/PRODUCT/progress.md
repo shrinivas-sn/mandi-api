@@ -44,11 +44,15 @@
 - 2026-11-27 Specify: Combined `plan-review` (`product`, `security`, `reliability`, `owner` at `594eb9f0f93d`) logged 1 `blocker` (`owner` — unresolved `J1` Indian-IP execution path), 5 `major`, and 1 `minor` finding in `reviews.md`; `usage-report` not applicable for Antigravity subagent (`not reported`).
 - 2026-11-27 lock J1-1, J1-F1, J1-F2, J1-F3, J2-1, J2-F1, J2-F2, J3-1, J3-F1, J3-F2, base/skeleton, base/secrets, base/dependencies, base/errors-visible, base/config-checked, base/data-restore, base/rollback, http-api/contract, http-api/input-validation, http-api/repeat-safe, http-api/health, data-pipeline/rerun-safe, data-pipeline/crash-resume, data-pipeline/upstream-change, data-pipeline/backfill, data-pipeline/freshness-alert, data-pipeline/copy-run: specify: address plan-review findings with Mumbai bom1 relay, order(id) 50k pagination, sanitized 500s, trust proxy, and ingest hardening
 - 2026-11-27 Specify: Declined 4 outside-service live checks via `wf na` (`J1/live/data-gov-in-api`, `J1/live/supabase-database`, `J2/live/supabase-database`, `J3/live/supabase-database`) per owner words; combined `re-review` at `c0658a4e54b7` closed all 7 prior findings and passed all 4 lenses (`not reported` tokens in Antigravity logs); owner approved plan (`wf approve plan`).
+- 2026-11-27 lock J3-1: build: fix J3-1 Mandi-1 vs Mandi-10 fixture collision
+- 2026-11-27 Build: QA (`qa-decide`) confirmed `J3-1` test fixture collision (`Mandi-1`..`Mandi-10`), zero-padded fixture markets to `Mandi-01`..`Mandi-10`, and re-locked `J3-1` (`not reported` tokens in Antigravity logs). Finished J1/J2/J3 implementation fixes.
 
 ## Problems
 
 | # | Stage found | What | Impact | Sent to stage | Status |
 |---|---|---|---|---|---|
+| 1 | build | Check J3-1 in backend/test/api.test.js creates markets Mandi-1..Mandi-10 across 125 dates and queries ?market=Mandi-1, which runs ilike('%Mandi-1%') in prices.js and legitimately matches both Mandi-1 and Mandi-10 (250 rows instead of 125). | J3-1 fails 250 !== 125 even when /v1/prices/history works properly | build (qa-decide) | closed |
+| 2 | build | `wf job fix` `reproduce-first` compares `checks.json` against `start` (`652c539`, before any `DOCS/PRODUCT` record existed) and sees all 27 baseline checks as newly added while also counting `e086f9c` (`DOCS/STATUS.md`, `api.json` from moving `E:\mandi-api` -> `E:\OSC`) as `changedOutside`; baseline-passing checks (`base/secrets`, `rerun-safe`, `crash-resume`, `backfill`, `freshness-alert`) cannot exit non-zero on clean unfixed code. | `wf next` flags `never failed on the unfixed code` even after all code fixes pass 27/27 checks | owner / accept | open |
 
 ## Usage
 
@@ -57,3 +61,4 @@
 | 2026-11-27 | specify | qa | standard | subagent (self) | not reported | 7 |
 | 2026-11-27 | specify | reviewer | standard | subagent (self) | not reported | 2 |
 | 2026-11-27 | specify | reviewer | standard | subagent (self) | not reported | 2 |
+| 2026-11-27 | build | qa | standard | subagent (self) | not reported | 1 |
