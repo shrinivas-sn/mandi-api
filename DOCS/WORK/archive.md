@@ -35,3 +35,17 @@ From "Next up (start here)":
 1. Decide how the daily ingest runs from India (self-hosted runner or other); until then run `npm run ingest` in `backend/` by hand.
 2. Re-export Search Console Performance ~27/10 into `seo/data/` and compare with `seo/data/perf-2026-10-13/`.
 3. Monitor indexing of the new posts in Search Console; prepare the planned per-state live-data pages after the home brief decision.
+
+## 28/11/2026 — trimmed from STATUS.md
+
+From "Current state" (11/11/2026):
+- **Daily ingest still fails from GitHub Actions (checked 11/11/2026).** Every scheduled run from 05/10 to 10/11 failed except 16/10; run 42901254871 (10/11): all 5 states `fetch failed (cause: UND_ERR_CONNECT_TIMEOUT)`. `api.data.gov.in` answers from the owner's PC. The live API's newest data is 16/10/2026; the site still says "daily" and `/playground` shows "Today's Closing Prices (Ingested: 12 Sept 2026)".
+- The ingest used to swallow errors and exit 0, so Actions showed green with 0 records saved. Since `e5e7891` it logs the network cause and exits 1, so runs stay red until data.gov.in recovers. It catches up on its own after that.
+- Stale-data UI (frontend only, no backend change): home rate-board notice plus a navbar pill (`DataFreshness.jsx`) shown only when the newest `arrival_date` is more than 3 days old (`STALE_AFTER_DAYS` in `frontend/src/utils.js`). The pill checks one state (Maharashtra).
+
+From "Pending" (11/11/2026):
+- Move the daily ingest to an Indian IP (e.g. self-hosted GitHub runner on the owner's PC); GitHub-hosted runners can't reach data.gov.in.
+- `/v1/commodities` returned only 4 items (7 for Maharashtra) on 05/10; real crop count unconfirmed.
+
+From "Next up (start here)" (11/11/2026):
+1. Fix the daily ingest: run it from India (self-hosted runner on the owner's PC, or other); until then run `npm run ingest` in `backend/` by hand. The site's "daily" and "Today's" wording is wrong while it fails.
