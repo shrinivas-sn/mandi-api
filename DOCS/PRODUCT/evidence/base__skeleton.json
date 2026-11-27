@@ -1,12 +1,12 @@
 {
   "id": "base/skeleton",
   "exit": 0,
-  "at": "2026-11-27T17:23:13.396Z",
-  "ms": 1077,
-  "head": "c601575ef9fb65bd8dd0678a6a7ae35f54e4b16d",
-  "dirty": true,
+  "at": "2026-11-27T17:24:45.452Z",
+  "ms": 1048,
+  "head": "8fd4aee4f4b3bef5e5f7828a0bf379b6dc424b8d",
+  "dirty": false,
   "fingerprint": "e4001c02a4f8e5b192bb1dab68a9c9cda34f45cd0e08cecb4342187e942d345e",
-  "tail": "TAP version 13\n# Subtest: base/skeleton: README start path loads app without auto-binding and serves /health + /v1/prices\nok 1 - base/skeleton: README start path loads app without auto-binding and serves /health + /v1/prices\n  ---\n  duration_ms: 780.8546\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 908.2366",
+  "tail": "TAP version 13\n# Subtest: base/skeleton: README start path loads app without auto-binding and serves /health + /v1/prices\nok 1 - base/skeleton: README start path loads app without auto-binding and serves /health + /v1/prices\n  ---\n  duration_ms: 751.4095\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 882.5245",
   "history": [
     {
       "exit": 1,
@@ -18,6 +18,12 @@
       "exit": 0,
       "at": "2026-11-27T17:23:13.396Z",
       "head": "c601575ef9fb65bd8dd0678a6a7ae35f54e4b16d",
+      "fingerprint": "e4001c02a4f8e5b192bb1dab68a9c9cda34f45cd0e08cecb4342187e942d345e"
+    },
+    {
+      "exit": 0,
+      "at": "2026-11-27T17:24:45.452Z",
+      "head": "8fd4aee4f4b3bef5e5f7828a0bf379b6dc424b8d",
       "fingerprint": "e4001c02a4f8e5b192bb1dab68a9c9cda34f45cd0e08cecb4342187e942d345e"
     }
   ]
