@@ -26,7 +26,7 @@ function getLatestFetchedAt(rows) {
  *  Required: state OR commodity
  *  Optional: market, commodity, variety, date
  */
-async function getPrices(req, res) {
+async function getPrices(req, res, dbClient = supabase) {
   try {
     const { state, commodity, market, variety, date } = req.query;
 
@@ -61,7 +61,7 @@ async function getPrices(req, res) {
       );
     }
 
-    let query = supabase.from('mandi_prices').select('*');
+    let query = dbClient.from('mandi_prices').select('*');
 
     if (matchedState) query = query.eq('state', matchedState);
     if (commodity) query = query.ilike('commodity', commodity.trim());
@@ -100,7 +100,7 @@ async function getPrices(req, res) {
  * Required params: state AND commodity
  * Optional params: market, from, to
  */
-async function getPriceHistory(req, res) {
+async function getPriceHistory(req, res, dbClient = supabase) {
   try {
     const { state, commodity, market, from, to } = req.query;
 
@@ -141,7 +141,7 @@ async function getPriceHistory(req, res) {
       );
     }
 
-    let query = supabase
+    let query = dbClient
       .from('mandi_prices')
       .select('*')
       .eq('state', matchedState)

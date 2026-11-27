@@ -115,6 +115,7 @@ CREATE INDEX IF NOT EXISTS idx_market ON mandi_prices (market);
 cd backend
 npm install
 npm run dev
+npm test
 ```
 
 ### 3. Run Ingestion Script Manually
@@ -123,6 +124,8 @@ npm run dev
 cd backend
 npm run ingest
 ```
+
+If running daily ingestion from outside India (such as GitHub Actions US runners), configure the Vercel `bom1` (Mumbai) relay secret (`INGEST_RELAY_SECRET`) on both Vercel and GitHub Actions; `backend/scripts/ingest.js` automatically uses `DATA_GOV_RELAY_URL` when set and fetches `api.data.gov.in` directly when unset.
 
 ### 4. Frontend Setup
 
@@ -185,6 +188,7 @@ In your GitHub repository under **Settings → Secrets and variables → Actions
 - `SUPABASE_URL`: Your Supabase Project URL (`https://xxxx.supabase.co`)
 - `SUPABASE_SERVICE_KEY`: Your Supabase Service Role API Key
 - `DATA_GOV_API_KEY`: `<YOUR_DATA_GOV_API_KEY>`
+- `INGEST_RELAY_SECRET`: Shared bearer secret matching the Vercel `INGEST_RELAY_SECRET` environment variable (so GitHub Actions reaches `data.gov.in` via the Mumbai `bom1` relay `/api/data-gov`)
 
 ---
 

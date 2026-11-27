@@ -5,10 +5,10 @@ const { sendSuccess, sendError, normalizeState, SUPPORTED_STATES } = require('..
  * GET /v1/commodities
  * Query params: state (optional), market (optional)
  */
-async function getCommodities(req, res) {
+async function getCommodities(req, res, dbClient = supabase) {
   try {
     const { state, market } = req.query;
-    let query = supabase.from('mandi_prices').select('commodity');
+    let query = dbClient.from('mandi_prices').select('commodity');
 
     let matchedState = null;
     if (state) {

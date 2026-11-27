@@ -5,7 +5,7 @@ const { sendSuccess, sendError, normalizeState, SUPPORTED_STATES } = require('..
  * GET /v1/markets
  * Required query param: state
  */
-async function getMarkets(req, res) {
+async function getMarkets(req, res, dbClient = supabase) {
   try {
     const { state } = req.query;
 
@@ -28,7 +28,7 @@ async function getMarkets(req, res) {
       );
     }
 
-    const { data, error } = await supabase
+    const { data, error } = await dbClient
       .from('mandi_prices')
       .select('market, district')
       .eq('state', matchedState);

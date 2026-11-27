@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node src/index.js",
     "dev": "node --watch src/index.js",
-    "ingest": "node scripts/ingest.js"
+    "ingest": "node scripts/ingest.js",
+    "test": "node --test"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.48.1",
