@@ -1,0 +1,18 @@
+{
+  "id": "J2-1",
+  "exit": 1,
+  "at": "2026-11-27T17:21:19.703Z",
+  "ms": 1027,
+  "head": "ca79fac8bb7e2b92dcbe9950b052b831929f4c78",
+  "dirty": true,
+  "fingerprint": "147a90f42f4f0c7a91108fb65c318b8610e2c2a780d236c467fc337c0b7c96a2",
+  "tail": "TAP version 13\n# Subtest: J2-1: returns all states, full commodities beyond 1,000 rows, full sorted markets, trimmed historical rows, deterministic order(id), and bounded 50k cap\nnot ok 1 - J2-1: returns all states, full commodities beyond 1,000 rows, full sorted markets, trimmed historical rows, deterministic order(id), and bounded 50k cap\n  ---\n  duration_ms: 769.1174\n  type: 'test'\n  location: 'E:\\\\OSC\\\\api-projects\\\\projects\\\\mandi-api\\\\backend\\\\test\\\\api.test.js:37:1'\n  failureType: 'testCodeFailure'\n  error: 'backend/src/index.js must export createApp({ supabaseClient }) without auto-listening on require(): MISSING_CREATE_APP'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    loadCreateApp (E:\\OSC\\api-projects\\projects\\mandi-api\\backend\\test\\helpers.js:207:11)\n    withServer (E:\\OSC\\api-projects\\projects\\mandi-api\\backend\\test\\helpers.js:221:21)\n    TestContext.<anonymous> (E:\\OSC\\api-projects\\projects\\mandi-api\\backend\\test\\api.test.js:66:9)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 859.2489",
+  "history": [
+    {
+      "exit": 1,
+      "at": "2026-11-27T17:21:19.703Z",
+      "head": "ca79fac8bb7e2b92dcbe9950b052b831929f4c78",
+      "fingerprint": "147a90f42f4f0c7a91108fb65c318b8610e2c2a780d236c467fc337c0b7c96a2"
+    }
+  ]
+}

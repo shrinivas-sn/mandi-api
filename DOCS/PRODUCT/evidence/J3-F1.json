@@ -1,0 +1,18 @@
+{
+  "id": "J3-F1",
+  "exit": 1,
+  "at": "2026-11-27T17:21:22.764Z",
+  "ms": 643,
+  "head": "ca79fac8bb7e2b92dcbe9950b052b831929f4c78",
+  "dirty": true,
+  "fingerprint": "ec80c09916f4fa58166bbbc6c36b568858e2e89b84397b602b5e49b091d24a08",
+  "tail": "TAP version 13\n# Subtest: J3-F1: returns sanitized HTTP 500 JSON error on Supabase error for /v1/prices and /v1/prices/history\nnot ok 1 - J3-F1: returns sanitized HTTP 500 JSON error on Supabase error for /v1/prices and /v1/prices/history\n  ---\n  duration_ms: 385.5047\n  type: 'test'\n  location: 'E:\\\\OSC\\\\api-projects\\\\projects\\\\mandi-api\\\\backend\\\\test\\\\api.test.js:213:1'\n  failureType: 'testCodeFailure'\n  error: 'backend/src/index.js must export createApp({ supabaseClient }) without auto-listening on require(): MISSING_CREATE_APP'\n  code: 'ERR_TEST_FAILURE'\n  stack: |-\n    loadCreateApp (E:\\OSC\\api-projects\\projects\\mandi-api\\backend\\test\\helpers.js:207:11)\n    withServer (E:\\OSC\\api-projects\\projects\\mandi-api\\backend\\test\\helpers.js:221:21)\n    TestContext.<anonymous> (E:\\OSC\\api-projects\\projects\\mandi-api\\backend\\test\\api.test.js:218:9)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 477.1279",
+  "history": [
+    {
+      "exit": 1,
+      "at": "2026-11-27T17:21:22.764Z",
+      "head": "ca79fac8bb7e2b92dcbe9950b052b831929f4c78",
+      "fingerprint": "ec80c09916f4fa58166bbbc6c36b568858e2e89b84397b602b5e49b091d24a08"
+    }
+  ]
+}

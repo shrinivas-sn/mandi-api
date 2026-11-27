@@ -1,0 +1,115 @@
+{
+  "at": "2026-11-27T17:22:01.479Z",
+  "head": "ca79fac8bb7e2b92dcbe9950b052b831929f4c78",
+  "dirty": true,
+  "results": [
+    {
+      "id": "J1-1",
+      "exit": 1
+    },
+    {
+      "id": "J1-F1",
+      "exit": 1
+    },
+    {
+      "id": "J1-F2",
+      "exit": 1
+    },
+    {
+      "id": "J1-F3",
+      "exit": 1
+    },
+    {
+      "id": "J2-1",
+      "exit": 1
+    },
+    {
+      "id": "J2-F1",
+      "exit": 1
+    },
+    {
+      "id": "J2-F2",
+      "exit": 1
+    },
+    {
+      "id": "J3-1",
+      "exit": 1
+    },
+    {
+      "id": "J3-F1",
+      "exit": 1
+    },
+    {
+      "id": "J3-F2",
+      "exit": 1
+    },
+    {
+      "id": "base/skeleton",
+      "exit": 1
+    },
+    {
+      "id": "base/secrets",
+      "exit": 0
+    },
+    {
+      "id": "base/dependencies",
+      "exit": 1
+    },
+    {
+      "id": "base/errors-visible",
+      "exit": 1
+    },
+    {
+      "id": "base/config-checked",
+      "exit": 1
+    },
+    {
+      "id": "base/data-restore",
+      "exit": 1
+    },
+    {
+      "id": "base/rollback",
+      "exit": 1
+    },
+    {
+      "id": "http-api/contract",
+      "exit": 1
+    },
+    {
+      "id": "http-api/input-validation",
+      "exit": 1
+    },
+    {
+      "id": "http-api/repeat-safe",
+      "exit": 1
+    },
+    {
+      "id": "http-api/health",
+      "exit": 1
+    },
+    {
+      "id": "data-pipeline/rerun-safe",
+      "exit": 0
+    },
+    {
+      "id": "data-pipeline/crash-resume",
+      "exit": 0
+    },
+    {
+      "id": "data-pipeline/upstream-change",
+      "exit": 1
+    },
+    {
+      "id": "data-pipeline/backfill",
+      "exit": 0
+    },
+    {
+      "id": "data-pipeline/freshness-alert",
+      "exit": 0
+    },
+    {
+      "id": "data-pipeline/copy-run",
+      "exit": 1
+    }
+  ]
+}

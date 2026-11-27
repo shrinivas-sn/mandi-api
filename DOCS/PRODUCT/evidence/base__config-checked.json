@@ -1,0 +1,18 @@
+{
+  "id": "base/config-checked",
+  "exit": 1,
+  "at": "2026-11-27T17:21:34.038Z",
+  "ms": 5485,
+  "head": "ca79fac8bb7e2b92dcbe9950b052b831929f4c78",
+  "dirty": true,
+  "fingerprint": "d4e24ee217cc96601b0478efb5c840e1ae00d25356f5d561616f1272bb4d26ae",
+  "tail": "    \n    'Starting Daily Mandi Price Ingestion at 2026-11-27T17:21:29.150Z...\\n' +\n      '\\n' +\n      '========================================\\n' +\n      'Fetching Mandi prices for state: \"Maharashtra\"...\\n' +\n      '========================================\\n' +\n      '\\n' +\n      'Attempt 1 failed for state query: HTTP 403 Forbidden. Retrying in 3000ms...\\n' +\n      'Attempt 2 failed for state query: HTTP 403 Forbidden. Retrying in 6000ms...\\n'\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n  actual: |-\n    Starting Daily Mandi Price Ingestion at 2026-11-27T17:21:29.150Z...\n    \n    ========================================\n    Fetching Mandi prices for state: \"Maharashtra\"...\n    ========================================\n    \n    Attempt 1 failed for state query: HTTP 403 Forbidden. Retrying in 3000ms...\n    Attempt 2 failed for state query: HTTP 403 Forbidden. Retrying in 6000ms...\n    \n  operator: 'match'\n  stack: |-\n    TestContext.<anonymous> (E:\\OSC\\api-projects\\projects\\mandi-api\\backend\\test\\quality.test.js:165:12)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.start (node:internal/test_runner/test:944:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 5317.0805",
+  "history": [
+    {
+      "exit": 1,
+      "at": "2026-11-27T17:21:34.038Z",
+      "head": "ca79fac8bb7e2b92dcbe9950b052b831929f4c78",
+      "fingerprint": "d4e24ee217cc96601b0478efb5c840e1ae00d25356f5d561616f1272bb4d26ae"
+    }
+  ]
+}

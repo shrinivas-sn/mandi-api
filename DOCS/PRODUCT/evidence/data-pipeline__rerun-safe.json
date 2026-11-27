@@ -1,0 +1,18 @@
+{
+  "id": "data-pipeline/rerun-safe",
+  "exit": 0,
+  "at": "2026-11-27T17:21:45.308Z",
+  "ms": 4557,
+  "head": "ca79fac8bb7e2b92dcbe9950b052b831929f4c78",
+  "dirty": true,
+  "fingerprint": "708efc8541510700d5ec46b7b3f27525c084bb81e322e0e4c83bf21cdc5de33c",
+  "tail": "TAP version 13\n# Subtest: data-pipeline/rerun-safe: executing ingestion twice on identical input yields zero duplicates\nok 1 - data-pipeline/rerun-safe: executing ingestion twice on identical input yields zero duplicates\n  ---\n  duration_ms: 4302.4566\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 4391.8916",
+  "history": [
+    {
+      "exit": 0,
+      "at": "2026-11-27T17:21:45.308Z",
+      "head": "ca79fac8bb7e2b92dcbe9950b052b831929f4c78",
+      "fingerprint": "708efc8541510700d5ec46b7b3f27525c084bb81e322e0e4c83bf21cdc5de33c"
+    }
+  ]
+}
