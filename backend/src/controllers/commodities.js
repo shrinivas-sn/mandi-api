@@ -1,4 +1,4 @@
-const { supabase } = require('../db');
+const { supabase, fetchAllRows } = require('../db');
 const { sendSuccess, sendError, normalizeState, SUPPORTED_STATES } = require('../validators');
 
 /**
@@ -8,7 +8,6 @@ const { sendSuccess, sendError, normalizeState, SUPPORTED_STATES } = require('..
 async function getCommodities(req, res, dbClient = supabase) {
   try {
     const { state, market } = req.query;
-    let query = dbClient.from('mandi_prices').select('commodity');
 
     let matchedState = null;
     if (state) {
@@ -21,31 +20,33 @@ async function getCommodities(req, res, dbClient = supabase) {
           404
         );
       }
-      query = query.eq('state', matchedState);
     }
 
-    if (market && market.trim()) {
-      query = query.ilike('market', `%${market.trim()}%`);
+    const trimmedMarket = market && market.trim() ? market.trim() : null;
+
+    const { data, error } = await fetchAllRows(() => {
+      let query = dbClient.from('mandi_prices').select('commodity');
+      if (matchedState) query = query.eq('state', matchedState);
+      if (trimmedMarket) query = query.ilike('market', `%${trimmedMarket}%`);
+      return query;
+    });
+
+    if (error) {
+      console.error('Database query error in /v1/commodities:', error);
+      return sendError(res, 'DB_ERROR', 'Failed to fetch commodities from database.', 500);
     }
 
-    const { data, error } = await query;
-
-    if (error || !data) {
-      return sendSuccess(res, [], {
-        state: matchedState || null,
-        market: market || null
-      });
-    }
-
-    // Extract unique commodities
-    const uniqueCommodities = Array.from(new Set(data.map(item => item.commodity))).sort();
+    const uniqueCommodities = Array.from(
+      new Set((data || []).map((item) => (item.commodity || '').trim()).filter(Boolean))
+    ).sort();
 
     return sendSuccess(res, uniqueCommodities, {
       state: matchedState || 'ALL',
-      market: market || 'ALL'
+      market: market || 'ALL',
     });
   } catch (err) {
-    return sendError(res, 'SERVER_ERROR', err.message, 500);
+    console.error('Unhandled error in /v1/commodities:', err);
+    return sendError(res, 'SERVER_ERROR', 'An unexpected error occurred.', 500);
   }
 }
 

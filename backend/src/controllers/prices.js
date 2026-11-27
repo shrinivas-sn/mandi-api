@@ -1,4 +1,4 @@
-const { supabase } = require('../db');
+const { supabase, fetchAllRows } = require('../db');
 const { sendSuccess, sendError, normalizeState, isValidDateString, SUPPORTED_STATES } = require('../validators');
 
 /**
@@ -8,7 +8,7 @@ function getLatestFetchedAt(rows) {
   if (!rows || rows.length === 0) return null;
   let maxTime = 0;
   let maxIso = null;
-  rows.forEach(r => {
+  rows.forEach((r) => {
     if (r.fetched_at) {
       const t = new Date(r.fetched_at).getTime();
       if (t > maxTime) {
@@ -69,16 +69,13 @@ async function getPrices(req, res, dbClient = supabase) {
     if (variety) query = query.ilike('variety', `%${variety.trim()}%`);
     if (date) query = query.eq('arrival_date', date);
 
-    query = query.order('arrival_date', { ascending: false }).limit(200);
+    query = query.order('arrival_date', { ascending: false }).order('id', { ascending: true }).limit(200);
 
     const { data, error } = await query;
 
     if (error) {
-      return sendSuccess(res, [], {
-        state: matchedState || state || null,
-        commodity: commodity || null,
-        note: 'No records match your query or database table is initializing'
-      });
+      console.error('Database query error in /v1/prices:', error);
+      return sendError(res, 'DB_ERROR', 'Failed to fetch prices from database.', 500);
     }
 
     const latestFetchedAt = getLatestFetchedAt(data);
@@ -88,10 +85,11 @@ async function getPrices(req, res, dbClient = supabase) {
       commodity: commodity || 'ALL',
       market: market || 'ALL',
       date: date || 'LATEST',
-      latest_fetched_at: latestFetchedAt
+      latest_fetched_at: latestFetchedAt,
     });
   } catch (err) {
-    return sendError(res, 'SERVER_ERROR', err.message, 500);
+    console.error('Unhandled error in /v1/prices:', err);
+    return sendError(res, 'SERVER_ERROR', 'An unexpected error occurred.', 500);
   }
 }
 
@@ -141,60 +139,58 @@ async function getPriceHistory(req, res, dbClient = supabase) {
       );
     }
 
-    let query = dbClient
-      .from('mandi_prices')
-      .select('*')
-      .eq('state', matchedState)
-      .ilike('commodity', commodity.trim());
+    const trimmedMarket = market ? market.trim() : null;
 
-    if (market) {
-      query = query.ilike('market', `%${market.trim()}%`);
+    const { data, error } = await fetchAllRows(() => {
+      let query = dbClient
+        .from('mandi_prices')
+        .select('*')
+        .eq('state', matchedState)
+        .ilike('commodity', commodity.trim());
+
+      if (trimmedMarket) query = query.ilike('market', `%${trimmedMarket}%`);
+      if (from) query = query.gte('arrival_date', from);
+      if (to) query = query.lte('arrival_date', to);
+
+      return query.order('arrival_date', { ascending: true });
+    });
+
+    if (error) {
+      console.error('Database query error in /v1/prices/history:', error);
+      return sendError(res, 'DB_ERROR', 'Failed to fetch price history from database.', 500);
     }
 
-    if (from) query = query.gte('arrival_date', from);
-    if (to) query = query.lte('arrival_date', to);
-
-    query = query.order('arrival_date', { ascending: true });
-
-    const { data, error } = await query;
-
-    if (error || !data) {
-      return sendSuccess(res, [], {
-        state: matchedState,
-        commodity
-      });
-    }
-
-    const latestFetchedAt = getLatestFetchedAt(data);
+    const rows = data || [];
+    const latestFetchedAt = getLatestFetchedAt(rows);
 
     if (market) {
-      return sendSuccess(res, data, {
+      return sendSuccess(res, rows, {
         state: matchedState,
         commodity,
         market,
         mode: 'MARKET_SPECIFIC',
-        latest_fetched_at: latestFetchedAt
+        latest_fetched_at: latestFetchedAt,
       });
     }
 
     const dateMap = new Map();
-    data.forEach(row => {
+    rows.forEach((row) => {
       const d = row.arrival_date;
       if (!dateMap.has(d)) {
         dateMap.set(d, {
           arrival_date: d,
           modal_prices: [],
           min_prices: [],
-          max_prices: []
+          max_prices: [],
         });
       }
       const entry = dateMap.get(d);
-      if (row.modal_price != null) entry.modal_prices.push(Number(row.modal_price));
-      if (row.min_price != null) entry.min_prices.push(Number(row.min_price));
-      if (row.max_price != null) entry.max_prices.push(Number(row.max_price));
+      if (row.modal_price != null && Number.isFinite(Number(row.modal_price))) entry.modal_prices.push(Number(row.modal_price));
+      if (row.min_price != null && Number.isFinite(Number(row.min_price))) entry.min_prices.push(Number(row.min_price));
+      if (row.max_price != null && Number.isFinite(Number(row.max_price))) entry.max_prices.push(Number(row.max_price));
     });
 
-    const aggregatedHistory = Array.from(dateMap.values()).map(item => {
+    const aggregatedHistory = Array.from(dateMap.values()).map((item) => {
       const avgModal = item.modal_prices.length > 0
         ? Math.round(item.modal_prices.reduce((a, b) => a + b, 0) / item.modal_prices.length)
         : null;
@@ -210,7 +206,7 @@ async function getPriceHistory(req, res, dbClient = supabase) {
         avg_modal_price: avgModal,
         avg_min_price: avgMin,
         avg_max_price: avgMax,
-        data_points: item.modal_prices.length
+        data_points: item.modal_prices.length,
       };
     });
 
@@ -218,14 +214,15 @@ async function getPriceHistory(req, res, dbClient = supabase) {
       state: matchedState,
       commodity,
       mode: 'STATE_AVERAGE',
-      latest_fetched_at: latestFetchedAt
+      latest_fetched_at: latestFetchedAt,
     });
   } catch (err) {
-    return sendError(res, 'SERVER_ERROR', err.message, 500);
+    console.error('Unhandled error in /v1/prices/history:', err);
+    return sendError(res, 'SERVER_ERROR', 'An unexpected error occurred.', 500);
   }
 }
 
 module.exports = {
   getPrices,
-  getPriceHistory
+  getPriceHistory,
 };

@@ -1,4 +1,4 @@
-const { supabase } = require('../db');
+const { supabase, fetchAllRows } = require('../db');
 const { sendSuccess, sendError, normalizeState, SUPPORTED_STATES } = require('../validators');
 
 /**
@@ -28,28 +28,36 @@ async function getMarkets(req, res, dbClient = supabase) {
       );
     }
 
-    const { data, error } = await dbClient
-      .from('mandi_prices')
-      .select('market, district')
-      .eq('state', matchedState);
+    const { data, error } = await fetchAllRows(() =>
+      dbClient
+        .from('mandi_prices')
+        .select('market, district')
+        .eq('state', matchedState)
+    );
 
     if (error) {
-      return sendSuccess(res, [], { state: matchedState });
+      console.error('Database query error in /v1/markets:', error);
+      return sendError(res, 'DB_ERROR', 'Failed to fetch markets from database.', 500);
     }
 
-    // De-duplicate markets with district info
+    // Deduplicate trimmed historical rows with district info
     const marketMap = new Map();
-    data.forEach(item => {
-      if (item.market && !marketMap.has(item.market)) {
-        marketMap.set(item.market, { market: item.market, district: item.district });
-      }
+    (data || []).forEach((item) => {
+      const cleanMarket = (item.market || '').trim();
+      if (!cleanMarket || marketMap.has(cleanMarket)) return;
+      const cleanDistrict = (item.district || '').trim();
+      marketMap.set(cleanMarket, {
+        market: cleanMarket,
+        district: cleanDistrict || item.district || null,
+      });
     });
 
     const markets = Array.from(marketMap.values()).sort((a, b) => a.market.localeCompare(b.market));
 
     return sendSuccess(res, markets, { state: matchedState });
   } catch (err) {
-    return sendError(res, 'SERVER_ERROR', err.message, 500);
+    console.error('Unhandled error in /v1/markets:', err);
+    return sendError(res, 'SERVER_ERROR', 'An unexpected error occurred.', 500);
   }
 }
 
