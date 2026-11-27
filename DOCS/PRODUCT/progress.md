@@ -46,6 +46,7 @@
 - 2026-11-27 Specify: Declined 4 outside-service live checks via `wf na` (`J1/live/data-gov-in-api`, `J1/live/supabase-database`, `J2/live/supabase-database`, `J3/live/supabase-database`) per owner words; combined `re-review` at `c0658a4e54b7` closed all 7 prior findings and passed all 4 lenses (`not reported` tokens in Antigravity logs); owner approved plan (`wf approve plan`).
 - 2026-11-27 lock J3-1: build: fix J3-1 Mandi-1 vs Mandi-10 fixture collision
 - 2026-11-27 Build: QA (`qa-decide`) confirmed `J3-1` test fixture collision (`Mandi-1`..`Mandi-10`), zero-padded fixture markets to `Mandi-01`..`Mandi-10`, and re-locked `J3-1` (`not reported` tokens in Antigravity logs). Finished J1/J2/J3 implementation fixes.
+- 2026-11-27 Verify: Ran `wf check --all` (27/27 exit 0, `dirty: false`). Combined `verify-review` at `7a4f5bd` logged 2 `minor` findings (`security` repeated array query params, `code` whitespace-only `market` mode + `README.md` line 76); fixed both (`e0951d4`), re-ran `wf check --all` (27/27 exit 0, `dirty: false` at `7629d97`), and combined `re-review` closed both minors with all 5 lenses clean (`not reported` tokens in Antigravity logs).
 
 ## Problems
 
@@ -63,3 +64,4 @@
 | 2026-11-27 | specify | reviewer | standard | subagent (self) | not reported | 2 |
 | 2026-11-27 | build | qa | standard | subagent (self) | not reported | 1 |
 | 2026-11-27 | verify | reviewer | standard | subagent (self) | not reported | 3 |
+| 2026-11-27 | verify | reviewer | standard | subagent (self) | not reported | 1 |
