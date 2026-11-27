@@ -34,12 +34,33 @@ function makeManyRows(count, state = 'Maharashtra') {
   return rows;
 }
 
-test('J2-1: returns all states, full commodities beyond 1,000 rows, and full sorted markets', async () => {
+test('J2-1: returns all states, full commodities beyond 1,000 rows, full sorted markets, trimmed historical rows, deterministic order(id), and bounded 50k cap', async () => {
   const rows = makeManyRows(1250, 'Maharashtra');
   // Put 'Zucchini' only past row 1,050 so unpaginated 1,000-row cap drops it
   for (let i = 0; i < 1050; i++) {
     if (rows[i].commodity === 'Zucchini') rows[i].commodity = 'Onion';
+    rows[i].id = i + 1;
   }
+  for (let i = 1050; i < rows.length; i++) {
+    rows[i].id = i + 1;
+  }
+  // Historical trailing-space rows that should deduplicate cleanly on read
+  rows.push(
+    {
+      ...rows[0],
+      id: 9001,
+      commodity: 'Onion  ',
+      market: 'Market-0001 ',
+      district: 'District-01 ',
+    },
+    {
+      ...rows[0],
+      id: 9002,
+      commodity: ' Zucchini ',
+      market: 'Market-0001  ',
+      district: 'District-01',
+    }
+  );
   const fakeDb = createFakeSupabase(rows);
 
   await withServer(fakeDb, async ({ baseUrl }) => {
@@ -54,19 +75,43 @@ test('J2-1: returns all states, full commodities beyond 1,000 rows, and full sor
     const commBody = await commRes.json();
     assert.equal(commBody.success, true);
     assert.ok(commBody.data.includes('Zucchini'), 'commodities past row 1,000 must not be truncated');
+    assert.equal(commBody.data.filter((c) => c.trim() === 'Onion').length, 1, 'trailing spaces in DB must deduplicate on read');
+    assert.equal(commBody.data.filter((c) => c.trim() === 'Zucchini').length, 1);
     assert.equal(commBody.meta.state, 'Maharashtra');
 
     const mktRes = await fetch(`${baseUrl}/v1/markets?state=Maharashtra`);
     assert.equal(mktRes.status, 200);
     const mktBody = await mktRes.json();
     assert.equal(mktBody.success, true);
-    assert.equal(mktBody.data.length, 1250, 'markets past row 1,000 must not be truncated');
+    assert.equal(mktBody.data.length, 1250, 'markets past row 1,000 must not be truncated or duplicated by trailing spaces');
     assert.equal(mktBody.data[0].market, 'Market-0001');
     assert.equal(mktBody.data[1249].market, 'Market-1250');
+
+    const rangedSelects = fakeDb.calls.selects.filter((s) => s.range != null);
+    assert.ok(rangedSelects.length >= 4, 'expected paginated range selects');
+    assert.ok(
+      rangedSelects.every((s) => s.orderBys.some((o) => o.col === 'id')),
+      'every paginated .range() query must include .order("id") tiebreaker'
+    );
+  });
+
+  // Verify pagination stops cleanly at 50,000 rows (50 pages) instead of looping unboundedly
+  const hugeRows = makeManyRows(50500, 'Punjab').map((r, idx) => ({
+    ...r,
+    id: idx + 1,
+    market: `BulkMarket-${String(idx + 1).padStart(5, '0')}`,
+  }));
+  const hugeDb = createFakeSupabase(hugeRows);
+  await withServer(hugeDb, async ({ baseUrl }) => {
+    const res = await fetch(`${baseUrl}/v1/markets?state=Punjab`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.data.length, 50000);
+    assert.equal(hugeDb.calls.ranges.length, 50);
   });
 });
 
-test('J2-F1: returns HTTP 500 JSON error on Supabase error for /v1/commodities and /v1/markets', async () => {
+test('J2-F1: logs raw DB error internally and returns sanitized HTTP 500 JSON error on /v1/commodities and /v1/markets', async () => {
   const fakeDb = createFakeSupabase([], {
     selectError: { message: 'connection refused', code: 'ECONNREFUSED' },
   });
@@ -76,13 +121,15 @@ test('J2-F1: returns HTTP 500 JSON error on Supabase error for /v1/commodities a
     assert.equal(commRes.status, 500);
     const commBody = await commRes.json();
     assert.equal(commBody.success, false);
-    assert.ok(commBody.error?.code);
+    assert.equal(commBody.error?.code, 'DB_ERROR');
+    assert.equal(/connection refused|ECONNREFUSED/i.test(JSON.stringify(commBody)), false);
 
     const mktRes = await fetch(`${baseUrl}/v1/markets?state=Maharashtra`);
     assert.equal(mktRes.status, 500);
     const mktBody = await mktRes.json();
     assert.equal(mktBody.success, false);
-    assert.ok(mktBody.error?.code);
+    assert.equal(mktBody.error?.code, 'DB_ERROR');
+    assert.equal(/connection refused|ECONNREFUSED/i.test(JSON.stringify(mktBody)), false);
   });
 });
 
@@ -153,10 +200,17 @@ test('J3-1: /v1/prices caps at 200 latest rows and /v1/prices/history aggregates
     const mktHistBody = await mktHistRes.json();
     assert.equal(mktHistBody.meta.mode, 'MARKET_SPECIFIC');
     assert.equal(mktHistBody.data.length, 125);
+
+    const rangedSelects = fakeDb.calls.selects.filter((s) => s.range != null);
+    assert.ok(rangedSelects.length >= 2);
+    assert.ok(
+      rangedSelects.every((s) => s.orderBys.some((o) => o.col === 'id')),
+      'every paginated /v1/prices/history .range() query must include .order("id") tiebreaker'
+    );
   });
 });
 
-test('J3-F1: returns HTTP 500 JSON error on Supabase error for /v1/prices and /v1/prices/history', async () => {
+test('J3-F1: returns sanitized HTTP 500 JSON error on Supabase error for /v1/prices and /v1/prices/history', async () => {
   const fakeDb = createFakeSupabase([], {
     selectError: { message: 'database timeout', code: '57014' },
   });
@@ -166,13 +220,15 @@ test('J3-F1: returns HTTP 500 JSON error on Supabase error for /v1/prices and /v
     assert.equal(pRes.status, 500);
     const pBody = await pRes.json();
     assert.equal(pBody.success, false);
-    assert.ok(pBody.error?.code);
+    assert.equal(pBody.error?.code, 'DB_ERROR');
+    assert.equal(/database timeout|57014/i.test(JSON.stringify(pBody)), false);
 
     const hRes = await fetch(`${baseUrl}/v1/prices/history?state=Maharashtra&commodity=Onion`);
     assert.equal(hRes.status, 500);
     const hBody = await hRes.json();
     assert.equal(hBody.success, false);
-    assert.ok(hBody.error?.code);
+    assert.equal(hBody.error?.code, 'DB_ERROR');
+    assert.equal(/database timeout|57014/i.test(JSON.stringify(hBody)), false);
   });
 });
 
@@ -206,11 +262,15 @@ test('J3-F2: validates missing params, invalid YYYY-MM-DD dates, and unknown sta
   });
 });
 
-test('http-api/contract: all documented endpoints match standardized envelopes and routes', async () => {
+test('http-api/contract: all documented endpoints and trust proxy setting match standardized envelopes and routes', async () => {
   const fakeDb = createFakeSupabase(makeManyRows(3, 'Maharashtra'));
 
-  await withServer(fakeDb, async ({ baseUrl }) => {
-    const root = await fetch(`${baseUrl}/v1`);
+  await withServer(fakeDb, async ({ baseUrl, app }) => {
+    assert.equal(app.get('trust proxy'), 1, 'trust proxy must be set for express-rate-limit v7 behind Render');
+
+    const root = await fetch(`${baseUrl}/v1`, {
+      headers: { 'X-Forwarded-For': '203.0.113.10' },
+    });
     assert.equal(root.status, 200);
     const rootBody = await root.json();
     assert.equal(rootBody.success, true);

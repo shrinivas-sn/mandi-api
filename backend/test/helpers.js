@@ -48,7 +48,7 @@ function createFakeSupabase(initialRows = [], options = {}) {
       op: 'select',
       columns: '*',
       filters: [],
-      orderBy: null,
+      orderBys: [],
       limitCount: null,
       rangeBounds: null,
       upsertRows: null,
@@ -85,7 +85,7 @@ function createFakeSupabase(initialRows = [], options = {}) {
         return builder;
       },
       order(col, { ascending = true } = {}) {
-        state.orderBy = { col, ascending };
+        state.orderBys.push({ col, ascending });
         return builder;
       },
       limit(n) {
@@ -127,6 +127,7 @@ function createFakeSupabase(initialRows = [], options = {}) {
 
         calls.selects.push({
           columns: state.columns,
+          orderBys: [...state.orderBys],
           range: state.rangeBounds,
           limit: state.limitCount,
         });
@@ -143,13 +144,14 @@ function createFakeSupabase(initialRows = [], options = {}) {
 
         let rows = store.filter((r) => state.filters.every((fn) => fn(r)));
 
-        if (state.orderBy) {
-          const { col, ascending } = state.orderBy;
+        if (state.orderBys.length > 0) {
           rows = [...rows].sort((a, b) => {
-            const av = a[col] ?? '';
-            const bv = b[col] ?? '';
-            if (av < bv) return ascending ? -1 : 1;
-            if (av > bv) return ascending ? 1 : -1;
+            for (const { col, ascending } of state.orderBys) {
+              const av = a[col] ?? '';
+              const bv = b[col] ?? '';
+              if (av < bv) return ascending ? -1 : 1;
+              if (av > bv) return ascending ? 1 : -1;
+            }
             return 0;
           });
         }
@@ -249,6 +251,7 @@ function runIngestBoundary(scenario = {}) {
     httpStatusByState: scenario.httpStatusByState || {},
     timeoutStates: scenario.timeoutStates || [],
     upsertError: scenario.upsertError || null,
+    failOnUpsertCall: scenario.failOnUpsertCall || null,
     initialRows: scenario.initialRows || [],
     fastTimers: scenario.fastTimers !== false,
   }));
@@ -280,14 +283,20 @@ function conflictKey(row) {
 const store = (scenario.initialRows || []).map((r) => ({ ...r }));
 const upserts = [];
 const fetchCalls = [];
+const seenSignals = [];
+let upsertCallNum = 0;
 
 const fakeSupabase = {
   from(table) {
     return {
       async upsert(rows, opts = {}) {
+        upsertCallNum += 1;
         const list = Array.isArray(rows) ? rows : [rows];
         upserts.push({ table, count: list.length, rows: list, opts });
-        if (scenario.upsertError) {
+        if (scenario.failOnUpsertCall && upsertCallNum === scenario.failOnUpsertCall) {
+          return { data: null, error: scenario.upsertError || { code: 'XX000', message: 'partial batch upsert failure' } };
+        }
+        if (!scenario.failOnUpsertCall && scenario.upsertError) {
           return { data: null, error: scenario.upsertError };
         }
         const byKey = new Map(store.map((r, idx) => [conflictKey(r), idx]));
@@ -316,21 +325,35 @@ require.cache[dbPath] = {
 
 globalThis.fetch = async (url, options = {}) => {
   const parsed = new URL(String(url));
-  const state = parsed.searchParams.get('filters[state.keyword]') || '';
+  const state = parsed.searchParams.get('filters[state.keyword]') || parsed.searchParams.get('state') || '';
   const offset = Number(parsed.searchParams.get('offset') || '0');
   const limit = Number(parsed.searchParams.get('limit') || '100');
   const signal = options ? options.signal : undefined;
+  let signalIndex = -1;
+  if (signal) {
+    signalIndex = seenSignals.indexOf(signal);
+    if (signalIndex === -1) {
+      seenSignals.push(signal);
+      signalIndex = seenSignals.length - 1;
+    }
+  }
+  const headers = options && options.headers ? { ...options.headers } : {};
 
   fetchCalls.push({
+    url: parsed.toString(),
+    pathname: parsed.pathname,
+    hasQueryApiKey: parsed.searchParams.has('api-key'),
+    headers,
     state,
     offset,
     limit,
+    signalId: signalIndex,
     hasSignal: Boolean(signal),
     isAbortSignal: typeof AbortSignal !== 'undefined' && signal instanceof AbortSignal,
   });
 
   if ((scenario.timeoutStates || []).includes(state)) {
-    const err = new Error('fetch failed');
+    const err = new Error('fetch failed (' + parsed.toString() + ')');
     err.cause = { code: 'UND_ERR_CONNECT_TIMEOUT', message: 'Connect Timeout Error' };
     throw err;
   }
@@ -370,7 +393,7 @@ globalThis.fetch = async (url, options = {}) => {
 };
 
 process.on('exit', () => {
-  fs.writeFileSync(resultPath, JSON.stringify({ fetchCalls, upserts, storeRows: store }));
+  fs.writeFileSync(resultPath, JSON.stringify({ fetchCalls, upserts, storeRows: store, distinctSignals: seenSignals.length }));
 });
 `;
 
@@ -381,7 +404,17 @@ process.on('exit', () => {
     if (scenario.omitApiKey) {
       delete env.DATA_GOV_API_KEY;
     } else {
-      env.DATA_GOV_API_KEY = env.DATA_GOV_API_KEY || 'test-api-key';
+      env.DATA_GOV_API_KEY = scenario.apiKey || env.DATA_GOV_API_KEY || 'test-api-key';
+    }
+    if (scenario.relayUrl) {
+      env.DATA_GOV_RELAY_URL = scenario.relayUrl;
+    } else {
+      delete env.DATA_GOV_RELAY_URL;
+    }
+    if (scenario.relaySecret) {
+      env.INGEST_RELAY_SECRET = scenario.relaySecret;
+    } else {
+      delete env.INGEST_RELAY_SECRET;
     }
     env.SUPABASE_URL = 'https://example.supabase.co';
     env.SUPABASE_SERVICE_KEY = 'test-service-key';

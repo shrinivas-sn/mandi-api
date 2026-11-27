@@ -1,13 +1,33 @@
 'use strict';
 
+const fs = require('fs');
+const path = require('path');
+const { pathToFileURL } = require('url');
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { SUPPORTED_STATES } = require('../scripts/states.config');
 const {
+  REPO_ROOT,
   createFakeSupabase,
   withServer,
   runIngestBoundary,
 } = require('./helpers');
+
+function makeMockRes() {
+  const out = { statusCode: 200, headers: {}, body: null };
+  return {
+    out,
+    setHeader(k, v) { out.headers[k.toLowerCase()] = v; },
+    status(code) {
+      out.statusCode = code;
+      return this;
+    },
+    json(payload) {
+      out.body = payload;
+      return this;
+    },
+  };
+}
 
 function makeRecord(state, idx, overrides = {}) {
   return {
@@ -33,7 +53,7 @@ function buildAllStatesPayload(perStateCount = 1) {
   return pagesByState;
 }
 
-test('J1-1: ingests paginated 5-state records, trims whitespace, converts dates, and deduplicates', () => {
+test('J1-1: ingests paginated 5-state records, trims whitespace before defaults, works via Mumbai relay & workflow, and deduplicates', async () => {
   const pagesByState = buildAllStatesPayload(1);
   // Maharashtra has 102 records across 2 pages plus trailing-space duplicates that must collapse to one row
   pagesByState.Maharashtra = [
@@ -43,8 +63,8 @@ test('J1-1: ingests paginated 5-state records, trims whitespace, converts dates,
       district: ' Nagpur ',
       market: ' Nagpur APMC  ',
       commodity: ' Onion ',
-      variety: ' Red ',
-      grade: ' FAQ ',
+      variety: '   ',
+      grade: '  ',
       arrival_date: '27/11/2026',
     }),
     makeRecord('Maharashtra', 201, {
@@ -52,20 +72,33 @@ test('J1-1: ingests paginated 5-state records, trims whitespace, converts dates,
       district: 'Nagpur',
       market: 'Nagpur APMC',
       commodity: 'Onion',
-      variety: 'Red',
+      variety: 'FAQ',
       grade: 'FAQ',
       arrival_date: '27/11/2026',
       modal_price: '1400',
     }),
   ];
 
-  const res = runIngestBoundary({ pagesByState });
+  const res = runIngestBoundary({
+    pagesByState,
+    relayUrl: 'https://mandi-api.vercel.app/api/data-gov',
+    relaySecret: 'test-relay-secret',
+  });
   assert.equal(res.exitCode, 0, `expected exit 0, got ${res.exitCode}\n${res.stderr}`);
 
   const mhFetchOffsets = res.fetchCalls
     .filter((c) => c.state === 'Maharashtra')
     .map((c) => c.offset);
   assert.deepEqual(mhFetchOffsets, [0, 100]);
+  assert.ok(
+    res.fetchCalls.every(
+      (c) => c.pathname === '/api/data-gov'
+        && !c.hasQueryApiKey
+        && c.headers.Authorization === 'Bearer test-relay-secret'
+        && c.headers['x-data-gov-api-key'] === 'test-api-key'
+    ),
+    'relay mode must send Bearer secret + x-data-gov-api-key headers without api-key in query'
+  );
 
   const nagpurRows = res.storeRows.filter(
     (r) => r.state.trim() === 'Maharashtra' && r.market.trim() === 'Nagpur APMC' && r.commodity.trim() === 'Onion'
@@ -74,16 +107,59 @@ test('J1-1: ingests paginated 5-state records, trims whitespace, converts dates,
   assert.equal(nagpurRows[0].market, 'Nagpur APMC');
   assert.equal(nagpurRows[0].commodity, 'Onion');
   assert.equal(nagpurRows[0].district, 'Nagpur');
-  assert.equal(nagpurRows[0].variety, 'Red');
+  assert.equal(nagpurRows[0].variety, 'FAQ');
   assert.equal(nagpurRows[0].grade, 'FAQ');
   assert.equal(nagpurRows[0].arrival_date, '2026-11-27');
 
   for (const state of SUPPORTED_STATES) {
     assert.ok(res.storeRows.some((r) => r.state === state), `missing saved rows for ${state}`);
   }
+
+  // Verify Mumbai bom1 Vercel config, daily-ingest.yml wiring, and relay handler
+  const vercelCfg = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'frontend', 'vercel.json'), 'utf8'));
+  assert.deepEqual(vercelCfg.regions, ['bom1']);
+  assert.equal(vercelCfg.rewrites, undefined);
+
+  const workflowYml = fs.readFileSync(path.join(REPO_ROOT, '.github', 'workflows', 'daily-ingest.yml'), 'utf8');
+  assert.match(workflowYml, /DATA_GOV_RELAY_URL/);
+  assert.match(workflowYml, /INGEST_RELAY_SECRET/);
+
+  const relayMod = await import(pathToFileURL(path.join(REPO_ROOT, 'frontend', 'api', 'data-gov.js')).href);
+  const origFetch = globalThis.fetch;
+  const origSecret = process.env.INGEST_RELAY_SECRET;
+  process.env.INGEST_RELAY_SECRET = 'test-relay-secret';
+  const upstreamCalls = [];
+  globalThis.fetch = async (url, opts) => {
+    upstreamCalls.push({ url: String(url), signal: opts?.signal });
+    return {
+      ok: true,
+      status: 200,
+      async json() { return { total: 1, records: [makeRecord('Maharashtra', 1)] }; },
+    };
+  };
+  try {
+    const mock = makeMockRes();
+    await relayMod.default({
+      method: 'GET',
+      query: { state: 'Maharashtra', offset: '0', limit: '100' },
+      headers: {
+        authorization: 'Bearer test-relay-secret',
+        'x-data-gov-api-key': 'test-api-key',
+      },
+    }, mock);
+    assert.equal(mock.out.statusCode, 200);
+    assert.equal(mock.out.body.records.length, 1);
+    assert.equal(upstreamCalls.length, 1);
+    assert.match(upstreamCalls[0].url, /^https:\/\/api\.data\.gov\.in\/resource\/9ef84268-d588-465a-a308-a864a43d0070/);
+    assert.ok(upstreamCalls[0].signal instanceof AbortSignal);
+  } finally {
+    globalThis.fetch = origFetch;
+    if (origSecret === undefined) delete process.env.INGEST_RELAY_SECRET;
+    else process.env.INGEST_RELAY_SECRET = origSecret;
+  }
 });
 
-test('J1-F1: data.gov.in timeout/error attaches AbortSignal, logs root cause, and exits 1', () => {
+test('J1-F1: data.gov.in timeout/error attaches fresh AbortSignal per retry, redacts keys/secrets, enforces relay auth/validation, and exits 1', async () => {
   const res = runIngestBoundary({
     pagesByState: buildAllStatesPayload(1),
     timeoutStates: ['Maharashtra'],
@@ -95,11 +171,57 @@ test('J1-F1: data.gov.in timeout/error attaches AbortSignal, logs root cause, an
     res.fetchCalls.every((c) => c.hasSignal && c.isAbortSignal),
     'every upstream fetch call must pass an AbortSignal timeout so requests cannot hang forever'
   );
+  assert.equal(res.distinctSignals, res.fetchCalls.length, 'each retry attempt must receive a fresh AbortSignal');
   assert.match(res.stderr, /UND_ERR_CONNECT_TIMEOUT|Maharashtra/i);
+  assert.equal(/test-api-key|test-relay-secret/.test(`${res.stdout}\n${res.stderr}`), false, 'keys must be redacted in logs');
+
+  const relayMod = await import(pathToFileURL(path.join(REPO_ROOT, 'frontend', 'api', 'data-gov.js')).href);
+  const origSecret = process.env.INGEST_RELAY_SECRET;
+  try {
+    delete process.env.INGEST_RELAY_SECRET;
+    const noCfg = makeMockRes();
+    await relayMod.default({ method: 'GET', query: { state: 'Maharashtra' }, headers: {} }, noCfg);
+    assert.equal(noCfg.out.statusCode, 503);
+
+    process.env.INGEST_RELAY_SECRET = 'test-relay-secret';
+    const badAuth = makeMockRes();
+    await relayMod.default({ method: 'GET', query: { state: 'Maharashtra' }, headers: { authorization: 'Bearer wrong' } }, badAuth);
+    assert.equal(badAuth.out.statusCode, 401);
+
+    const badMethod = makeMockRes();
+    await relayMod.default({ method: 'POST', query: {}, headers: { authorization: 'Bearer test-relay-secret' } }, badMethod);
+    assert.equal(badMethod.out.statusCode, 405);
+
+    const badState = makeMockRes();
+    await relayMod.default({
+      method: 'GET',
+      query: { state: 'Narnia' },
+      headers: { authorization: 'Bearer test-relay-secret', 'x-data-gov-api-key': 'test-api-key' },
+    }, badState);
+    assert.equal(badState.out.statusCode, 400);
+
+    const noKey = makeMockRes();
+    await relayMod.default({
+      method: 'GET',
+      query: { state: 'Maharashtra' },
+      headers: { authorization: 'Bearer test-relay-secret' },
+    }, noKey);
+    assert.equal(noKey.out.statusCode, 400);
+  } finally {
+    if (origSecret === undefined) delete process.env.INGEST_RELAY_SECRET;
+    else process.env.INGEST_RELAY_SECRET = origSecret;
+  }
 });
 
-test('J1-F2: rejects malformed non-DD/MM/YYYY dates and exits 1 on zero saved records', () => {
+test('J1-F2: rejects malformed non-DD/MM/YYYY dates, turns non-numeric prices into null, and exits 1 on zero saved records', () => {
   const pagesByState = buildAllStatesPayload(1);
+  pagesByState.Punjab = [
+    makeRecord('Punjab', 1, {
+      min_price: 'NA',
+      max_price: '1200abc',
+      modal_price: '',
+    }),
+  ];
   pagesByState.Maharashtra = [
     makeRecord('Maharashtra', 1, { arrival_date: 'not-a-date' }),
     makeRecord('Maharashtra', 2, { arrival_date: '31/02/2026' }),
@@ -110,9 +232,15 @@ test('J1-F2: rejects malformed non-DD/MM/YYYY dates and exits 1 on zero saved re
   assert.equal(res.exitCode, 1, 'zero-saved state must fail ingestion with exit 1');
   const mhRows = res.storeRows.filter((r) => r.state === 'Maharashtra');
   assert.equal(mhRows.length, 0, 'invalid arrival_date strings must never be upserted');
+
+  const pbRow = res.storeRows.find((r) => r.state === 'Punjab');
+  assert.ok(pbRow);
+  assert.equal(pbRow.min_price, null);
+  assert.equal(pbRow.max_price, null);
+  assert.equal(pbRow.modal_price, null);
 });
 
-test('J1-F3: logs actionable Supabase PGRST205 missing-table error and exits 1', () => {
+test('J1-F3: logs actionable Supabase PGRST205 error, fails partial-batch upsert errors, and exits 1', () => {
   const res = runIngestBoundary({
     pagesByState: buildAllStatesPayload(1),
     upsertError: {
@@ -124,6 +252,16 @@ test('J1-F3: logs actionable Supabase PGRST205 missing-table error and exits 1',
   assert.equal(res.exitCode, 1);
   assert.match(res.stderr, /mandi_prices|PGRST205|schema\.sql/i);
   assert.equal(res.storeRows.length, 0);
+
+  // Batch 1 succeeds (500 rows), batch 2 fails -> must fail state and exit 1
+  const partialPages = buildAllStatesPayload(1);
+  partialPages.Maharashtra = Array.from({ length: 550 }, (_, i) => makeRecord('Maharashtra', i + 1));
+  const partialRes = runIngestBoundary({
+    pagesByState: partialPages,
+    failOnUpsertCall: 2,
+    upsertError: { code: '23505', message: 'unexpected batch error' },
+  });
+  assert.equal(partialRes.exitCode, 1, 'partial batch upsert failure must never exit 0');
 });
 
 test('data-pipeline/rerun-safe: executing ingestion twice on identical input yields zero duplicates', () => {

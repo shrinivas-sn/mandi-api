@@ -5,7 +5,7 @@
       "id": "J1-1",
       "kind": "journey",
       "journey": "J1",
-      "says": "WHEN daily ingestion fetches paginated records for all 5 supported states, trims string fields, converts DD/MM/YYYY arrival dates, and deduplicates THEN every state saves clean records into mandi_prices without trailing-space duplicates",
+      "says": "WHEN daily ingestion fetches paginated records for all 5 supported states (directly or via the authenticated bom1 Mumbai relay), trims string fields before defaults, converts DD/MM/YYYY arrival dates, and deduplicates THEN every state saves clean records into mandi_prices and daily-ingest.yml passes relay configuration",
       "run": "node --test --test-name-pattern=\"J1-1:\" backend/test/ingest.test.js",
       "files": [
         "backend/test/ingest.test.js",
@@ -13,7 +13,10 @@
       ],
       "covers": [
         "backend/scripts/ingest.js",
-        "backend/scripts/states.config.js"
+        "backend/scripts/states.config.js",
+        "frontend/api/data-gov.js",
+        "frontend/vercel.json",
+        ".github/workflows/daily-ingest.yml"
       ],
       "release": "v1",
       "angles": [
@@ -27,14 +30,15 @@
       "kind": "failure",
       "journey": "J1",
       "depends": "data.gov.in API",
-      "says": "WHEN data.gov.in hangs, times out, or returns HTTP errors across retries THEN fetch uses AbortSignal.timeout instead of hanging, logs the root cause, and the run exits 1",
+      "says": "WHEN data.gov.in hangs, times out, returns HTTP errors, or the Mumbai relay receives unauthenticated or invalid requests THEN each retry uses a fresh AbortSignal.timeout, unauthorized/bad relay calls return 401/400, logs redact api-key and secrets, and failed runs exit 1",
       "run": "node --test --test-name-pattern=\"J1-F1:\" backend/test/ingest.test.js",
       "files": [
         "backend/test/ingest.test.js",
         "backend/test/helpers.js"
       ],
       "covers": [
-        "backend/scripts/ingest.js"
+        "backend/scripts/ingest.js",
+        "frontend/api/data-gov.js"
       ],
       "release": "v1",
       "angles": [
@@ -47,7 +51,7 @@
       "kind": "failure",
       "journey": "J1",
       "depends": "data.gov.in API",
-      "says": "WHEN data.gov.in sends malformed non-DD/MM/YYYY arrival dates or empty state records THEN invalid dates are dropped before upsert and zero-saved runs exit 1 with a warning",
+      "says": "WHEN data.gov.in sends malformed non-DD/MM/YYYY arrival dates, non-numeric prices, or empty state records THEN invalid dates are dropped, non-numeric prices store null, and zero-saved runs exit 1",
       "run": "node --test --test-name-pattern=\"J1-F2:\" backend/test/ingest.test.js",
       "files": [
         "backend/test/ingest.test.js",
@@ -67,7 +71,7 @@
       "kind": "failure",
       "journey": "J1",
       "depends": "Supabase database",
-      "says": "WHEN Supabase rejects an upsert or reports mandi_prices missing (PGRST205) THEN ingestion logs the actionable database error and exits 1",
+      "says": "WHEN Supabase rejects any batch upsert or reports mandi_prices missing (PGRST205) THEN ingestion fails the state with no silent partial-batch success, logs the actionable database error, and exits 1",
       "run": "node --test --test-name-pattern=\"J1-F3:\" backend/test/ingest.test.js",
       "files": [
         "backend/test/ingest.test.js",
@@ -87,7 +91,7 @@
       "id": "J2-1",
       "kind": "journey",
       "journey": "J2",
-      "says": "WHEN a caller requests /v1/states, /v1/commodities, or /v1/markets?state=... even beyond 1,000 database rows THEN all supported states, complete distinct commodities, and sorted markets with districts are returned",
+      "says": "WHEN a caller requests /v1/states, /v1/commodities, or /v1/markets?state=... beyond 1,000 rows or with historical trailing spaces THEN deterministic order('id') pagination up to 50,000 rows returns complete trimmed deduplicated lists without unbounded loops",
       "run": "node --test --test-name-pattern=\"J2-1:\" backend/test/api.test.js",
       "files": [
         "backend/test/api.test.js",
@@ -95,6 +99,7 @@
       ],
       "covers": [
         "backend/src/index.js",
+        "backend/src/db.js",
         "backend/src/controllers/states.js",
         "backend/src/controllers/commodities.js",
         "backend/src/controllers/markets.js",
@@ -112,7 +117,7 @@
       "kind": "failure",
       "journey": "J2",
       "depends": "Supabase database",
-      "says": "WHEN Supabase returns a query error on /v1/commodities or /v1/markets THEN the API responds with HTTP 500 JSON error instead of silently returning 200 []",
+      "says": "WHEN Supabase returns a query error on /v1/commodities or /v1/markets THEN raw database internals are logged server-side and the API responds with a sanitized HTTP 500 JSON error instead of returning 200 []",
       "run": "node --test --test-name-pattern=\"J2-F1:\" backend/test/api.test.js",
       "files": [
         "backend/test/api.test.js",
@@ -157,7 +162,7 @@
       "id": "J3-1",
       "kind": "journey",
       "journey": "J3",
-      "says": "WHEN a caller queries /v1/prices or /v1/prices/history including series exceeding 1,000 rows THEN /v1/prices returns up to 200 sorted rows and /v1/prices/history returns complete daily averages or market series with latest_fetched_at",
+      "says": "WHEN a caller queries /v1/prices or /v1/prices/history including series exceeding 1,000 rows THEN /v1/prices returns up to 200 sorted rows and /v1/prices/history uses order('id') pagination up to 50,000 rows to return complete series with latest_fetched_at",
       "run": "node --test --test-name-pattern=\"J3-1:\" backend/test/api.test.js",
       "files": [
         "backend/test/api.test.js",
@@ -165,6 +170,7 @@
       ],
       "covers": [
         "backend/src/index.js",
+        "backend/src/db.js",
         "backend/src/controllers/prices.js",
         "backend/src/validators.js"
       ],
@@ -180,7 +186,7 @@
       "kind": "failure",
       "journey": "J3",
       "depends": "Supabase database",
-      "says": "WHEN Supabase returns a query error on /v1/prices or /v1/prices/history THEN the API responds with HTTP 500 JSON error instead of silently returning 200 []",
+      "says": "WHEN Supabase returns a query error on /v1/prices or /v1/prices/history THEN raw database internals are logged server-side and the API responds with a sanitized HTTP 500 JSON error instead of returning 200 []",
       "run": "node --test --test-name-pattern=\"J3-F1:\" backend/test/api.test.js",
       "files": [
         "backend/test/api.test.js",
@@ -285,7 +291,7 @@
     {
       "id": "base/config-checked",
       "kind": "quality",
-      "says": "WHEN the ingestion script starts with a required setting missing THEN it stops at once with a message naming that setting",
+      "says": "WHEN the ingestion script starts with DATA_GOV_API_KEY missing or DATA_GOV_RELAY_URL paired without INGEST_RELAY_SECRET THEN it stops at once with a message naming that setting",
       "run": "node --test --test-name-pattern=\"base/config-checked:\" backend/test/quality.test.js",
       "files": [
         "backend/test/quality.test.js",
@@ -331,7 +337,7 @@
     {
       "id": "http-api/contract",
       "kind": "quality",
-      "says": "WHEN the documented API endpoints are compared with the running service THEN every endpoint path, response field, and status code matches",
+      "says": "WHEN the documented API endpoints are compared with the running service behind a proxy THEN every endpoint path, response field, trust proxy setting, and status code matches",
       "run": "node --test --test-name-pattern=\"http-api/contract:\" backend/test/api.test.js",
       "files": [
         "backend/test/api.test.js",

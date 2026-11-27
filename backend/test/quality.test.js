@@ -131,11 +131,13 @@ test('base/errors-visible: ingestion and HTTP API surface errors visibly instead
   });
 });
 
-test('base/config-checked: ingestion stops immediately naming DATA_GOV_API_KEY when missing', () => {
+test('base/config-checked: ingestion stops immediately naming DATA_GOV_API_KEY or INGEST_RELAY_SECRET when missing', () => {
   const emptyCwd = fs.mkdtempSync(path.join(os.tmpdir(), 'mandi-empty-cfg-'));
   try {
     const env = { ...process.env };
     delete env.DATA_GOV_API_KEY;
+    delete env.DATA_GOV_RELAY_URL;
+    delete env.INGEST_RELAY_SECRET;
     const proc = spawnSync(process.execPath, [INGEST_PATH], {
       cwd: emptyCwd,
       env,
@@ -145,6 +147,22 @@ test('base/config-checked: ingestion stops immediately naming DATA_GOV_API_KEY w
     });
     assert.notEqual(proc.status, 0);
     assert.match(`${proc.stdout}\n${proc.stderr}`, /DATA_GOV_API_KEY/);
+
+    const relayProc = spawnSync(process.execPath, [INGEST_PATH], {
+      cwd: emptyCwd,
+      env: {
+        ...process.env,
+        DATA_GOV_API_KEY: 'test-key',
+        DATA_GOV_RELAY_URL: 'https://mandi-api.vercel.app/api/data-gov',
+        SUPABASE_URL: 'https://example.supabase.co',
+        SUPABASE_SERVICE_KEY: 'test-service-key',
+      },
+      encoding: 'utf8',
+      timeout: 5000,
+      windowsHide: true,
+    });
+    assert.notEqual(relayProc.status, 0);
+    assert.match(`${relayProc.stdout}\n${relayProc.stderr}`, /INGEST_RELAY_SECRET/);
   } finally {
     fs.rmSync(emptyCwd, { recursive: true, force: true });
   }
