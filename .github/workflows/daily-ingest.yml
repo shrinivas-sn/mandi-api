@@ -31,6 +31,8 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           DATA_GOV_API_KEY: ${{ secrets.DATA_GOV_API_KEY }}
+          DATA_GOV_RELAY_URL: ${{ vars.DATA_GOV_RELAY_URL || 'https://mandi-api.vercel.app/api/data-gov' }}
+          INGEST_RELAY_SECRET: ${{ secrets.INGEST_RELAY_SECRET }}
         run: |
           cd backend
           node scripts/ingest.js

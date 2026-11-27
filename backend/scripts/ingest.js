@@ -2,34 +2,110 @@ require('dotenv').config();
 const { supabase } = require('../src/db');
 const { SUPPORTED_STATES } = require('./states.config');
 
-const API_KEY = process.env.DATA_GOV_API_KEY;
+const API_KEY = (process.env.DATA_GOV_API_KEY || '').trim();
 if (!API_KEY) {
   console.error('FATAL: DATA_GOV_API_KEY environment variable is missing.');
   process.exit(1);
 }
+
+const RELAY_URL = (process.env.DATA_GOV_RELAY_URL || '').trim();
+const RELAY_SECRET = (process.env.INGEST_RELAY_SECRET || '').trim();
+
+if (RELAY_URL && !RELAY_SECRET) {
+  console.error('FATAL: INGEST_RELAY_SECRET environment variable is required when DATA_GOV_RELAY_URL is set.');
+  process.exit(1);
+}
+if (RELAY_SECRET && !RELAY_URL) {
+  console.error('FATAL: DATA_GOV_RELAY_URL environment variable is required when INGEST_RELAY_SECRET is set.');
+  process.exit(1);
+}
+
 const RESOURCE_ID = '9ef84268-d588-465a-a308-a864a43d0070';
 const BASE_URL = `https://api.data.gov.in/resource/${RESOURCE_ID}`;
+const FETCH_TIMEOUT_MS = 20000;
+
+function redactSecrets(text) {
+  let out = String(text ?? '').replace(/api-key=[^&\s)'"]+/gi, 'api-key=[REDACTED]');
+  if (API_KEY) out = out.split(API_KEY).join('[REDACTED]');
+  if (RELAY_SECRET) out = out.split(RELAY_SECRET).join('[REDACTED]');
+  return out;
+}
 
 function convertDate(dateStr) {
-  if (!dateStr) return null;
-  const parts = dateStr.trim().split('/');
-  if (parts.length === 3) {
-    const [day, month, year] = parts;
-    return `${year.padStart(4, '20')}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
+  if (typeof dateStr !== 'string') return null;
+  const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(dateStr.trim());
+  if (!match) return null;
+
+  const dayNum = Number(match[1]);
+  const monthNum = Number(match[2]);
+  const yearNum = Number(match[3]);
+  const utc = new Date(Date.UTC(yearNum, monthNum - 1, dayNum));
+
+  if (
+    utc.getUTCFullYear() !== yearNum
+    || utc.getUTCMonth() !== monthNum - 1
+    || utc.getUTCDate() !== dayNum
+  ) {
+    return null;
   }
-  return dateStr;
+
+  return `${match[3]}-${match[2]}-${match[1]}`;
+}
+
+function cleanText(val, fallback = null) {
+  if (val === undefined || val === null) return fallback;
+  const trimmed = String(val).trim();
+  return trimmed.length > 0 ? trimmed : fallback;
+}
+
+function toFinitePrice(val) {
+  if (val === undefined || val === null) return null;
+  const str = String(val).trim();
+  if (!str) return null;
+  const num = Number(str);
+  return Number.isFinite(num) ? num : null;
 }
 
 // "fetch failed" hides the real network error (timeout, DNS, reset) in err.cause
 function describeError(err) {
-  const cause = err.cause ? ` (cause: ${err.cause.code || err.cause.message || err.cause})` : '';
-  return `${err.message}${cause}`;
+  const cause = err?.cause ? ` (cause: ${err.cause.code || err.cause.message || err.cause})` : '';
+  return redactSecrets(`${err?.message || err}${cause}`);
 }
 
-async function fetchWithRetry(url, maxRetries = 5) {
+function buildFetchRequest(state, offset, limit) {
+  if (RELAY_URL) {
+    const relayUrl = new URL(RELAY_URL);
+    relayUrl.searchParams.set('state', state);
+    relayUrl.searchParams.set('limit', String(limit));
+    relayUrl.searchParams.set('offset', String(offset));
+    return {
+      url: relayUrl.toString(),
+      options: {
+        headers: {
+          Authorization: `Bearer ${RELAY_SECRET}`,
+          'x-data-gov-api-key': API_KEY,
+        },
+      },
+    };
+  }
+
+  const directUrl = new URL(BASE_URL);
+  directUrl.searchParams.set('api-key', API_KEY);
+  directUrl.searchParams.set('format', 'json');
+  directUrl.searchParams.set('limit', String(limit));
+  directUrl.searchParams.set('offset', String(offset));
+  directUrl.searchParams.set('filters[state.keyword]', state);
+
+  return { url: directUrl.toString(), options: {} };
+}
+
+async function fetchWithRetry(url, fetchOptions = {}, maxRetries = 5) {
   for (let attempt = 1; attempt <= maxRetries; attempt++) {
     try {
-      const res = await fetch(url);
+      const res = await fetch(url, {
+        ...fetchOptions,
+        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+      });
       if (!res.ok) {
         throw new Error(`HTTP ${res.status} ${res.statusText}`);
       }
@@ -38,14 +114,14 @@ async function fetchWithRetry(url, maxRetries = 5) {
       if (attempt === maxRetries) throw err;
       const delay = Math.pow(2, attempt) * 1500;
       console.warn(`Attempt ${attempt} failed for state query: ${describeError(err)}. Retrying in ${delay}ms...`);
-      await new Promise(resolve => setTimeout(resolve, delay));
+      await new Promise((resolve) => setTimeout(resolve, delay));
     }
   }
 }
 
 function deduplicateRecords(records) {
   const map = new Map();
-  records.forEach(r => {
+  records.forEach((r) => {
     const key = `${r.state}|${r.market}|${r.commodity}|${r.variety}|${r.arrival_date}`.toLowerCase();
     map.set(key, r);
   });
@@ -63,54 +139,62 @@ async function ingestState(state) {
   let fetchedCount = 0;
   let upsertedCount = 0;
   let tableMissingError = false;
+  let upsertError = null;
 
   do {
-    const url = `${BASE_URL}?api-key=${API_KEY}&format=json&limit=${limit}&offset=${offset}&filters[state.keyword]=${encodeURIComponent(state)}`;
-    const data = await fetchWithRetry(url);
+    const { url, options } = buildFetchRequest(state, offset, limit);
+    const data = await fetchWithRetry(url, options);
+
+    if (!data || !Array.isArray(data.records)) {
+      throw new Error(`Invalid upstream payload for "${state}": missing records array`);
+    }
 
     if (offset === 0) {
       totalRecords = data.total || 0;
       console.log(`Total reported records for ${state}: ${totalRecords}`);
     }
 
-    const records = data.records || [];
+    const records = data.records;
     if (records.length === 0) break;
 
     fetchedCount += records.length;
 
-    const transformed = records.map(r => ({
-      state: r.state || state,
-      district: r.district || 'Unknown',
-      market: r.market || 'Unknown',
-      commodity: r.commodity || 'Unknown',
-      variety: r.variety || 'Other',
-      grade: r.grade || 'Local',
-      arrival_date: convertDate(r.arrival_date),
-      min_price: r.min_price !== undefined && r.min_price !== null ? parseFloat(r.min_price) : null,
-      max_price: r.max_price !== undefined && r.max_price !== null ? parseFloat(r.max_price) : null,
-      modal_price: r.modal_price !== undefined && r.modal_price !== null ? parseFloat(r.modal_price) : null,
-      fetched_at: new Date().toISOString()
-    })).filter(r => r.arrival_date);
+    const transformed = records
+      .map((r) => ({
+        state: cleanText(r.state, state),
+        district: cleanText(r.district, 'Unknown'),
+        market: cleanText(r.market, 'Unknown'),
+        commodity: cleanText(r.commodity, 'Unknown'),
+        variety: cleanText(r.variety, 'FAQ'),
+        grade: cleanText(r.grade, 'FAQ'),
+        arrival_date: convertDate(r.arrival_date),
+        min_price: toFinitePrice(r.min_price),
+        max_price: toFinitePrice(r.max_price),
+        modal_price: toFinitePrice(r.modal_price),
+        fetched_at: new Date().toISOString(),
+      }))
+      .filter((r) => r.arrival_date);
 
     const uniqueBatch = deduplicateRecords(transformed);
 
     if (uniqueBatch.length > 0) {
-      const { data: upsertData, error } = await supabase
+      const { error } = await supabase
         .from('mandi_prices')
         .upsert(uniqueBatch, {
           onConflict: 'state,market,commodity,variety,arrival_date',
-          ignoreDuplicates: false
+          ignoreDuplicates: false,
         });
 
       if (error) {
-        if (error.message.includes('Could not find the table') || error.code === 'PGRST205' || error.message.includes('does not exist')) {
+        if (error.message?.includes('Could not find the table') || error.code === 'PGRST205' || error.message?.includes('does not exist')) {
           tableMissingError = true;
           console.error(`\n❌ TABLE MISSING ERROR: The Supabase table "mandi_prices" does not exist in your database.`);
           console.error(`👉 ACTION REQUIRED: Run backend/schema.sql in your Supabase SQL Editor.`);
           break;
-        } else {
-          console.error(`❌ Error upserting records for ${state}:`, error.message);
         }
+        upsertError = describeError(error);
+        console.error(`❌ Error upserting batch for ${state}:`, upsertError);
+        break;
       } else {
         upsertedCount += uniqueBatch.length;
       }
@@ -118,16 +202,16 @@ async function ingestState(state) {
 
     offset += limit;
     // Pacing delay (400ms) between pagination calls to stay under government burst limits
-    await new Promise(resolve => setTimeout(resolve, 400));
-  } while (offset < totalRecords && !tableMissingError);
+    await new Promise((resolve) => setTimeout(resolve, 400));
+  } while (offset < totalRecords && !tableMissingError && !upsertError);
 
   if (fetchedCount === 0) {
     console.warn(`\n⚠️ WARNING: State "${state}" returned 0 records on this ingestion run! Please check spelling on data.gov.in if this persists.\n`);
-  } else {
+  } else if (!tableMissingError && !upsertError) {
     console.log(`✅ Processed state "${state}": ${fetchedCount} records fetched, ${upsertedCount} records upserted.`);
   }
 
-  return { state, fetchedCount, upsertedCount, tableMissingError };
+  return { state, fetchedCount, upsertedCount, tableMissingError, error: upsertError };
 }
 
 async function runIngestion() {
@@ -140,8 +224,9 @@ async function runIngestion() {
       summary.push(res);
       if (res.tableMissingError) break;
     } catch (err) {
-      console.error(`❌ Ingestion failed for state "${state}":`, describeError(err));
-      summary.push({ state, fetchedCount: 0, upsertedCount: 0, error: describeError(err) });
+      const detail = describeError(err);
+      console.error(`❌ Ingestion failed for state "${state}":`, detail);
+      summary.push({ state, fetchedCount: 0, upsertedCount: 0, error: detail });
     }
   }
 
@@ -150,10 +235,10 @@ async function runIngestion() {
   console.log(`========================================`);
   console.table(summary);
 
-  // Fail the run (red in GitHub Actions, email sent) when any state saved nothing
-  const failedStates = summary.filter(s => s.error || s.tableMissingError || !s.upsertedCount);
+  // Fail the run (red in GitHub Actions, email sent) when any state saved nothing or hit an error
+  const failedStates = summary.filter((s) => s.error || s.tableMissingError || !s.upsertedCount);
   if (failedStates.length > 0) {
-    console.error(`\n❌ ${failedStates.length} of ${SUPPORTED_STATES.length} states saved no records: ${failedStates.map(s => s.state).join(', ')}`);
+    console.error(`\n❌ ${failedStates.length} of ${SUPPORTED_STATES.length} states saved no records: ${failedStates.map((s) => s.state).join(', ')}`);
     process.exitCode = 1;
   }
 }
