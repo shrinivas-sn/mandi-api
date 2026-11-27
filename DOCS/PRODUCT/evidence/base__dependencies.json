@@ -1,12 +1,12 @@
 {
   "id": "base/dependencies",
   "exit": 0,
-  "at": "2026-11-27T17:28:51.863Z",
-  "ms": 2835,
-  "head": "60d0a73ca46956eab7ef8517b497f85204698d1a",
+  "at": "2026-11-27T17:32:00.249Z",
+  "ms": 2454,
+  "head": "a27f66828e6475c2536dcb28c3b815daba8f8bbf",
   "dirty": false,
   "fingerprint": "2af96049dba3ccd403533f09d5ad7a37d83e2e18d1601b921e9fe73beb971ea5",
-  "tail": "TAP version 13\n# Subtest: base/dependencies: backend production dependencies have no unrecorded high or critical vulnerabilities\nok 1 - base/dependencies: backend production dependencies have no unrecorded high or critical vulnerabilities\n  ---\n  duration_ms: 2580.5852\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2668.6629",
+  "tail": "TAP version 13\n# Subtest: base/dependencies: backend production dependencies have no unrecorded high or critical vulnerabilities\nok 1 - base/dependencies: backend production dependencies have no unrecorded high or critical vulnerabilities\n  ---\n  duration_ms: 2183.8837\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2284.9209",
   "history": [
     {
       "exit": 1,
@@ -30,6 +30,12 @@
       "exit": 0,
       "at": "2026-11-27T17:28:51.863Z",
       "head": "60d0a73ca46956eab7ef8517b497f85204698d1a",
+      "fingerprint": "2af96049dba3ccd403533f09d5ad7a37d83e2e18d1601b921e9fe73beb971ea5"
+    },
+    {
+      "exit": 0,
+      "at": "2026-11-27T17:32:00.249Z",
+      "head": "a27f66828e6475c2536dcb28c3b815daba8f8bbf",
       "fingerprint": "2af96049dba3ccd403533f09d5ad7a37d83e2e18d1601b921e9fe73beb971ea5"
     }
   ]
