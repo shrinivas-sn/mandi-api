@@ -1,5 +1,5 @@
 const { supabase, fetchAllRows } = require('../db');
-const { sendSuccess, sendError, normalizeState, SUPPORTED_STATES } = require('../validators');
+const { cleanQueryString, hasArrayQuery, sendSuccess, sendError, normalizeState, SUPPORTED_STATES } = require('../validators');
 
 /**
  * GET /v1/markets
@@ -7,7 +7,10 @@ const { sendSuccess, sendError, normalizeState, SUPPORTED_STATES } = require('..
  */
 async function getMarkets(req, res, dbClient = supabase) {
   try {
-    const { state } = req.query;
+    if (hasArrayQuery(req.query, ['state'])) {
+      return sendError(res, 'INVALID_PARAM', 'Query parameter "state" must be a single string.', 400);
+    }
+    const state = cleanQueryString(req.query.state);
 
     if (!state) {
       return sendError(

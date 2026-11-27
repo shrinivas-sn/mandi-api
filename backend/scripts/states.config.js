@@ -14,9 +14,11 @@ const SUPPORTED_STATES = [
  * Validates state against supported list (case-insensitive search, returns exact canonical name)
  */
 function normalizeState(stateInput) {
-  if (!stateInput) return null;
+  if (typeof stateInput !== 'string') return null;
+  const trimmed = stateInput.trim().toLowerCase();
+  if (!trimmed) return null;
   const match = SUPPORTED_STATES.find(
-    s => s.toLowerCase() === stateInput.trim().toLowerCase()
+    (s) => s.toLowerCase() === trimmed
   );
   return match || null;
 }

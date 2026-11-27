@@ -1,5 +1,13 @@
 const { SUPPORTED_STATES, normalizeState } = require('../scripts/states.config');
 
+function cleanQueryString(val) {
+  return typeof val === 'string' ? val.trim() : '';
+}
+
+function hasArrayQuery(query, keys) {
+  return keys.some((k) => Array.isArray(query?.[k]));
+}
+
 /**
  * Validates date string format YYYY-MM-DD and ensures it is a valid calendar date
  */
@@ -41,6 +49,8 @@ function sendError(res, code, message, statusCode = 400, details = null) {
 }
 
 module.exports = {
+  cleanQueryString,
+  hasArrayQuery,
   isValidDateString,
   sendSuccess,
   sendError,

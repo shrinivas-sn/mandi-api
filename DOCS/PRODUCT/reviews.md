@@ -20,3 +20,8 @@
 
 | Lens | Head | Finding | Severity | Status |
 |---|---|---|---|---|
+| security | 7a4f5bd | Repeated array query params (such as `?state=Maharashtra&state=Punjab` or `?commodity=a&commodity=b`) pass an Array to `.trim()` in `normalizeState` (`backend/scripts/states.config.js`), `backend/src/controllers/commodities.js`, and `backend/src/controllers/prices.js`, throwing a caught `TypeError` that returns sanitized HTTP `500 SERVER_ERROR` instead of `400`/`404` (unlike `frontend/api/data-gov.js` which checks `typeof ... === 'string'`); `npm audit --omit=dev` reports 0 high/critical and 2 moderate `qs` advisories (`GHSA-4mjr-xmp4-gh2g`, `GHSA-6pq8-jhm2-2vcw` via `express`). | minor | open |
+| code | 7a4f5bd | In `backend/src/controllers/prices.js` (`getPriceHistory`), line 151 gates the `.ilike('market', ...)` filter on `trimmedMarket` while line 166 gates `MARKET_SPECIFIC` mode on raw `market`, so whitespace-only `?market=%20%20` skips market filtering yet returns raw unfiltered rows as `MARKET_SPECIFIC` instead of `STATE_AVERAGE`; also `README.md` line 76 still describes `frontend/vercel.json` as a SPA rewrite config rather than `{ "regions": ["bom1"] }`. | minor | open |
+| reliability | 7a4f5bd | none found | none | closed |
+| product | 7a4f5bd | none found | none | closed |
+| owner | 7a4f5bd | none found | none | closed |

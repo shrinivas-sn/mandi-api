@@ -73,7 +73,9 @@ mandi-api/
 │   │   ├── App.jsx             # react-router routes shell
 │   │   └── index.css            # Earthy/harvest mandi rate-board design system
 │   ├── vite.config.js
-│   ├── vercel.json              # Vercel SPA rewrite configuration (static files still win over the rewrite)
+│   ├── api/
+│   │   └── data-gov.js         # Authenticated Mumbai (bom1) GET relay for data.gov.in
+│   ├── vercel.json              # Pins Serverless Function region to Mumbai (bom1) with no URL rewrites
 │   └── package.json
 └── .github/
     └── workflows/

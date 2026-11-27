@@ -62,3 +62,4 @@
 | 2026-11-27 | specify | reviewer | standard | subagent (self) | not reported | 2 |
 | 2026-11-27 | specify | reviewer | standard | subagent (self) | not reported | 2 |
 | 2026-11-27 | build | qa | standard | subagent (self) | not reported | 1 |
+| 2026-11-27 | verify | reviewer | standard | subagent (self) | not reported | 3 |

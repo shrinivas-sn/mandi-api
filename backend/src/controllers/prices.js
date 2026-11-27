@@ -1,5 +1,5 @@
 const { supabase, fetchAllRows } = require('../db');
-const { sendSuccess, sendError, normalizeState, isValidDateString, SUPPORTED_STATES } = require('../validators');
+const { cleanQueryString, hasArrayQuery, sendSuccess, sendError, normalizeState, isValidDateString, SUPPORTED_STATES } = require('../validators');
 
 /**
  * Helper to extract max fetched_at timestamp from rows
@@ -28,7 +28,14 @@ function getLatestFetchedAt(rows) {
  */
 async function getPrices(req, res, dbClient = supabase) {
   try {
-    const { state, commodity, market, variety, date } = req.query;
+    if (hasArrayQuery(req.query, ['state', 'commodity', 'market', 'variety', 'date'])) {
+      return sendError(res, 'INVALID_PARAM', 'Query parameters must be single string values.', 400);
+    }
+    const state = cleanQueryString(req.query.state);
+    const commodity = cleanQueryString(req.query.commodity);
+    const market = cleanQueryString(req.query.market);
+    const variety = cleanQueryString(req.query.variety);
+    const date = cleanQueryString(req.query.date);
 
     if (!state && !commodity) {
       return sendError(
@@ -64,9 +71,9 @@ async function getPrices(req, res, dbClient = supabase) {
     let query = dbClient.from('mandi_prices').select('*');
 
     if (matchedState) query = query.eq('state', matchedState);
-    if (commodity) query = query.ilike('commodity', commodity.trim());
-    if (market) query = query.ilike('market', `%${market.trim()}%`);
-    if (variety) query = query.ilike('variety', `%${variety.trim()}%`);
+    if (commodity) query = query.ilike('commodity', commodity);
+    if (market) query = query.ilike('market', `%${market}%`);
+    if (variety) query = query.ilike('variety', `%${variety}%`);
     if (date) query = query.eq('arrival_date', date);
 
     query = query.order('arrival_date', { ascending: false }).order('id', { ascending: true }).limit(200);
@@ -100,7 +107,14 @@ async function getPrices(req, res, dbClient = supabase) {
  */
 async function getPriceHistory(req, res, dbClient = supabase) {
   try {
-    const { state, commodity, market, from, to } = req.query;
+    if (hasArrayQuery(req.query, ['state', 'commodity', 'market', 'from', 'to'])) {
+      return sendError(res, 'INVALID_PARAM', 'Query parameters must be single string values.', 400);
+    }
+    const state = cleanQueryString(req.query.state);
+    const commodity = cleanQueryString(req.query.commodity);
+    const trimmedMarket = cleanQueryString(req.query.market);
+    const from = cleanQueryString(req.query.from);
+    const to = cleanQueryString(req.query.to);
 
     if (!state || !commodity) {
       return sendError(
@@ -139,14 +153,12 @@ async function getPriceHistory(req, res, dbClient = supabase) {
       );
     }
 
-    const trimmedMarket = market ? market.trim() : null;
-
     const { data, error } = await fetchAllRows(() => {
       let query = dbClient
         .from('mandi_prices')
         .select('*')
         .eq('state', matchedState)
-        .ilike('commodity', commodity.trim());
+        .ilike('commodity', commodity);
 
       if (trimmedMarket) query = query.ilike('market', `%${trimmedMarket}%`);
       if (from) query = query.gte('arrival_date', from);
@@ -163,11 +175,11 @@ async function getPriceHistory(req, res, dbClient = supabase) {
     const rows = data || [];
     const latestFetchedAt = getLatestFetchedAt(rows);
 
-    if (market) {
+    if (trimmedMarket) {
       return sendSuccess(res, rows, {
         state: matchedState,
         commodity,
-        market,
+        market: trimmedMarket,
         mode: 'MARKET_SPECIFIC',
         latest_fetched_at: latestFetchedAt,
       });

@@ -1,5 +1,5 @@
 const { supabase, fetchAllRows } = require('../db');
-const { sendSuccess, sendError, normalizeState, SUPPORTED_STATES } = require('../validators');
+const { cleanQueryString, hasArrayQuery, sendSuccess, sendError, normalizeState, SUPPORTED_STATES } = require('../validators');
 
 /**
  * GET /v1/commodities
@@ -7,22 +7,24 @@ const { sendSuccess, sendError, normalizeState, SUPPORTED_STATES } = require('..
  */
 async function getCommodities(req, res, dbClient = supabase) {
   try {
-    const { state, market } = req.query;
+    if (hasArrayQuery(req.query, ['state', 'market'])) {
+      return sendError(res, 'INVALID_PARAM', 'Query parameters must be single string values.', 400);
+    }
+    const stateStr = cleanQueryString(req.query.state);
+    const trimmedMarket = cleanQueryString(req.query.market);
 
     let matchedState = null;
-    if (state) {
-      matchedState = normalizeState(state);
+    if (stateStr) {
+      matchedState = normalizeState(stateStr);
       if (!matchedState) {
         return sendError(
           res,
           'INVALID_STATE',
-          `Unknown state "${state}". Supported states are: ${SUPPORTED_STATES.join(', ')}`,
+          `Unknown state "${stateStr}". Supported states are: ${SUPPORTED_STATES.join(', ')}`,
           404
         );
       }
     }
-
-    const trimmedMarket = market && market.trim() ? market.trim() : null;
 
     const { data, error } = await fetchAllRows(() => {
       let query = dbClient.from('mandi_prices').select('commodity');
@@ -42,7 +44,7 @@ async function getCommodities(req, res, dbClient = supabase) {
 
     return sendSuccess(res, uniqueCommodities, {
       state: matchedState || 'ALL',
-      market: market || 'ALL',
+      market: trimmedMarket || 'ALL',
     });
   } catch (err) {
     console.error('Unhandled error in /v1/commodities:', err);
