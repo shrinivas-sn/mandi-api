@@ -91,3 +91,27 @@ In: navbar and footer already link to `/`. The three blog posts should link back
 
 Not yet. A person checks the title, description, structured data and all numbers before
 publishing.
+
+## Review R3, 11/11/2026 (check only; no text change proposed)
+
+Evidence: `seo/data/google/2026-11-09/Pages.csv` against `seo/data/google/2026-10-12/Pages.csv`:
+clicks 129 → 92, impressions 628 → 618, position 3.57 → 4.14.
+
+Live snippet (read 11/11/2026): title "Mandi Price API — Free Daily Agricultural Market Prices
+for India"; description "Free, open, keyless REST API for daily Indian mandi (wholesale market)
+crop prices across Maharashtra, Uttar Pradesh, Punjab, Madhya Pradesh, and Karnataka. Sourced
+from data.gov.in."
+
+What ranks for "mandi price api" (US web search, 11/11/2026, not Google India): the data.gov.in
+dataset page, mkisan.net's API docs (keyed, daily limit), bhaav.web.app (API on a paid tier),
+consumer price tables. "Free, keyless" is still the difference none of them offers.
+
+Finding: the snippet is not the likely cause; it already answers the plan's questions. The cause
+of the click fall is unknown from these files (the exports have no page-by-query table for both
+periods). Next: compare the home page's queries across the two periods in Search Console (filter
+page `/`, compare dates) before proposing any change.
+
+Blocker 1 above is now explained: the daily ingest has failed on every run since 05/10/2026
+except 16/10/2026 (GitHub Actions run 42901254871: "fetch failed (cause:
+UND_ERR_CONNECT_TIMEOUT)" for all 5 states); the live API's newest data is 16/10/2026. The page
+says "Daily". Fix the ingest before any home text change.
