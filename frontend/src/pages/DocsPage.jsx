@@ -8,6 +8,26 @@ import { ROUTES } from '../routes';
 
 const { title: PAGE_TITLE, description: PAGE_DESCRIPTION } = ROUTES.find((r) => r.path === '/docs');
 
+const WEBAPI_DOCS_LD = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebAPI',
+      name: 'Mandi Price API',
+      description: PAGE_DESCRIPTION,
+      documentation: 'https://mandi-api.vercel.app/docs',
+      provider: { '@type': 'Organization', name: 'Mandi Price API' }
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://mandi-api.vercel.app/' },
+        { '@type': 'ListItem', position: 2, name: 'API Documentation', item: 'https://mandi-api.vercel.app/docs' }
+      ]
+    }
+  ]
+};
+
 function MethodBadge({ method }) {
   return (
     <span style={{ background: 'var(--accent-gold)', color: 'var(--bg-dark)', padding: '0.15rem 0.5rem', borderRadius: '4px', fontWeight: 700, fontSize: '0.75rem' }}>
@@ -65,7 +85,7 @@ export default function DocsPage() {
 
   return (
     <div className="sidebar-grid" style={{ padding: '1.5rem 0' }}>
-      <Seo title={PAGE_TITLE} description={PAGE_DESCRIPTION} path="/docs" />
+      <Seo title={PAGE_TITLE} description={PAGE_DESCRIPTION} path="/docs" structuredData={WEBAPI_DOCS_LD} />
 
       {/* Sticky Navigation Sidebar with ScrollSpy */}
       <aside style={{ position: 'sticky', top: '80px', background: 'var(--bg-recessed)', padding: '0.85rem', borderRadius: '12px', border: '1px solid var(--border-subtle)' }}>
@@ -129,6 +149,14 @@ export default function DocsPage() {
               <code>Base URL: {API_BASE_URL}/v1</code>
             </div>
           </div>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.82rem', marginTop: '0.75rem' }}>
+            Machine-readable specs:{' '}
+            <a href="/openapi.json">openapi.json</a>
+            {' · '}
+            <a href="/llms.txt">llms.txt</a>
+            {' · '}
+            <a href="/llms-full.txt">llms-full.txt</a>
+          </p>
         </section>
 
         {/* AI Integration Spec Banner */}

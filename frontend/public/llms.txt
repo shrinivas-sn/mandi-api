@@ -1,17 +1,35 @@
 # Mandi Price API
 
-> Free, open, keyless REST API serving daily Indian mandi (wholesale market) crop prices across Maharashtra, Uttar Pradesh, Punjab, Madhya Pradesh, and Karnataka. Sourced from data.gov.in.
-
-Base URL: https://mandi-api.onrender.com/v1
-Authentication: None required (keyless, open API)
-Rate limit: 100 requests per 15 minutes per IP address
+> Free, keyless API for daily wholesale crop prices across India, from data.gov.in.
 
 ## Docs
 
-- [API Documentation](https://mandi-api.vercel.app/docs): Full endpoint reference — /v1/states, /v1/commodities, /v1/markets, /v1/prices, /v1/prices/history — parameters, response envelopes, and error codes
-- [Interactive Playground](https://mandi-api.vercel.app/playground): Test live API requests in-browser, inspect JSON responses, plot price trend charts
-- [Service Status](https://mandi-api.vercel.app/status): Live uptime, latency, and daily ingestion pipeline health
+- [API Documentation](https://mandi-api.vercel.app/docs): Endpoints, query parameters, response schemas, and examples
+- [Agmarknet API Key: How to Get Mandi Price Data in India](https://mandi-api.vercel.app/blog/agmarknet-api-alternative): Agmarknet mandi prices reach developers through data.gov.in, which needs a free API key. How to get one, or use a keyless API for 5 states.
+- [APMC Mandi Price Data in India: A Developer's Guide (2026)](https://mandi-api.vercel.app/blog/apmc-mandi-price-data-guide): What APMC mandi price data actually is, which states and commodities are covered, and how to query it programmatically — a complete reference for developers.
+- [data.gov.in API Key for Mandi Prices vs. a Keyless API](https://mandi-api.vercel.app/blog/data-gov-in-vs-mandi-api): How the data.gov.in mandi price API works: API key signup, resource ID, pagination and fields, compared side by side with a keyless alternative.
+- [Agmarknet 2.0 API: What Developers Can Use](https://mandi-api.vercel.app/blog/agmarknet-2-api): What Agmarknet 2.0 changed, what public API documentation exists, and the supported ways to request Indian mandi prices.
+- [Mandi Price API with Python: A Working Example](https://mandi-api.vercel.app/blog/mandi-price-api-python): Fetch Indian mandi prices with Python, check arrival dates, and handle timeouts, empty results, multiple markets and stale data.
+- [Agmarknet vs e-NAM: Mandi Price Data Explained](https://mandi-api.vercel.app/blog/agmarknet-vs-enam): Understand the difference between Agmarknet price reporting and e-NAM trading, and which data source this API actually uses.
+- [Why Mandi Price API Data Can Be Out of Date](https://mandi-api.vercel.app/blog/mandi-price-data-freshness): A real ingestion incident shows why API uptime is different from price freshness and how to check each market report date.
+- [Mandi Price API for Farmer Voice Agents](https://mandi-api.vercel.app/blog/mandi-price-voice-agent): Add a dated mandi-price lookup tool to a farmer voice agent, with checks for ambiguous markets, stale records and API failures.
+- [Mandi Spot Prices vs. MSP: Tracking Crop Price Parity](https://mandi-api.vercel.app/blog/mandi-prices-vs-msp-benchmarks): How to compare daily APMC mandi modal prices against statutory Minimum Support Price (MSP) benchmarks to detect market distress and price parity with an API.
+- [Analyzing Mandi Price Volatility: Onion & Tomato Spikes](https://mandi-api.vercel.app/blog/commodity-price-volatility-tracker): Track 7-day modal price spikes, harvest arrival surges, and festive demand shocks for sensitive vegetables across major Indian mandis programmatically.
+- [OpenAPI 3.1 Specification](https://mandi-api.vercel.app/openapi.json): Machine-readable API specification
 
-## Optional
+## Endpoints
 
-- [Service Overview](https://mandi-api.vercel.app/): Homepage with live rate board and quick-start request example
+- `GET https://mandi-api.onrender.com/v1/states`
+- `GET https://mandi-api.onrender.com/v1/commodities?state=Maharashtra`
+- `GET https://mandi-api.onrender.com/v1/markets?state=Maharashtra`
+- `GET https://mandi-api.onrender.com/v1/prices?state=Maharashtra&commodity=Onion`
+- `GET https://mandi-api.onrender.com/v1/prices/history?state=Maharashtra&commodity=Onion`
+- `GET https://mandi-api.onrender.com/health`
+
+## Data
+
+- Source: Agmarknet / Open Government Data (OGD) Platform India (data.gov.in) (https://data.gov.in)
+- Licence: Government Open Data License - India (GODL)
+- Not provided:
+  - states outside Maharashtra, Uttar Pradesh, Punjab, Madhya Pradesh, and Karnataka
+  - live intraday auction ticks

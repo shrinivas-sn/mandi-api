@@ -1,15 +1,17 @@
 import { preview } from 'vite';
 import puppeteer from 'puppeteer';
 import chromium from '@sparticuz/chromium';
-import { mkdirSync, writeFileSync } from 'fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs';
 import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
 import { ROUTES } from '../src/routes.js';
 import { BLOG_INDEX_ROUTE, BLOG_POSTS } from '../src/blogRoutes.js';
 import { SITE_URL } from '../src/config.js';
+import { buildLlmsFullTxt, buildLlmsTxt, buildOpenApiSpec, stripHtml } from './geo.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const distDir = join(__dirname, '..', 'dist');
+const manifest = JSON.parse(readFileSync(join(__dirname, '..', '..', 'api.json'), 'utf8'));
 
 // Combined so the sitemap and prerender loop cover the app's 4 static routes
 // plus the blog index + every post, without either list needing to know
@@ -41,6 +43,38 @@ function writeRobotsTxt() {
   const txt = `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`;
   writeFileSync(join(distDir, 'robots.txt'), txt);
   console.log('Generated robots.txt');
+}
+
+function readRenderedMainText(relFile, fallback) {
+  const full = join(distDir, relFile);
+  if (!existsSync(full)) return fallback;
+  const html = readFileSync(full, 'utf8');
+  const mainMatch = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i) || html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/i) || html.match(/<div id="root">([\s\S]*?)<\/div>/i);
+  const text = stripHtml(mainMatch ? mainMatch[1] : '');
+  return text || fallback;
+}
+
+function writeGeoFiles() {
+  const docsBody = readRenderedMainText('docs/index.html', 'Mandi Price API Documentation (/docs)');
+  const postBodies = BLOG_POSTS.map((p) => ({
+    path: p.path,
+    title: p.title,
+    text: readRenderedMainText(`${p.path.slice(1)}/index.html`, p.description),
+  }));
+
+  writeFileSync(
+    join(distDir, 'llms.txt'),
+    buildLlmsTxt({ manifest, posts: BLOG_POSTS, portalUrl: SITE_URL })
+  );
+  writeFileSync(
+    join(distDir, 'llms-full.txt'),
+    buildLlmsFullTxt({ manifest, posts: BLOG_POSTS, portalUrl: SITE_URL, docsBody, postBodies })
+  );
+  writeFileSync(
+    join(distDir, 'openapi.json'),
+    `${JSON.stringify(buildOpenApiSpec({ manifest }), null, 2)}\n`
+  );
+  console.log('Generated llms.txt, llms-full.txt, and openapi.json');
 }
 
 async function prerenderRoute(browser, base, route, outFile) {
@@ -152,6 +186,7 @@ async function main() {
   // file writes from the route manifest, not the browser.
   writeSitemap();
   writeRobotsTxt();
+  writeGeoFiles();
 }
 
 main().catch((err) => {

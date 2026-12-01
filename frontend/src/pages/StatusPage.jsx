@@ -7,6 +7,15 @@ import { ROUTES } from '../routes';
 
 const { title: PAGE_TITLE, description: PAGE_DESCRIPTION } = ROUTES.find((r) => r.path === '/status');
 
+const BREADCRUMB_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://mandi-api.vercel.app/' },
+    { '@type': 'ListItem', position: 2, name: 'Status', item: 'https://mandi-api.vercel.app/status' }
+  ]
+};
+
 export default function StatusPage() {
   const [health, setHealth] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -35,12 +44,12 @@ export default function StatusPage() {
 
   return (
     <div style={{ padding: '2rem 0', maxWidth: '950px', margin: '0 auto' }}>
-      <Seo title={PAGE_TITLE} description={PAGE_DESCRIPTION} path="/status" />
+      <Seo title={PAGE_TITLE} description={PAGE_DESCRIPTION} path="/status" structuredData={BREADCRUMB_LD} />
 
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
           <h1 style={{ fontSize: '2rem', fontWeight: 800 }}>Service Health & Status</h1>
-          <p style={{ color: 'var(--text-secondary)' }}>Live latency, data pipelines, and infrastructure specs for Mandi Price API</p>
+          <p style={{ color: 'var(--text-secondary)' }}>Live latency, data pipelines, and infrastructure specs for Mandi Price API · Last updated: 01 Dec 2026</p>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
           <StatusBadge />

@@ -12,6 +12,15 @@ import { formatIngestionTime } from '../utils';
 
 const { title: PAGE_TITLE, description: PAGE_DESCRIPTION } = ROUTES.find((r) => r.path === '/playground');
 
+const BREADCRUMB_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://mandi-api.vercel.app/' },
+    { '@type': 'ListItem', position: 2, name: 'Playground', item: 'https://mandi-api.vercel.app/playground' }
+  ]
+};
+
 export default function PlaygroundPage() {
   const [selectedState, setSelectedState] = useState('Maharashtra');
   const [market, setMarket] = useState('');
@@ -166,7 +175,7 @@ export default function PlaygroundPage() {
 
   return (
     <div style={{ padding: '1.25rem 0' }}>
-      <Seo title={PAGE_TITLE} description={PAGE_DESCRIPTION} path="/playground" />
+      <Seo title={PAGE_TITLE} description={PAGE_DESCRIPTION} path="/playground" structuredData={BREADCRUMB_LD} />
 
       {/* Compact Header Bar */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '0.75rem' }}>
