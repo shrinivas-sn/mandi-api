@@ -2,9 +2,9 @@ name: Daily Mandi Price Ingestion
 
 on:
   schedule:
-    # Runs daily at 15:00 UTC (8:30 PM IST)
+    # Runs daily at 15:00 UTC (8:30 PM IST) (re-registered 2026-12-01)
     - cron: '0 15 * * *'
-  workflow_dispatch:
+  workflow_dispatch: {}
 
 jobs:
   ingest:
