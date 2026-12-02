@@ -4,10 +4,21 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BLOG_POSTS } from '../src/blogRoutes.js';
-import { buildLlmsFullTxt, buildLlmsTxt, buildOpenApiSpec, stripHtml } from './geo.mjs';
+import {
+  buildAboutPageGraph,
+  buildLlmsFullTxt,
+  buildLlmsTxt,
+  buildOpenApiSpec,
+  buildWebApiGraph,
+  personNode,
+  personRef,
+  stripHtml,
+} from './geo.mjs';
 
 const projectDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const manifest = JSON.parse(fs.readFileSync(path.join(projectDir, '..', 'api.json'), 'utf8'));
+const identity = JSON.parse(fs.readFileSync(path.join(projectDir, 'src', 'content', 'identity.json'), 'utf8'));
+const about = JSON.parse(fs.readFileSync(path.join(projectDir, 'src', 'content', 'about.json'), 'utf8'));
 
 test('buildLlmsTxt includes title, blog posts, openapi link, and every api route', () => {
   const txt = buildLlmsTxt({ manifest, posts: BLOG_POSTS, portalUrl: manifest.deploy.portal_url });
@@ -41,4 +52,25 @@ test('buildOpenApiSpec emits OpenAPI 3.1.0 JSON covering every base route path',
     const clean = r.path.split('?')[0];
     assert.ok(spec.paths[clean], `missing OpenAPI path ${clean}`);
   }
+});
+
+test('identity helpers expose Person, WebAPI provider, AboutPage, contact, and /about llms entry', () => {
+  const person = personNode(identity);
+  assert.equal(person['@type'], 'Person');
+  assert.equal(person['@id'], identity.person.id);
+  assert.equal(personRef(identity)['@id'], identity.person.id);
+
+  const webApiGraph = buildWebApiGraph({ identity, manifest });
+  const webApi = webApiGraph['@graph'].find((n) => n['@type'] === 'WebAPI');
+  assert.equal(webApi.provider['@id'], identity.person.id);
+
+  const aboutGraph = buildAboutPageGraph({ identity, about });
+  assert.ok(aboutGraph['@graph'].some((n) => n['@type'] === 'AboutPage'));
+
+  const spec = buildOpenApiSpec({ manifest, identity });
+  assert.equal(spec.info.contact.email, identity.contact.primaryEmail);
+
+  const txt = buildLlmsTxt({ manifest, posts: BLOG_POSTS, portalUrl: manifest.deploy.portal_url, identity });
+  assert.ok(txt.includes('/about'));
+  assert.ok(txt.includes(identity.person.url));
 });
