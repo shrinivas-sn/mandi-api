@@ -2,20 +2,27 @@ name: Daily Mandi Price Ingestion
 
 on:
   schedule:
-    # Runs daily at 15:00 UTC (8:30 PM IST) (re-registered 2026-12-01)
-    - cron: '0 15 * * *'
+    # Off-peak minutes avoid GitHub Actions :00 queue spikes (Nov/Dec runs delayed 8–22h at '0 15 * * *').
+    # Two same-day slots ensure daily capture before data.gov.in rolls over; ingest upsert is idempotent.
+    - cron: '17 15 * * *' # 15:17 UTC (20:47 IST)
+    - cron: '43 17 * * *' # 17:43 UTC (23:13 IST) backup
   workflow_dispatch: {}
+
+concurrency:
+  group: daily-ingest
+  cancel-in-progress: false
 
 jobs:
   ingest:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js 22.x
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22.x'
           cache: 'npm'
