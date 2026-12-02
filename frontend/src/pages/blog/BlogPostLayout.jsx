@@ -3,12 +3,15 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import Seo from '../../components/Seo';
 import { SITE_URL } from '../../config';
+import identity from '../../content/identity.json';
+import { getPersonNode, getPersonRef } from '../../lib/identityLd';
 
 export default function BlogPostLayout({ meta, children }) {
   const modified = meta.updated || '2026-12-01';
   const structuredData = {
     '@context': 'https://schema.org',
     '@graph': [
+      getPersonNode(),
       {
         '@type': 'TechArticle',
         headline: meta.title,
@@ -17,12 +20,8 @@ export default function BlogPostLayout({ meta, children }) {
         dateModified: modified,
         inLanguage: 'en-IN',
         url: `${SITE_URL}${meta.path}`,
-        author: { '@type': 'Organization', name: 'Mandi Price API' },
-        publisher: {
-          '@type': 'Organization',
-          name: 'Mandi Price API',
-          logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.png` }
-        },
+        author: getPersonRef(),
+        publisher: getPersonRef(),
         mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}${meta.path}` }
       },
       {
@@ -48,7 +47,7 @@ export default function BlogPostLayout({ meta, children }) {
         {meta.title}
       </h1>
       <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', marginBottom: '2.5rem' }}>
-        {new Date(meta.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })} · Last updated: 01 Dec 2026 · Mandi Price API Team
+        {new Date(meta.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })} · Last updated: 01 Dec 2026 · {identity.person.name}
       </p>
 
       <div className="article-body">

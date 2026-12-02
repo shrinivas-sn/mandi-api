@@ -12,6 +12,7 @@ import { buildLlmsFullTxt, buildLlmsTxt, buildOpenApiSpec, stripHtml } from './g
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const distDir = join(__dirname, '..', 'dist');
 const manifest = JSON.parse(readFileSync(join(__dirname, '..', '..', 'api.json'), 'utf8'));
+const identity = JSON.parse(readFileSync(join(__dirname, '..', 'src', 'content', 'identity.json'), 'utf8'));
 
 // Combined so the sitemap and prerender loop cover the app's 4 static routes
 // plus the blog index + every post, without either list needing to know
@@ -64,15 +65,15 @@ function writeGeoFiles() {
 
   writeFileSync(
     join(distDir, 'llms.txt'),
-    buildLlmsTxt({ manifest, posts: BLOG_POSTS, portalUrl: SITE_URL })
+    buildLlmsTxt({ manifest, posts: BLOG_POSTS, portalUrl: SITE_URL, identity })
   );
   writeFileSync(
     join(distDir, 'llms-full.txt'),
-    buildLlmsFullTxt({ manifest, posts: BLOG_POSTS, portalUrl: SITE_URL, docsBody, postBodies })
+    buildLlmsFullTxt({ manifest, posts: BLOG_POSTS, portalUrl: SITE_URL, docsBody, postBodies, identity })
   );
   writeFileSync(
     join(distDir, 'openapi.json'),
-    `${JSON.stringify(buildOpenApiSpec({ manifest }), null, 2)}\n`
+    `${JSON.stringify(buildOpenApiSpec({ manifest, identity }), null, 2)}\n`
   );
   console.log('Generated llms.txt, llms-full.txt, and openapi.json');
 }

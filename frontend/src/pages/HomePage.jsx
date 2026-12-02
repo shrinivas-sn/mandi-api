@@ -5,6 +5,7 @@ import CodeSnippet from '../components/CodeSnippet';
 import RegionSelector from '../components/RegionSelector';
 import AiSpecButton from '../components/AiSpecButton';
 import Seo from '../components/Seo';
+import { getPersonNode, getPersonRef, getWebApiNode } from '../lib/identityLd';
 import { API_BASE_URL, SITE_URL, SUPPORTED_STATES } from '../config';
 import { ROUTES } from '../routes';
 import { BLOG_POSTS } from '../blogRoutes';
@@ -15,18 +16,14 @@ const { title: PAGE_TITLE, description: PAGE_DESCRIPTION } = ROUTES.find((r) => 
 const STRUCTURED_DATA = {
   '@context': 'https://schema.org',
   '@graph': [
+    getPersonNode(),
+    getWebApiNode(PAGE_DESCRIPTION),
     {
       '@type': 'WebSite',
       name: 'Mandi Price API',
       url: SITE_URL,
-      description: PAGE_DESCRIPTION
-    },
-    {
-      '@type': 'Organization',
-      name: 'Mandi Price API',
-      url: SITE_URL,
-      logo: `${SITE_URL}/logo.png`,
-      sameAs: ['https://github.com/shrinivas-sn/mandi-api']
+      description: PAGE_DESCRIPTION,
+      publisher: getPersonRef(),
     },
     {
       '@type': 'SoftwareApplication',
@@ -34,6 +31,7 @@ const STRUCTURED_DATA = {
       applicationCategory: 'DeveloperApplication',
       operatingSystem: 'Any',
       description: PAGE_DESCRIPTION,
+      author: getPersonRef(),
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       featureList: [
         'Daily Indian mandi wholesale crop prices',

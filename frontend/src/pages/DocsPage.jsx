@@ -3,6 +3,7 @@ import CodeSnippet from '../components/CodeSnippet';
 import JsonViewer from '../components/JsonViewer';
 import AiSpecButton from '../components/AiSpecButton';
 import Seo from '../components/Seo';
+import { getPersonNode, getWebApiNode } from '../lib/identityLd';
 import { API_BASE_URL } from '../config';
 import { ROUTES } from '../routes';
 
@@ -11,13 +12,8 @@ const { title: PAGE_TITLE, description: PAGE_DESCRIPTION } = ROUTES.find((r) => 
 const WEBAPI_DOCS_LD = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'WebAPI',
-      name: 'Mandi Price API',
-      description: PAGE_DESCRIPTION,
-      documentation: 'https://mandi-api.vercel.app/docs',
-      provider: { '@type': 'Organization', name: 'Mandi Price API' }
-    },
+    getPersonNode(),
+    getWebApiNode(PAGE_DESCRIPTION),
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
