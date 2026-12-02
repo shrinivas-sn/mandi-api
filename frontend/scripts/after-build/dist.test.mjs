@@ -4,19 +4,27 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const distDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'dist');
-const identity = JSON.parse(
-  fs.readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'src', 'content', 'identity.json'), 'utf8'),
-);
+const frontendDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const distDir = path.join(frontendDir, 'dist');
+const identity = JSON.parse(fs.readFileSync(path.join(frontendDir, 'src', 'content', 'identity.json'), 'utf8'));
+const about = JSON.parse(fs.readFileSync(path.join(frontendDir, 'src', 'content', 'about.json'), 'utf8'));
 
-test('dist embeds generated identity Person, AboutPage, sitemap /about, llms /about, and openapi contact', () => {
+test('dist embeds generated identity Person, AboutPage, UI content, sitemap /about, llms /about, and openapi contact', () => {
   const aboutHtml = fs.readFileSync(path.join(distDir, 'about', 'index.html'), 'utf8');
   assert.ok(aboutHtml.includes('"AboutPage"'));
   assert.ok(aboutHtml.includes(identity.person.id));
+  assert.ok(aboutHtml.includes(identity.person.name));
+  assert.ok(aboutHtml.includes(about.problem));
+  assert.ok(aboutHtml.includes(about.whyBuilt));
+  assert.ok(aboutHtml.includes(identity.project.notProvided[0]));
+  assert.equal((aboutHtml.match(/mailto:/g) || []).length, 2);
+  assert.ok(aboutHtml.includes('aria-label="Footer navigation"'));
   assert.match(aboutHtml, /<h1\b[^>]*>[\s\S]+?<\/h1>/);
 
   const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
-  const ldScripts = [...indexHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+  assert.ok(indexHtml.includes('href="/about"'));
+  assert.ok(indexHtml.includes(identity.person.name));
+  const ldScripts = [...indexHtml.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
     .map((m) => JSON.parse(m[1]));
   const webApiNode = ldScripts
     .flatMap((doc) => (Array.isArray(doc['@graph']) ? doc['@graph'] : [doc]))

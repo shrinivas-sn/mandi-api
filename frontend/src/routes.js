@@ -29,6 +29,14 @@ export const ROUTES = [
     priority: '0.8'
   },
   {
+    path: '/about',
+    navLabel: 'About',
+    title: 'About — Mandi Price API',
+    description: 'Why the Mandi Price API exists: daily wholesale crop prices from data.gov.in as free JSON, who built it, and how to report issues.',
+    changefreq: 'monthly',
+    priority: '0.7'
+  },
+  {
     path: '/status',
     navLabel: 'Status',
     title: 'Service Status & Uptime | Mandi Price API',
