@@ -1,0 +1,71 @@
+{
+  "_generated": "Do not edit. Written by api-projects/pipeline/identity/sync-identity.js from the master identity file and this repo's api.json.",
+  "person": {
+    "id": "https://www.shrinivasn.com/#person",
+    "name": "Shrinivas Nemagoudar",
+    "url": "https://www.shrinivasn.com/",
+    "sameAs": [
+      "https://github.com/shrinivas-sn"
+    ]
+  },
+  "contact": {
+    "primaryEmail": "contact@shrinivasn.com",
+    "secondaryEmail": "shrinusn2001@gmail.com",
+    "categories": [
+      {
+        "id": "bug",
+        "label": "Bug report",
+        "when": "An endpoint returns an error or wrong data, or the portal breaks.",
+        "fields": [
+          "Endpoint or page URL",
+          "Request you sent (full URL or curl)",
+          "What you expected",
+          "What you got (status code and response)",
+          "Date and time (IST)"
+        ]
+      },
+      {
+        "id": "feature",
+        "label": "Feature request",
+        "when": "You need an endpoint, filter, field or format the API does not offer yet.",
+        "fields": [
+          "What you are trying to do",
+          "Endpoint, filter or field you need",
+          "How you will use it"
+        ]
+      },
+      {
+        "id": "data",
+        "label": "Data gap or error",
+        "when": "A record is missing, outdated, or differs from the official source.",
+        "fields": [
+          "Record (code, name or ID)",
+          "What is wrong or missing",
+          "Official source link that shows the correct value"
+        ]
+      },
+      {
+        "id": "question",
+        "label": "Question or collaboration",
+        "when": "You want more information, help using the API, or to work together.",
+        "fields": [
+          "Who you are and what you are building (optional)",
+          "Your question"
+        ]
+      }
+    ]
+  },
+  "project": {
+    "slug": "mandi",
+    "name": "Mandi Price API",
+    "repo": "https://github.com/shrinivas-sn/mandi-api",
+    "portal": "https://mandi-api.vercel.app",
+    "sourceName": "Agmarknet / Open Government Data (OGD) Platform India (data.gov.in)",
+    "sourceUrl": "https://data.gov.in",
+    "sourceLicense": "Government Open Data License - India (GODL)",
+    "notProvided": [
+      "states outside Maharashtra, Uttar Pradesh, Punjab, Madhya Pradesh, and Karnataka",
+      "live intraday auction ticks"
+    ]
+  }
+}

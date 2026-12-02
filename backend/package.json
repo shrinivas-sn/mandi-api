@@ -1,5 +1,6 @@
 {
   "name": "mandi-api-backend",
+  "author": "Shrinivas Nemagoudar (https://www.shrinivasn.com/)",
   "version": "1.0.0",
   "description": "Daily Agricultural Mandi Price API Backend",
   "main": "src/index.js",

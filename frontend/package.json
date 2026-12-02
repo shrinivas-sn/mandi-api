@@ -1,5 +1,6 @@
 {
   "name": "mandi-api-frontend",
+  "author": "Shrinivas Nemagoudar (https://www.shrinivasn.com/)",
   "private": true,
   "version": "1.0.0",
   "type": "module",

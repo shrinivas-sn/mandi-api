@@ -1,0 +1,12 @@
+{
+  "summary": "Why the Mandi Price API exists: daily wholesale crop prices from data.gov.in as free JSON, who built it, and how to report issues.",
+  "problem": "Daily mandi (wholesale market) prices are published on data.gov.in, but using them in an app means registering for an API key and handling its paging first.",
+  "whyBuilt": "I built this API so farmer apps, agri-tech tools and researchers can get daily crop prices for five major states with one keyless request.",
+  "audiences": [
+    "Agri-tech and farmer-app developers",
+    "Agricultural researchers and students",
+    "Traders and market analysts"
+  ],
+  "howMade": "A daily job fetches Agmarknet prices from the Open Government Data Platform India (data.gov.in) for Maharashtra, Uttar Pradesh, Punjab, Madhya Pradesh and Karnataka and stores them for the API.",
+  "updated": "2026-12-02"
+}
