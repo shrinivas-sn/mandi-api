@@ -27,3 +27,5 @@ scratch/
 
 # SEO working files (owner-only; never needed to build)
 seo/
+
+.vercel
