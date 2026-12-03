@@ -83,7 +83,7 @@ export default function MandiPricesVsMsp() {
         Agri-fintech platforms, warehouse receipt lenders, and farm advisory services measure price health
         using the <strong>Price Realization Ratio (PRR)</strong>:
       </p>
-      <div className="bg-slate-900/80 border border-slate-800 rounded-lg p-4 my-4 font-mono text-sm text-saffron-300">
+      <div className="formula-box">
         Price Realization Ratio (%) = (APMC Modal Price / Statutory MSP Benchmark) × 100
       </div>
       <ul>

@@ -814,3 +814,15 @@ button {
   display: inline-flex;
   align-items: center;
 }
+
+.formula-box {
+  background: var(--bg-recessed);
+  border: 1px solid var(--border-gold);
+  border-radius: 8px;
+  padding: 1rem 1.15rem;
+  margin: 1rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--accent-gold);
+  overflow-x: auto;
+}
