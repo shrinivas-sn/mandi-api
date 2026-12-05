@@ -1,12 +1,12 @@
 {
   "id": "J1-1",
   "exit": 0,
-  "at": "2026-12-05T16:44:25.470Z",
-  "ms": 2942,
-  "head": "9637ac5d815f8526636f03886ed60c1c8155efa3",
+  "at": "2026-12-05T16:45:35.981Z",
+  "ms": 2911,
+  "head": "effbc5435247ace2f78b2e3d7ca6804f2fbfebe7",
   "dirty": false,
   "fingerprint": "4487af95fd8f87896d3f27d20dd79a45d84723edabc5f18b8cc61a82a52956af",
-  "tail": "TAP version 13\n# Subtest: J1-1: ingests paginated 5-state records, trims whitespace before defaults, works via Mumbai relay & workflow, and deduplicates\nok 1 - J1-1: ingests paginated 5-state records, trims whitespace before defaults, works via Mumbai relay & workflow, and deduplicates\n  ---\n  duration_ms: 2708.9916\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2789.0621",
+  "tail": "TAP version 13\n# Subtest: J1-1: ingests paginated 5-state records, trims whitespace before defaults, works via Mumbai relay & workflow, and deduplicates\nok 1 - J1-1: ingests paginated 5-state records, trims whitespace before defaults, works via Mumbai relay & workflow, and deduplicates\n  ---\n  duration_ms: 2595.8594\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2697.8326",
   "history": [
     {
       "exit": 1,
@@ -48,6 +48,12 @@
       "exit": 0,
       "at": "2026-12-05T16:44:25.470Z",
       "head": "9637ac5d815f8526636f03886ed60c1c8155efa3",
+      "fingerprint": "4487af95fd8f87896d3f27d20dd79a45d84723edabc5f18b8cc61a82a52956af"
+    },
+    {
+      "exit": 0,
+      "at": "2026-12-05T16:45:35.981Z",
+      "head": "effbc5435247ace2f78b2e3d7ca6804f2fbfebe7",
       "fingerprint": "4487af95fd8f87896d3f27d20dd79a45d84723edabc5f18b8cc61a82a52956af"
     }
   ]

@@ -1,12 +1,12 @@
 {
   "id": "data-pipeline/rerun-safe",
   "exit": 0,
-  "at": "2026-12-05T16:44:45.180Z",
-  "ms": 4545,
-  "head": "9637ac5d815f8526636f03886ed60c1c8155efa3",
+  "at": "2026-12-05T16:45:53.172Z",
+  "ms": 4564,
+  "head": "effbc5435247ace2f78b2e3d7ca6804f2fbfebe7",
   "dirty": false,
   "fingerprint": "d47bbf03e73576a870782c0e9d05ca7a74ea473150303aec6066c848ad4ae856",
-  "tail": "TAP version 13\n# Subtest: data-pipeline/rerun-safe: executing ingestion twice on identical input yields zero duplicates\nok 1 - data-pipeline/rerun-safe: executing ingestion twice on identical input yields zero duplicates\n  ---\n  duration_ms: 4302.5316\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 4395.6691",
+  "tail": "TAP version 13\n# Subtest: data-pipeline/rerun-safe: executing ingestion twice on identical input yields zero duplicates\nok 1 - data-pipeline/rerun-safe: executing ingestion twice on identical input yields zero duplicates\n  ---\n  duration_ms: 4321.1704\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 4415.2413",
   "history": [
     {
       "exit": 0,
@@ -48,6 +48,12 @@
       "exit": 0,
       "at": "2026-12-05T16:44:45.180Z",
       "head": "9637ac5d815f8526636f03886ed60c1c8155efa3",
+      "fingerprint": "d47bbf03e73576a870782c0e9d05ca7a74ea473150303aec6066c848ad4ae856"
+    },
+    {
+      "exit": 0,
+      "at": "2026-12-05T16:45:53.172Z",
+      "head": "effbc5435247ace2f78b2e3d7ca6804f2fbfebe7",
       "fingerprint": "d47bbf03e73576a870782c0e9d05ca7a74ea473150303aec6066c848ad4ae856"
     }
   ]

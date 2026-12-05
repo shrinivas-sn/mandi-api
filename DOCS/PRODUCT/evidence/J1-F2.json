@@ -1,12 +1,12 @@
 {
   "id": "J1-F2",
   "exit": 0,
-  "at": "2026-12-05T16:44:30.087Z",
-  "ms": 2385,
-  "head": "9637ac5d815f8526636f03886ed60c1c8155efa3",
+  "at": "2026-12-05T16:45:40.584Z",
+  "ms": 2380,
+  "head": "effbc5435247ace2f78b2e3d7ca6804f2fbfebe7",
   "dirty": false,
   "fingerprint": "b20d5e5dde05db866e30ebed988981b571c43f2726e702eca5879dba3c169228",
-  "tail": "TAP version 13\n# Subtest: J1-F2: rejects malformed non-DD/MM/YYYY dates, turns non-numeric prices into null, and exits 1 on zero saved records\nok 1 - J1-F2: rejects malformed non-DD/MM/YYYY dates, turns non-numeric prices into null, and exits 1 on zero saved records\n  ---\n  duration_ms: 2155.5915\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2236.5526",
+  "tail": "TAP version 13\n# Subtest: J1-F2: rejects malformed non-DD/MM/YYYY dates, turns non-numeric prices into null, and exits 1 on zero saved records\nok 1 - J1-F2: rejects malformed non-DD/MM/YYYY dates, turns non-numeric prices into null, and exits 1 on zero saved records\n  ---\n  duration_ms: 2140.8697\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2221.3615",
   "history": [
     {
       "exit": 1,
@@ -48,6 +48,12 @@
       "exit": 0,
       "at": "2026-12-05T16:44:30.087Z",
       "head": "9637ac5d815f8526636f03886ed60c1c8155efa3",
+      "fingerprint": "b20d5e5dde05db866e30ebed988981b571c43f2726e702eca5879dba3c169228"
+    },
+    {
+      "exit": 0,
+      "at": "2026-12-05T16:45:40.584Z",
+      "head": "effbc5435247ace2f78b2e3d7ca6804f2fbfebe7",
       "fingerprint": "b20d5e5dde05db866e30ebed988981b571c43f2726e702eca5879dba3c169228"
     }
   ]

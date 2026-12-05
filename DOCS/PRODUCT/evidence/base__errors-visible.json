@@ -1,12 +1,12 @@
 {
   "id": "base/errors-visible",
   "exit": 0,
-  "at": "2026-12-05T16:44:36.830Z",
-  "ms": 2628,
-  "head": "9637ac5d815f8526636f03886ed60c1c8155efa3",
+  "at": "2026-12-05T16:45:44.739Z",
+  "ms": 1124,
+  "head": "effbc5435247ace2f78b2e3d7ca6804f2fbfebe7",
   "dirty": false,
   "fingerprint": "d7aba818e79fff4193e18128203d05cadde3dc622579649603e8d64fd2267125",
-  "tail": "TAP version 13\n# Database query error in /v1/commodities: { message: 'db down', code: 'ECONNREFUSED' }\n# Database query error in /v1/markets: { message: 'db down', code: 'ECONNREFUSED' }\n# Database query error in /v1/prices: { message: 'db down', code: 'ECONNREFUSED' }\n# Subtest: base/errors-visible: ingestion and HTTP API surface errors visibly instead of silent 200 []\nok 1 - base/errors-visible: ingestion and HTTP API surface errors visibly instead of silent 200 []\n  ---\n  duration_ms: 2348.6958\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2472.4606",
+  "tail": "TAP version 13\n# Database query error in /v1/commodities: { message: 'db down', code: 'ECONNREFUSED' }\n# Database query error in /v1/markets: { message: 'db down', code: 'ECONNREFUSED' }\n# Database query error in /v1/prices: { message: 'db down', code: 'ECONNREFUSED' }\n# Subtest: base/errors-visible: ingestion and HTTP API surface errors visibly instead of silent 200 []\nok 1 - base/errors-visible: ingestion and HTTP API surface errors visibly instead of silent 200 []\n  ---\n  duration_ms: 855.6314\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 973.022",
   "history": [
     {
       "exit": 1,
@@ -48,6 +48,12 @@
       "exit": 0,
       "at": "2026-12-05T16:44:36.830Z",
       "head": "9637ac5d815f8526636f03886ed60c1c8155efa3",
+      "fingerprint": "d7aba818e79fff4193e18128203d05cadde3dc622579649603e8d64fd2267125"
+    },
+    {
+      "exit": 0,
+      "at": "2026-12-05T16:45:44.739Z",
+      "head": "effbc5435247ace2f78b2e3d7ca6804f2fbfebe7",
       "fingerprint": "d7aba818e79fff4193e18128203d05cadde3dc622579649603e8d64fd2267125"
     }
   ]

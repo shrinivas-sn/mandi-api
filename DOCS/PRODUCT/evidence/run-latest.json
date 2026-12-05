@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-05T16:45:01.634Z",
-  "head": "9637ac5d815f8526636f03886ed60c1c8155efa3",
+  "at": "2026-12-05T16:46:11.624Z",
+  "head": "effbc5435247ace2f78b2e3d7ca6804f2fbfebe7",
   "dirty": false,
   "results": [
     {
@@ -105,7 +105,7 @@
     },
     {
       "id": "data-pipeline/freshness-alert",
-      "exit": 1
+      "exit": 0
     },
     {
       "id": "data-pipeline/copy-run",
