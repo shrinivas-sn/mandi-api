@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-05T16:43:51.140Z",
-  "head": "0ea4ef614deabcd4f4421fb52f6400c799299cfb",
+  "at": "2026-12-05T16:45:01.634Z",
+  "head": "9637ac5d815f8526636f03886ed60c1c8155efa3",
   "dirty": false,
   "results": [
     {
@@ -105,7 +105,7 @@
     },
     {
       "id": "data-pipeline/freshness-alert",
-      "exit": 0
+      "exit": 1
     },
     {
       "id": "data-pipeline/copy-run",
@@ -113,10 +113,6 @@
     }
   ],
   "carried": [
-    "J1-1",
-    "J1-F1",
-    "J1-F2",
-    "J1-F3",
     "J2-1",
     "J2-F1",
     "J2-F2",
@@ -124,21 +120,11 @@
     "J3-F1",
     "J3-F2",
     "base/skeleton",
-    "base/secrets",
     "base/dependencies",
-    "base/errors-visible",
-    "base/config-checked",
-    "base/data-restore",
     "base/rollback",
     "http-api/contract",
     "http-api/input-validation",
     "http-api/repeat-safe",
-    "http-api/health",
-    "data-pipeline/rerun-safe",
-    "data-pipeline/crash-resume",
-    "data-pipeline/upstream-change",
-    "data-pipeline/backfill",
-    "data-pipeline/freshness-alert",
-    "data-pipeline/copy-run"
+    "http-api/health"
   ]
 }

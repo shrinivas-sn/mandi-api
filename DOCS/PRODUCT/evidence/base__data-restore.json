@@ -1,12 +1,12 @@
 {
   "id": "base/data-restore",
   "exit": 0,
-  "at": "2026-12-05T16:36:05.839Z",
-  "ms": 3033,
-  "head": "da1f4388bc555b16ea9d220c7954901e024b0250",
+  "at": "2026-12-05T16:44:40.561Z",
+  "ms": 3017,
+  "head": "9637ac5d815f8526636f03886ed60c1c8155efa3",
   "dirty": false,
   "fingerprint": "670e3aaf354c62f872827e28d5340ea1dafa45c176a9d3683dedcc0f51616a5d",
-  "tail": "TAP version 13\n# Subtest: base/data-restore: schema.sql defines uniqueness and restored records serve identically\nok 1 - base/data-restore: schema.sql defines uniqueness and restored records serve identically\n  ---\n  duration_ms: 2780.2607\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2870.591",
+  "tail": "TAP version 13\n# Subtest: base/data-restore: schema.sql defines uniqueness and restored records serve identically\nok 1 - base/data-restore: schema.sql defines uniqueness and restored records serve identically\n  ---\n  duration_ms: 2787.9863\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2871.7509",
   "history": [
     {
       "exit": 1,
@@ -42,6 +42,12 @@
       "exit": 0,
       "at": "2026-12-05T16:36:05.839Z",
       "head": "da1f4388bc555b16ea9d220c7954901e024b0250",
+      "fingerprint": "670e3aaf354c62f872827e28d5340ea1dafa45c176a9d3683dedcc0f51616a5d"
+    },
+    {
+      "exit": 0,
+      "at": "2026-12-05T16:44:40.561Z",
+      "head": "9637ac5d815f8526636f03886ed60c1c8155efa3",
       "fingerprint": "670e3aaf354c62f872827e28d5340ea1dafa45c176a9d3683dedcc0f51616a5d"
     }
   ]

@@ -1,12 +1,12 @@
 {
   "id": "data-pipeline/backfill",
   "exit": 0,
-  "at": "2026-12-05T16:36:24.345Z",
-  "ms": 2379,
-  "head": "da1f4388bc555b16ea9d220c7954901e024b0250",
+  "at": "2026-12-05T16:44:54.140Z",
+  "ms": 2417,
+  "head": "9637ac5d815f8526636f03886ed60c1c8155efa3",
   "dirty": false,
   "fingerprint": "8c03c8b32e6c6022096f4d367c70ebd75e292256793de1da506c3b20a5d9b184",
-  "tail": "TAP version 13\n# Subtest: data-pipeline/backfill: stores historical DD/MM/YYYY dates accurately for history series\nok 1 - data-pipeline/backfill: stores historical DD/MM/YYYY dates accurately for history series\n  ---\n  duration_ms: 2148.3409\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2230.8641",
+  "tail": "TAP version 13\n# Subtest: data-pipeline/backfill: stores historical DD/MM/YYYY dates accurately for history series\nok 1 - data-pipeline/backfill: stores historical DD/MM/YYYY dates accurately for history series\n  ---\n  duration_ms: 2168.6316\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2255.2028",
   "history": [
     {
       "exit": 0,
@@ -42,6 +42,12 @@
       "exit": 0,
       "at": "2026-12-05T16:36:24.345Z",
       "head": "da1f4388bc555b16ea9d220c7954901e024b0250",
+      "fingerprint": "8c03c8b32e6c6022096f4d367c70ebd75e292256793de1da506c3b20a5d9b184"
+    },
+    {
+      "exit": 0,
+      "at": "2026-12-05T16:44:54.140Z",
+      "head": "9637ac5d815f8526636f03886ed60c1c8155efa3",
       "fingerprint": "8c03c8b32e6c6022096f4d367c70ebd75e292256793de1da506c3b20a5d9b184"
     }
   ]

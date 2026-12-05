@@ -1,12 +1,12 @@
 {
   "id": "base/config-checked",
   "exit": 0,
-  "at": "2026-12-05T16:36:02.727Z",
-  "ms": 646,
-  "head": "da1f4388bc555b16ea9d220c7954901e024b0250",
+  "at": "2026-12-05T16:44:37.472Z",
+  "ms": 572,
+  "head": "9637ac5d815f8526636f03886ed60c1c8155efa3",
   "dirty": false,
   "fingerprint": "99590bcc1727174629f3361916f7e27b86a52273e463e0c2d1cbf82dd80ba81f",
-  "tail": "TAP version 13\n# Subtest: base/config-checked: ingestion stops immediately naming DATA_GOV_API_KEY or INGEST_RELAY_SECRET when missing\nok 1 - base/config-checked: ingestion stops immediately naming DATA_GOV_API_KEY or INGEST_RELAY_SECRET when missing\n  ---\n  duration_ms: 423.2762\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 501.0508",
+  "tail": "TAP version 13\n# Subtest: base/config-checked: ingestion stops immediately naming DATA_GOV_API_KEY or INGEST_RELAY_SECRET when missing\nok 1 - base/config-checked: ingestion stops immediately naming DATA_GOV_API_KEY or INGEST_RELAY_SECRET when missing\n  ---\n  duration_ms: 341.7002\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 418.0421",
   "history": [
     {
       "exit": 1,
@@ -42,6 +42,12 @@
       "exit": 0,
       "at": "2026-12-05T16:36:02.727Z",
       "head": "da1f4388bc555b16ea9d220c7954901e024b0250",
+      "fingerprint": "99590bcc1727174629f3361916f7e27b86a52273e463e0c2d1cbf82dd80ba81f"
+    },
+    {
+      "exit": 0,
+      "at": "2026-12-05T16:44:37.472Z",
+      "head": "9637ac5d815f8526636f03886ed60c1c8155efa3",
       "fingerprint": "99590bcc1727174629f3361916f7e27b86a52273e463e0c2d1cbf82dd80ba81f"
     }
   ]
