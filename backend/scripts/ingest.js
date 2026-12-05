@@ -214,6 +214,28 @@ async function ingestState(state) {
   return { state, fetchedCount, upsertedCount, tableMissingError, error: upsertError };
 }
 
+const RECENT_SAVE_HOURS = 30;
+
+async function savedRecently(state) {
+  const cutoff = new Date(Date.now() - RECENT_SAVE_HOURS * 3600 * 1000).toISOString();
+  try {
+    const { data, error } = await supabase
+      .from('mandi_prices')
+      .select('state')
+      .eq('state', state)
+      .gte('fetched_at', cutoff)
+      .limit(1);
+    if (error) {
+      console.error(`❌ Could not check recent rows for "${state}":`, describeError(error));
+      return false;
+    }
+    return Array.isArray(data) && data.length > 0;
+  } catch (err) {
+    console.error(`❌ Could not check recent rows for "${state}":`, describeError(err));
+    return false;
+  }
+}
+
 async function runIngestion() {
   console.log(`Starting Daily Mandi Price Ingestion at ${new Date().toISOString()}...`);
   const summary = [];
@@ -235,8 +257,18 @@ async function runIngestion() {
   console.log(`========================================`);
   console.table(summary);
 
-  // Fail the run (red in GitHub Actions, email sent) when any state saved nothing or hit an error
-  const failedStates = summary.filter((s) => s.error || s.tableMissingError || !s.upsertedCount);
+  // Fail the run (red in GitHub Actions, email sent) when any state saved nothing or hit an error.
+  // Exception: GitHub can start a scheduled run hours late, after data.gov.in has rolled over to a
+  // new, still-empty day. A state that returned 0 records with no error is excused when rows for it
+  // were already saved within RECENT_SAVE_HOURS; a real outage (nothing saved that long) stays red.
+  const failedStates = [];
+  for (const s of summary.filter((x) => x.error || x.tableMissingError || !x.upsertedCount)) {
+    if (!s.error && !s.tableMissingError && s.fetchedCount === 0 && await savedRecently(s.state)) {
+      console.log(`ℹ️ "${s.state}" returned 0 records, but rows were saved in the last ${RECENT_SAVE_HOURS} h (late duplicate run); not a failure.`);
+      continue;
+    }
+    failedStates.push(s);
+  }
   if (failedStates.length > 0) {
     console.error(`\n❌ ${failedStates.length} of ${SUPPORTED_STATES.length} states saved no records: ${failedStates.map((s) => s.state).join(', ')}`);
     process.exitCode = 1;

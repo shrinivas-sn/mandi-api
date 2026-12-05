@@ -312,6 +312,20 @@ const fakeSupabase = {
         }
         return { data: list, error: null };
       },
+      select() {
+        const filters = [];
+        let max = Infinity;
+        const q = {
+          eq(col, val) { filters.push((r) => r[col] === val); return q; },
+          gte(col, val) { filters.push((r) => r[col] != null && String(r[col]) >= String(val)); return q; },
+          limit(n) { max = n; return q; },
+          then(resolve, reject) {
+            const data = store.filter((r) => filters.every((f) => f(r))).slice(0, max);
+            return Promise.resolve({ data, error: null }).then(resolve, reject);
+          },
+        };
+        return q;
+      },
     };
   },
 };
