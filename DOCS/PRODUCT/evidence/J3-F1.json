@@ -1,12 +1,12 @@
 {
   "id": "J3-F1",
   "exit": 0,
-  "at": "2026-11-27T17:39:29.804Z",
-  "ms": 1034,
-  "head": "e0951d469b88a94702f3dd76fbe2be04d3d73a05",
+  "at": "2026-12-05T16:27:00.354Z",
+  "ms": 899,
+  "head": "eeeeaeef2f0c83993be1ec493a3cb2d892aab6ea",
   "dirty": false,
-  "fingerprint": "7e2ece8ed7743619c442c8e5ecfb15cece68fc597cc5b4ef8544f9eaef4e08f4",
-  "tail": "TAP version 13\n# Database query error in /v1/prices: { message: 'database timeout', code: '57014' }\n# Database query error in /v1/prices/history: { message: 'database timeout', code: '57014' }\n# Subtest: J3-F1: returns sanitized HTTP 500 JSON error on Supabase error for /v1/prices and /v1/prices/history\nok 1 - J3-F1: returns sanitized HTTP 500 JSON error on Supabase error for /v1/prices and /v1/prices/history\n  ---\n  duration_ms: 731.7578\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 874.9672",
+  "fingerprint": "9de9537db7dd7f37bb8f47dd9d06e55714e13151ae19e5ad132a0d274188754c",
+  "tail": "TAP version 13\n# Database query error in /v1/prices: { message: 'database timeout', code: '57014' }\n# Database query error in /v1/prices/history: { message: 'database timeout', code: '57014' }\n# Subtest: J3-F1: returns sanitized HTTP 500 JSON error on Supabase error for /v1/prices and /v1/prices/history\nok 1 - J3-F1: returns sanitized HTTP 500 JSON error on Supabase error for /v1/prices and /v1/prices/history\n  ---\n  duration_ms: 627.2709\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 757.7055",
   "history": [
     {
       "exit": 1,
@@ -31,6 +31,12 @@
       "at": "2026-11-27T17:39:29.804Z",
       "head": "e0951d469b88a94702f3dd76fbe2be04d3d73a05",
       "fingerprint": "7e2ece8ed7743619c442c8e5ecfb15cece68fc597cc5b4ef8544f9eaef4e08f4"
+    },
+    {
+      "exit": 0,
+      "at": "2026-12-05T16:27:00.354Z",
+      "head": "eeeeaeef2f0c83993be1ec493a3cb2d892aab6ea",
+      "fingerprint": "9de9537db7dd7f37bb8f47dd9d06e55714e13151ae19e5ad132a0d274188754c"
     }
   ]
 }

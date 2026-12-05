@@ -1,12 +1,12 @@
 {
   "id": "J2-F1",
   "exit": 0,
-  "at": "2026-11-27T17:39:26.309Z",
-  "ms": 1094,
-  "head": "e0951d469b88a94702f3dd76fbe2be04d3d73a05",
+  "at": "2026-12-05T16:26:57.461Z",
+  "ms": 904,
+  "head": "eeeeaeef2f0c83993be1ec493a3cb2d892aab6ea",
   "dirty": false,
-  "fingerprint": "1cc953823d5af9d96bb5a76887698aef0953d369866f5ddc27553885334385f7",
-  "tail": "TAP version 13\n# Database query error in /v1/commodities: { message: 'connection refused', code: 'ECONNREFUSED' }\n# Database query error in /v1/markets: { message: 'connection refused', code: 'ECONNREFUSED' }\n# Subtest: J2-F1: logs raw DB error internally and returns sanitized HTTP 500 JSON error on /v1/commodities and /v1/markets\nok 1 - J2-F1: logs raw DB error internally and returns sanitized HTTP 500 JSON error on /v1/commodities and /v1/markets\n  ---\n  duration_ms: 794.2322\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 938.2545",
+  "fingerprint": "111e4b55d620c458f4cd69d7b3178d2b1931a41ca9bfd72e5983b19f69071d1e",
+  "tail": "TAP version 13\n# Database query error in /v1/commodities: { message: 'connection refused', code: 'ECONNREFUSED' }\n# Database query error in /v1/markets: { message: 'connection refused', code: 'ECONNREFUSED' }\n# Subtest: J2-F1: logs raw DB error internally and returns sanitized HTTP 500 JSON error on /v1/commodities and /v1/markets\nok 1 - J2-F1: logs raw DB error internally and returns sanitized HTTP 500 JSON error on /v1/commodities and /v1/markets\n  ---\n  duration_ms: 628.5078\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 757.458",
   "history": [
     {
       "exit": 1,
@@ -31,6 +31,12 @@
       "at": "2026-11-27T17:39:26.309Z",
       "head": "e0951d469b88a94702f3dd76fbe2be04d3d73a05",
       "fingerprint": "1cc953823d5af9d96bb5a76887698aef0953d369866f5ddc27553885334385f7"
+    },
+    {
+      "exit": 0,
+      "at": "2026-12-05T16:26:57.461Z",
+      "head": "eeeeaeef2f0c83993be1ec493a3cb2d892aab6ea",
+      "fingerprint": "111e4b55d620c458f4cd69d7b3178d2b1931a41ca9bfd72e5983b19f69071d1e"
     }
   ]
 }

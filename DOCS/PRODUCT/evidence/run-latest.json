@@ -1,6 +1,6 @@
 {
-  "at": "2026-11-27T17:40:07.507Z",
-  "head": "e0951d469b88a94702f3dd76fbe2be04d3d73a05",
+  "at": "2026-12-05T16:27:36.956Z",
+  "head": "eeeeaeef2f0c83993be1ec493a3cb2d892aab6ea",
   "dirty": false,
   "results": [
     {
@@ -111,5 +111,6 @@
       "id": "data-pipeline/copy-run",
       "exit": 0
     }
-  ]
+  ],
+  "carried": []
 }

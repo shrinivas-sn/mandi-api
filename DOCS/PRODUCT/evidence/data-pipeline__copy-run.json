@@ -1,12 +1,12 @@
 {
   "id": "data-pipeline/copy-run",
   "exit": 0,
-  "at": "2026-11-27T17:40:07.505Z",
-  "ms": 3113,
-  "head": "e0951d469b88a94702f3dd76fbe2be04d3d73a05",
+  "at": "2026-12-05T16:27:36.954Z",
+  "ms": 3001,
+  "head": "eeeeaeef2f0c83993be1ec493a3cb2d892aab6ea",
   "dirty": false,
-  "fingerprint": "61738e22da43ba1237c6e6c462ec802c719d4d0385f64d20c64368290c80a5fc",
-  "tail": "TAP version 13\n# Subtest: data-pipeline/copy-run: full multi-state run completes on real-shaped copy and passes API queries\nok 1 - data-pipeline/copy-run: full multi-state run completes on real-shaped copy and passes API queries\n  ---\n  duration_ms: 2864.7449\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2955.5658",
+  "fingerprint": "afe52e90e9b5eb48f228ec2e24c709e43fe69117728c72fa05c331296c2cc4f9",
+  "tail": "TAP version 13\n# Subtest: data-pipeline/copy-run: full multi-state run completes on real-shaped copy and passes API queries\nok 1 - data-pipeline/copy-run: full multi-state run completes on real-shaped copy and passes API queries\n  ---\n  duration_ms: 2772.6781\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 2857.0317",
   "history": [
     {
       "exit": 1,
@@ -31,6 +31,12 @@
       "at": "2026-11-27T17:40:07.505Z",
       "head": "e0951d469b88a94702f3dd76fbe2be04d3d73a05",
       "fingerprint": "61738e22da43ba1237c6e6c462ec802c719d4d0385f64d20c64368290c80a5fc"
+    },
+    {
+      "exit": 0,
+      "at": "2026-12-05T16:27:36.954Z",
+      "head": "eeeeaeef2f0c83993be1ec493a3cb2d892aab6ea",
+      "fingerprint": "afe52e90e9b5eb48f228ec2e24c709e43fe69117728c72fa05c331296c2cc4f9"
     }
   ]
 }

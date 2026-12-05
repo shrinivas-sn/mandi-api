@@ -1,12 +1,12 @@
 {
   "id": "http-api/contract",
   "exit": 0,
-  "at": "2026-11-27T17:39:42.799Z",
-  "ms": 1054,
-  "head": "e0951d469b88a94702f3dd76fbe2be04d3d73a05",
+  "at": "2026-12-05T16:27:12.457Z",
+  "ms": 1218,
+  "head": "eeeeaeef2f0c83993be1ec493a3cb2d892aab6ea",
   "dirty": false,
-  "fingerprint": "2530fe54b2a9621961ee88495d03dbde160d065991028b432f56acb9b27dea46",
-  "tail": "TAP version 13\n# Subtest: http-api/contract: all documented endpoints and trust proxy setting match standardized envelopes and routes\nok 1 - http-api/contract: all documented endpoints and trust proxy setting match standardized envelopes and routes\n  ---\n  duration_ms: 782.2066\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 895.4605",
+  "fingerprint": "e687a05edca167f6572e53e21d4e6f09c593abee22a2469f8f1cc52e6898c934",
+  "tail": "TAP version 13\n# Subtest: http-api/contract: all documented endpoints and trust proxy setting match standardized envelopes and routes\nok 1 - http-api/contract: all documented endpoints and trust proxy setting match standardized envelopes and routes\n  ---\n  duration_ms: 771.9165\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 1031.0895",
   "history": [
     {
       "exit": 1,
@@ -31,6 +31,12 @@
       "at": "2026-11-27T17:39:42.799Z",
       "head": "e0951d469b88a94702f3dd76fbe2be04d3d73a05",
       "fingerprint": "2530fe54b2a9621961ee88495d03dbde160d065991028b432f56acb9b27dea46"
+    },
+    {
+      "exit": 0,
+      "at": "2026-12-05T16:27:12.457Z",
+      "head": "eeeeaeef2f0c83993be1ec493a3cb2d892aab6ea",
+      "fingerprint": "e687a05edca167f6572e53e21d4e6f09c593abee22a2469f8f1cc52e6898c934"
     }
   ]
 }

@@ -1,12 +1,12 @@
 {
   "id": "http-api/repeat-safe",
   "exit": 0,
-  "at": "2026-11-27T17:39:45.159Z",
-  "ms": 1056,
-  "head": "e0951d469b88a94702f3dd76fbe2be04d3d73a05",
+  "at": "2026-12-05T16:27:14.988Z",
+  "ms": 1094,
+  "head": "eeeeaeef2f0c83993be1ec493a3cb2d892aab6ea",
   "dirty": false,
-  "fingerprint": "3ccccad7e62cb6c18dcc373e4a1985401eb7dc2ef3bac036bc5786c9204c30e6",
-  "tail": "TAP version 13\n# Subtest: http-api/repeat-safe: repeated queries return identical payloads with zero DB writes\nok 1 - http-api/repeat-safe: repeated queries return identical payloads with zero DB writes\n  ---\n  duration_ms: 746.1133\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 892.875",
+  "fingerprint": "4a6e8912c5cb6bb99453a890dddf2200679523893d9feedcd4ea92bdcdc494e6",
+  "tail": "TAP version 13\n# Subtest: http-api/repeat-safe: repeated queries return identical payloads with zero DB writes\nok 1 - http-api/repeat-safe: repeated queries return identical payloads with zero DB writes\n  ---\n  duration_ms: 770.9067\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 925.2574",
   "history": [
     {
       "exit": 1,
@@ -31,6 +31,12 @@
       "at": "2026-11-27T17:39:45.159Z",
       "head": "e0951d469b88a94702f3dd76fbe2be04d3d73a05",
       "fingerprint": "3ccccad7e62cb6c18dcc373e4a1985401eb7dc2ef3bac036bc5786c9204c30e6"
+    },
+    {
+      "exit": 0,
+      "at": "2026-12-05T16:27:14.988Z",
+      "head": "eeeeaeef2f0c83993be1ec493a3cb2d892aab6ea",
+      "fingerprint": "4a6e8912c5cb6bb99453a890dddf2200679523893d9feedcd4ea92bdcdc494e6"
     }
   ]
 }

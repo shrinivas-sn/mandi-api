@@ -1,12 +1,12 @@
 {
   "id": "data-pipeline/upstream-change",
   "exit": 0,
-  "at": "2026-11-27T17:39:57.500Z",
-  "ms": 1992,
-  "head": "e0951d469b88a94702f3dd76fbe2be04d3d73a05",
+  "at": "2026-12-05T16:27:26.970Z",
+  "ms": 1971,
+  "head": "eeeeaeef2f0c83993be1ec493a3cb2d892aab6ea",
   "dirty": false,
-  "fingerprint": "5d6f440d14c51d519948546a6640db9f54f1b82dfe9b59ed0822a086ce6f923c",
-  "tail": "TAP version 13\n# Subtest: data-pipeline/upstream-change: unexpected upstream date format or missing records array writes no bad rows and exits 1\nok 1 - data-pipeline/upstream-change: unexpected upstream date format or missing records array writes no bad rows and exits 1\n  ---\n  duration_ms: 1744.7564\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 1829.8117",
+  "fingerprint": "7c876322c0762c429ab7154299b2fe919bfdf6030ff6fb10da581a05d33a6aa6",
+  "tail": "TAP version 13\n# Subtest: data-pipeline/upstream-change: unexpected upstream date format or missing records array writes no bad rows and exits 1\nok 1 - data-pipeline/upstream-change: unexpected upstream date format or missing records array writes no bad rows and exits 1\n  ---\n  duration_ms: 1743.6107\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 1824.5468",
   "history": [
     {
       "exit": 1,
@@ -31,6 +31,12 @@
       "at": "2026-11-27T17:39:57.500Z",
       "head": "e0951d469b88a94702f3dd76fbe2be04d3d73a05",
       "fingerprint": "5d6f440d14c51d519948546a6640db9f54f1b82dfe9b59ed0822a086ce6f923c"
+    },
+    {
+      "exit": 0,
+      "at": "2026-12-05T16:27:26.970Z",
+      "head": "eeeeaeef2f0c83993be1ec493a3cb2d892aab6ea",
+      "fingerprint": "7c876322c0762c429ab7154299b2fe919bfdf6030ff6fb10da581a05d33a6aa6"
     }
   ]
 }

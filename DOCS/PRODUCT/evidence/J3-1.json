@@ -1,12 +1,12 @@
 {
   "id": "J3-1",
   "exit": 0,
-  "at": "2026-11-27T17:39:28.651Z",
-  "ms": 1061,
-  "head": "e0951d469b88a94702f3dd76fbe2be04d3d73a05",
+  "at": "2026-12-05T16:26:59.386Z",
+  "ms": 880,
+  "head": "eeeeaeef2f0c83993be1ec493a3cb2d892aab6ea",
   "dirty": false,
-  "fingerprint": "1df03aab1de3942e24fb4d7f1baa8683713528e09db157aa961fc6456b031797",
-  "tail": "TAP version 13\n# Subtest: J3-1: /v1/prices caps at 200 latest rows and /v1/prices/history aggregates beyond 1,000 rows\nok 1 - J3-1: /v1/prices caps at 200 latest rows and /v1/prices/history aggregates beyond 1,000 rows\n  ---\n  duration_ms: 768.606\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 893.8577",
+  "fingerprint": "cbc36dd33113a138f40daf915322c4bcd93b8587206dc6d0e6f50409f587cc70",
+  "tail": "TAP version 13\n# Subtest: J3-1: /v1/prices caps at 200 latest rows and /v1/prices/history aggregates beyond 1,000 rows\nok 1 - J3-1: /v1/prices caps at 200 latest rows and /v1/prices/history aggregates beyond 1,000 rows\n  ---\n  duration_ms: 623.1963\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 737.8724",
   "history": [
     {
       "exit": 1,
@@ -31,6 +31,12 @@
       "at": "2026-11-27T17:39:28.651Z",
       "head": "e0951d469b88a94702f3dd76fbe2be04d3d73a05",
       "fingerprint": "1df03aab1de3942e24fb4d7f1baa8683713528e09db157aa961fc6456b031797"
+    },
+    {
+      "exit": 0,
+      "at": "2026-12-05T16:26:59.386Z",
+      "head": "eeeeaeef2f0c83993be1ec493a3cb2d892aab6ea",
+      "fingerprint": "cbc36dd33113a138f40daf915322c4bcd93b8587206dc6d0e6f50409f587cc70"
     }
   ]
 }
