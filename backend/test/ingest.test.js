@@ -337,7 +337,7 @@ test('data-pipeline/freshness-alert: zero-record run exits 1 for CI alerting and
   assert.ok(healthy.storeRows.every((r) => typeof r.fetched_at === 'string' && !Number.isNaN(Date.parse(r.fetched_at))));
 });
 
-test('data-pipeline/freshness-alert: late duplicate run with 0 records exits 0 when every state saved rows in the last 30 hours, and 1 when a state did not', () => {
+test('data-pipeline/freshness-alert: late duplicate run with 0 records exits 0 when every state returned 0 and saved rows in the last 30 hours, and 1 when a state did not or only some states were empty', () => {
   const empty = Object.fromEntries(SUPPORTED_STATES.map((s) => [s, []]));
   const recent = new Date(Date.now() - 2 * 3600 * 1000).toISOString();
   const old = new Date(Date.now() - 48 * 3600 * 1000).toISOString();
@@ -355,6 +355,12 @@ test('data-pipeline/freshness-alert: late duplicate run with 0 records exits 0 w
 
   const outage = runIngestBoundary({ pagesByState: empty });
   assert.equal(outage.exitCode, 1);
+
+  const oneEmpty = runIngestBoundary({
+    pagesByState: { ...buildAllStatesPayload(1), [SUPPORTED_STATES[0]]: [] },
+    initialRows: SUPPORTED_STATES.map((s) => rowFor(s, recent)),
+  });
+  assert.equal(oneEmpty.exitCode, 1);
 });
 
 test('data-pipeline/copy-run: full multi-state run completes on real-shaped copy and passes API queries', async () => {

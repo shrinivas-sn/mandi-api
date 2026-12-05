@@ -51,7 +51,7 @@
       "kind": "failure",
       "journey": "J1",
       "depends": "data.gov.in API",
-      "says": "WHEN data.gov.in sends malformed non-DD/MM/YYYY arrival dates, non-numeric prices, or empty state records THEN invalid dates are dropped, non-numeric prices store null, and zero-saved runs exit 1",
+      "says": "WHEN data.gov.in sends malformed non-DD/MM/YYYY arrival dates, non-numeric prices, or empty state records THEN invalid dates are dropped, non-numeric prices store null, and zero-saved runs exit 1 (except the late-duplicate-run excuse in data-pipeline/freshness-alert)",
       "run": "node --test --test-name-pattern=\"J1-F2:\" backend/test/ingest.test.js",
       "files": [
         "backend/test/ingest.test.js",
@@ -456,7 +456,7 @@
     {
       "id": "data-pipeline/freshness-alert",
       "kind": "quality",
-      "says": "WHEN ingestion fails to save a state THEN the job exits 1 to trigger CI failure alerts, except a state that returned 0 records with no error while rows for it were saved in the last 30 hours (a late duplicate run after data.gov.in rolled over), and successful runs stamp fetched_at for freshness tracking",
+      "says": "WHEN ingestion fails to save a state THEN the job exits 1 to trigger CI failure alerts, except when every state returned 0 records with no error and each saved rows in the last 30 hours (a late duplicate run after data.gov.in rolled over), which exits 0, and successful runs stamp fetched_at for freshness tracking",
       "run": "node --test --test-name-pattern=\"data-pipeline/freshness-alert:\" backend/test/ingest.test.js",
       "files": [
         "backend/test/ingest.test.js",

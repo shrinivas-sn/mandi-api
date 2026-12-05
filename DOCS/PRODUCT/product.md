@@ -13,7 +13,7 @@ Developers building agricultural dashboards, price trackers, or voice/AI tools, 
 - Steps: Fetch paginated records for the 5 supported states from `data.gov.in` resource `9ef84268-d588-465a-a308-a864a43d0070` via the `INGEST_RELAY_SECRET`-protected Vercel `bom1` Mumbai relay (`/api/data-gov`) when `DATA_GOV_RELAY_URL` is configured (or directly from Indian hosts); trim fields before defaults, convert dates, validate numbers, and upsert into Supabase `mandi_prices`
 - Release: v1
 - Depends on: data.gov.in API; Supabase database
-- Empty, error and edge cases: Network timeouts (fresh per-retry `AbortSignal.timeout`), unauthorized/misconfigured relay (`401`/`503`/missing `INGEST_RELAY_SECRET`), partial-batch upsert errors, trailing spaces in upstream `market`/`commodity`/`variety`, non-numeric price strings, non-`DD/MM/YYYY` dates, or zero saved states exit 1 without leaking API keys in logs
+- Empty, error and edge cases: Network timeouts (fresh per-retry `AbortSignal.timeout`), unauthorized/misconfigured relay (`401`/`503`/missing `INGEST_RELAY_SECRET`), partial-batch upsert errors, trailing spaces in upstream `market`/`commodity`/`variety`, non-numeric price strings, non-`DD/MM/YYYY` dates, or zero saved states exit 1 without leaking API keys in logs (except a late duplicate run: every state returns 0 records with no error and each saved rows in the last 30 hours, which exits 0)
 - Features: none — single-purpose open-data ETL job with no user accounts or payments
 - Not needed: who-may — scheduled internal pipeline with no user roles; twice-or-together — single serialized run
 
@@ -68,3 +68,4 @@ Developers building agricultural dashboards, price trackers, or voice/AI tools, 
 - 27/11/2026 "ok what is the issue you found here can you tell me /short and tehn go ahead with your enxt steps properly and make sure you use proper wf or whatever you need to complete this fix"
 - 27/11/2026 "and ha the supabase is not in the shrinusn2001@gmail.com, its in my secondary account so just work on the project we can test that on remote or either you can check or make work on the ci so that you get an idea properly what issue neesd to be fix, and don't hardcode for the sake of this fix got it jsut saying don't make any complixity or too much hardcoding like locally creating db or whatever you told i don't know i am just flagging you don't overengineer things if they can be manyally reviewd for your referece if you can't do that i will give you waht you need"
 - 27/11/2026 "ok go with your recommended properly \"go ahead\""
+- 05/12/2026 "Skip if saved (Recommended)" — to: "Ingest exits 0 with a note when every state returns 0 rows but today's or yesterday's rows are already stored. A real outage (nothing stored for 2 days) still goes red."

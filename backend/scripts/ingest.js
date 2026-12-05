@@ -259,15 +259,21 @@ async function runIngestion() {
 
   // Fail the run (red in GitHub Actions, email sent) when any state saved nothing or hit an error.
   // Exception: GitHub can start a scheduled run hours late, after data.gov.in has rolled over to a
-  // new, still-empty day. A state that returned 0 records with no error is excused when rows for it
-  // were already saved within RECENT_SAVE_HOURS; a real outage (nothing saved that long) stays red.
-  const failedStates = [];
-  for (const s of summary.filter((x) => x.error || x.tableMissingError || !x.upsertedCount)) {
-    if (!s.error && !s.tableMissingError && s.fetchedCount === 0 && await savedRecently(s.state)) {
-      console.log(`ℹ️ "${s.state}" returned 0 records, but rows were saved in the last ${RECENT_SAVE_HOURS} h (late duplicate run); not a failure.`);
-      continue;
+  // new, still-empty day. When every state returned 0 records with no error and each state already
+  // saved rows within RECENT_SAVE_HOURS, the run is excused; a real outage (nothing saved that long)
+  // or one empty state on an otherwise normal day stays red.
+  let failedStates = summary.filter((s) => s.error || s.tableMissingError || !s.upsertedCount);
+  const allEmpty = summary.length === SUPPORTED_STATES.length
+    && summary.every((s) => !s.error && !s.tableMissingError && s.fetchedCount === 0);
+  if (allEmpty) {
+    const stillFailed = [];
+    for (const s of failedStates) {
+      if (!(await savedRecently(s.state))) stillFailed.push(s);
     }
-    failedStates.push(s);
+    if (stillFailed.length === 0) {
+      console.log(`ℹ️ Every state returned 0 records, but each saved rows in the last ${RECENT_SAVE_HOURS} h (late duplicate run after data.gov.in rolled over); not a failure.`);
+    }
+    failedStates = stillFailed;
   }
   if (failedStates.length > 0) {
     console.error(`\n❌ ${failedStates.length} of ${SUPPORTED_STATES.length} states saved no records: ${failedStates.map((s) => s.state).join(', ')}`);
