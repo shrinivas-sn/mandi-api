@@ -47,6 +47,9 @@
 - 2026-11-27 lock J3-1: build: fix J3-1 Mandi-1 vs Mandi-10 fixture collision
 - 2026-11-27 Build: QA (`qa-decide`) confirmed `J3-1` test fixture collision (`Mandi-1`..`Mandi-10`), zero-padded fixture markets to `Mandi-01`..`Mandi-10`, and re-locked `J3-1` (`not reported` tokens in Antigravity logs). Finished J1/J2/J3 implementation fixes.
 - 2026-11-27 Verify: Ran `wf check --all` (27/27 exit 0, `dirty: false`). Combined `verify-review` at `7a4f5bd` logged 2 `minor` findings (`security` repeated array query params, `code` whitespace-only `market` mode + `README.md` line 76); fixed both (`e0951d4`), re-ran `wf check --all` (27/27 exit 0, `dirty: false` at `7629d97`), and combined `re-review` closed both minors with all 5 lenses clean (`not reported` tokens in Antigravity logs).
+- 2026-12-05 lock data-pipeline/freshness-alert, data-pipeline/upstream-change, data-pipeline/copy-run: owner chose 'Skip if saved (Recommended)': freshness-alert now excuses a late duplicate 0-record run when rows were saved in the last 30 h; helpers.js fake gains select
+- 2026-12-05 Specify/Build: run 47452671490 went red because GitHub started the backup ~6.5 h late, after data.gov.in rolled over (0 rows, 5/5 states) though 04/12 was saved. Owner chose "Skip if saved (Recommended)"; `freshness-alert` meaning widened (late 0-record run excused when the state saved rows in the last 30 h), test + fake `select` added, re-locked; test failed on old code (exit 1), then fix. Done same-context (lead wrote test and fix, no fresh QA helper: time).
+- 2026-12-05 Verify: `npm test` 29/29; `wf check --needed` 27/27 exit 0, `dirty: false`. Next: push to `main` (owner go), then reviews and `wf next`.
 
 ## Problems
 
