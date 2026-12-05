@@ -1,12 +1,12 @@
 {
   "id": "J3-F1",
   "exit": 0,
-  "at": "2026-12-05T16:27:00.354Z",
-  "ms": 899,
-  "head": "eeeeaeef2f0c83993be1ec493a3cb2d892aab6ea",
+  "at": "2026-12-05T16:35:58.369Z",
+  "ms": 1025,
+  "head": "da1f4388bc555b16ea9d220c7954901e024b0250",
   "dirty": false,
   "fingerprint": "9de9537db7dd7f37bb8f47dd9d06e55714e13151ae19e5ad132a0d274188754c",
-  "tail": "TAP version 13\n# Database query error in /v1/prices: { message: 'database timeout', code: '57014' }\n# Database query error in /v1/prices/history: { message: 'database timeout', code: '57014' }\n# Subtest: J3-F1: returns sanitized HTTP 500 JSON error on Supabase error for /v1/prices and /v1/prices/history\nok 1 - J3-F1: returns sanitized HTTP 500 JSON error on Supabase error for /v1/prices and /v1/prices/history\n  ---\n  duration_ms: 627.2709\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 757.7055",
+  "tail": "TAP version 13\n# Database query error in /v1/prices: { message: 'database timeout', code: '57014' }\n# Database query error in /v1/prices/history: { message: 'database timeout', code: '57014' }\n# Subtest: J3-F1: returns sanitized HTTP 500 JSON error on Supabase error for /v1/prices and /v1/prices/history\nok 1 - J3-F1: returns sanitized HTTP 500 JSON error on Supabase error for /v1/prices and /v1/prices/history\n  ---\n  duration_ms: 702.8089\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 874.3779",
   "history": [
     {
       "exit": 1,
@@ -36,6 +36,12 @@
       "exit": 0,
       "at": "2026-12-05T16:27:00.354Z",
       "head": "eeeeaeef2f0c83993be1ec493a3cb2d892aab6ea",
+      "fingerprint": "9de9537db7dd7f37bb8f47dd9d06e55714e13151ae19e5ad132a0d274188754c"
+    },
+    {
+      "exit": 0,
+      "at": "2026-12-05T16:35:58.369Z",
+      "head": "da1f4388bc555b16ea9d220c7954901e024b0250",
       "fingerprint": "9de9537db7dd7f37bb8f47dd9d06e55714e13151ae19e5ad132a0d274188754c"
     }
   ]

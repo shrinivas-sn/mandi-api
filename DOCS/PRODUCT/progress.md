@@ -50,6 +50,8 @@
 - 2026-12-05 lock data-pipeline/freshness-alert, data-pipeline/upstream-change, data-pipeline/copy-run: owner chose 'Skip if saved (Recommended)': freshness-alert now excuses a late duplicate 0-record run when rows were saved in the last 30 h; helpers.js fake gains select
 - 2026-12-05 Specify/Build: run 47452671490 went red because GitHub started the backup ~6.5 h late, after data.gov.in rolled over (0 rows, 5/5 states) though 04/12 was saved. Owner chose "Skip if saved (Recommended)"; `freshness-alert` meaning widened (late 0-record run excused when the state saved rows in the last 30 h), test + fake `select` added, re-locked; test failed on old code (exit 1), then fix. Done same-context (lead wrote test and fix, no fresh QA helper: time).
 - 2026-12-05 Verify: `npm test` 29/29; `wf check --needed` 27/27 exit 0, `dirty: false`. Next: push to `main` (owner go), then reviews and `wf next`.
+- 2026-12-05 lock data-pipeline/freshness-alert, data-pipeline/upstream-change, data-pipeline/copy-run: owner-lens minor: excuse only when every state is empty (owner's words)
+- 2026-12-05 Specify: owner-lens plan review (fresh Sonnet helper, standard) at 50b50cf0a3e7: 1 minor (per-state excuse broader than owner wording; J1/J1-F2 text conflict); fixed, re-review at 70b236211c55 none found. `wf check --needed` 26 run, 0 non-zero, `dirty: false`. Next: owner plan approval.
 
 ## Problems
 
@@ -68,3 +70,4 @@
 | 2026-11-27 | build | qa | standard | subagent (self) | not reported | 1 |
 | 2026-11-27 | verify | reviewer | standard | subagent (self) | not reported | 3 |
 | 2026-11-27 | verify | reviewer | standard | subagent (self) | not reported | 1 |
+| 2026-12-05 | specify | reviewer | standard | subagent (Sonnet; no earlier rule matched) | 142678 | 1 |

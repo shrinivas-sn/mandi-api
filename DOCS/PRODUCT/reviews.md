@@ -15,6 +15,8 @@
 | security | c0658a4e54b7 | none found | none | closed |
 | reliability | c0658a4e54b7 | none found | none | closed |
 | owner | c0658a4e54b7 | none found | none | closed |
+| owner | 50b50cf0a3e7 | J1: J1 text and J1-F2 still said zero-saved runs exit 1, conflicting with the freshness-alert exception; per-state excuse was broader than the owner's "every state returns 0 rows" (fixed: excuse needs every state empty; J1, J1-F2, freshness-alert aligned) | minor | closed |
+| owner | 70b236211c55 | none found | none | closed |
 
 ## Findings
 

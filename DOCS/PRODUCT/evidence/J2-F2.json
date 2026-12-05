@@ -1,12 +1,12 @@
 {
   "id": "J2-F2",
   "exit": 0,
-  "at": "2026-12-05T16:26:58.436Z",
-  "ms": 906,
-  "head": "eeeeaeef2f0c83993be1ec493a3cb2d892aab6ea",
+  "at": "2026-12-05T16:35:56.275Z",
+  "ms": 898,
+  "head": "da1f4388bc555b16ea9d220c7954901e024b0250",
   "dirty": false,
   "fingerprint": "268d0bd2c92d17d142811bc6d201175a238c5d8913781fc9f6a0d8fe6ee60d0b",
-  "tail": "TAP version 13\n# Subtest: J2-F2: validates missing or unknown state on /v1/commodities and /v1/markets\nok 1 - J2-F2: validates missing or unknown state on /v1/commodities and /v1/markets\n  ---\n  duration_ms: 638.5006\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 762.2551",
+  "tail": "TAP version 13\n# Subtest: J2-F2: validates missing or unknown state on /v1/commodities and /v1/markets\nok 1 - J2-F2: validates missing or unknown state on /v1/commodities and /v1/markets\n  ---\n  duration_ms: 637.2052\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 752.7402",
   "history": [
     {
       "exit": 1,
@@ -36,6 +36,12 @@
       "exit": 0,
       "at": "2026-12-05T16:26:58.436Z",
       "head": "eeeeaeef2f0c83993be1ec493a3cb2d892aab6ea",
+      "fingerprint": "268d0bd2c92d17d142811bc6d201175a238c5d8913781fc9f6a0d8fe6ee60d0b"
+    },
+    {
+      "exit": 0,
+      "at": "2026-12-05T16:35:56.275Z",
+      "head": "da1f4388bc555b16ea9d220c7954901e024b0250",
       "fingerprint": "268d0bd2c92d17d142811bc6d201175a238c5d8913781fc9f6a0d8fe6ee60d0b"
     }
   ]

@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-05T16:27:36.956Z",
-  "head": "eeeeaeef2f0c83993be1ec493a3cb2d892aab6ea",
+  "at": "2026-12-05T16:36:33.637Z",
+  "head": "da1f4388bc555b16ea9d220c7954901e024b0250",
   "dirty": false,
   "results": [
     {
@@ -112,5 +112,7 @@
       "exit": 0
     }
   ],
-  "carried": []
+  "carried": [
+    "base/dependencies"
+  ]
 }

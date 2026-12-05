@@ -156,10 +156,10 @@
       "count": 3
     },
     "data-pipeline/upstream-change": {
-      "sha256": "7c876322c0762c429ab7154299b2fe919bfdf6030ff6fb10da581a05d33a6aa6",
-      "at": "2026-12-05T16:26:20.704Z",
-      "reason": "owner chose 'Skip if saved (Recommended)': freshness-alert now excuses a late duplicate 0-record run when rows were saved in the last 30 h; helpers.js fake gains select",
-      "count": 4
+      "sha256": "9e850288da52d08030bd00db5fd6db8c316c72552607c9640b2a12c8faf14480",
+      "at": "2026-12-05T16:35:17.481Z",
+      "reason": "owner-lens minor: excuse only when every state is empty (owner's words)",
+      "count": 5
     },
     "data-pipeline/backfill": {
       "sha256": "5fabb9a0971670b5d71fe5044915567c8900f2cbd825f55c456f46b01f740990",
@@ -168,16 +168,16 @@
       "count": 3
     },
     "data-pipeline/freshness-alert": {
-      "sha256": "b199018d5cbf358d3ec4722544e4e1c1ed60b2870f54e497c188049c0be9f40c",
-      "at": "2026-12-05T16:26:20.704Z",
-      "reason": "owner chose 'Skip if saved (Recommended)': freshness-alert now excuses a late duplicate 0-record run when rows were saved in the last 30 h; helpers.js fake gains select",
-      "count": 4
+      "sha256": "cbb4d8a40a7c17550f9048bc95524462ff0f1deac6b8e966da7354424d2a1f68",
+      "at": "2026-12-05T16:35:17.481Z",
+      "reason": "owner-lens minor: excuse only when every state is empty (owner's words)",
+      "count": 5
     },
     "data-pipeline/copy-run": {
-      "sha256": "afe52e90e9b5eb48f228ec2e24c709e43fe69117728c72fa05c331296c2cc4f9",
-      "at": "2026-12-05T16:26:20.704Z",
-      "reason": "owner chose 'Skip if saved (Recommended)': freshness-alert now excuses a late duplicate 0-record run when rows were saved in the last 30 h; helpers.js fake gains select",
-      "count": 4
+      "sha256": "0421fa96c6b4e9426326058dffac2fcf0ebbd048be1f8fc293b2691aa8060fb0",
+      "at": "2026-12-05T16:35:17.481Z",
+      "reason": "owner-lens minor: excuse only when every state is empty (owner's words)",
+      "count": 5
     }
   },
   "approvals": {
