@@ -52,6 +52,7 @@
 - 2026-12-05 Verify: `npm test` 29/29; `wf check --needed` 27/27 exit 0, `dirty: false`. Next: push to `main` (owner go), then reviews and `wf next`.
 - 2026-12-05 lock data-pipeline/freshness-alert, data-pipeline/upstream-change, data-pipeline/copy-run: owner-lens minor: excuse only when every state is empty (owner's words)
 - 2026-12-05 Specify: owner-lens plan review (fresh Sonnet helper, standard) at 50b50cf0a3e7: 1 minor (per-state excuse broader than owner wording; J1/J1-F2 text conflict); fixed, re-review at 70b236211c55 none found. `wf check --needed` 26 run, 0 non-zero, `dirty: false`. Next: owner plan approval.
+- 2026-12-05 lock J1-1, J1-F1, J1-F2, J1-F3, J2-1, J2-F1, J2-F2, J3-1, J3-F1, J3-F2, base/skeleton, base/secrets, base/dependencies, base/errors-visible, base/config-checked, base/data-restore, base/rollback, http-api/contract, http-api/input-validation, http-api/repeat-safe, http-api/health, data-pipeline/rerun-safe, data-pipeline/crash-resume, data-pipeline/upstream-change, data-pipeline/backfill, data-pipeline/freshness-alert, data-pipeline/copy-run: test/helpers.js gained a fake select for the owner-approved late-run excuse (05/12); no test meaning changed except data-pipeline/freshness-alert
 
 ## Problems
 
