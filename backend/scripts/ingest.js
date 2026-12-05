@@ -214,6 +214,28 @@ async function ingestState(state) {
   return { state, fetchedCount, upsertedCount, tableMissingError, error: upsertError };
 }
 
+const RECENT_SAVE_HOURS = 30;
+
+async function savedRecently(state) {
+  const cutoff = new Date(Date.now() - RECENT_SAVE_HOURS * 3600 * 1000).toISOString();
+  try {
+    const { data, error } = await supabase
+      .from('mandi_prices')
+      .select('state')
+      .eq('state', state)
+      .gte('fetched_at', cutoff)
+      .limit(1);
+    if (error) {
+      console.error(`❌ Could not check recent rows for "${state}":`, describeError(error));
+      return false;
+    }
+    return Array.isArray(data) && data.length > 0;
+  } catch (err) {
+    console.error(`❌ Could not check recent rows for "${state}":`, describeError(err));
+    return false;
+  }
+}
+
 async function runIngestion() {
   console.log(`Starting Daily Mandi Price Ingestion at ${new Date().toISOString()}...`);
   const summary = [];
@@ -235,8 +257,24 @@ async function runIngestion() {
   console.log(`========================================`);
   console.table(summary);
 
-  // Fail the run (red in GitHub Actions, email sent) when any state saved nothing or hit an error
-  const failedStates = summary.filter((s) => s.error || s.tableMissingError || !s.upsertedCount);
+  // Fail the run (red in GitHub Actions, email sent) when any state saved nothing or hit an error.
+  // Exception: GitHub can start a scheduled run hours late, after data.gov.in has rolled over to a
+  // new, still-empty day. When every state returned 0 records with no error and each state already
+  // saved rows within RECENT_SAVE_HOURS, the run is excused; a real outage (nothing saved that long)
+  // or one empty state on an otherwise normal day stays red.
+  let failedStates = summary.filter((s) => s.error || s.tableMissingError || !s.upsertedCount);
+  const allEmpty = summary.length === SUPPORTED_STATES.length
+    && summary.every((s) => !s.error && !s.tableMissingError && s.fetchedCount === 0);
+  if (allEmpty) {
+    const stillFailed = [];
+    for (const s of failedStates) {
+      if (!(await savedRecently(s.state))) stillFailed.push(s);
+    }
+    if (stillFailed.length === 0) {
+      console.log(`ℹ️ Every state returned 0 records, but each saved rows in the last ${RECENT_SAVE_HOURS} h (late duplicate run after data.gov.in rolled over); not a failure.`);
+    }
+    failedStates = stillFailed;
+  }
   if (failedStates.length > 0) {
     console.error(`\n❌ ${failedStates.length} of ${SUPPORTED_STATES.length} states saved no records: ${failedStates.map((s) => s.state).join(', ')}`);
     process.exitCode = 1;
