@@ -779,7 +779,7 @@ button {
 
 .site-footer {
   border-top: 1px solid var(--border-subtle);
-  padding: 2rem 0;
+  padding: 1rem 0;
   color: var(--text-secondary);
   font-size: 0.9rem;
 }
@@ -789,7 +789,7 @@ button {
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 1rem 1.5rem;
+  gap: 0.25rem 2rem;
 }
 
 .footer-byline {

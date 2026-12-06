@@ -145,14 +145,6 @@ export default function DocsPage() {
               <code>Base URL: {API_BASE_URL}/v1</code>
             </div>
           </div>
-          <p style={{ color: 'var(--text-muted)', fontSize: '0.82rem', marginTop: '0.75rem' }}>
-            Machine-readable specs:{' '}
-            <a href="/openapi.json">openapi.json</a>
-            {' · '}
-            <a href="/llms.txt">llms.txt</a>
-            {' · '}
-            <a href="/llms-full.txt">llms-full.txt</a>
-          </p>
         </section>
 
         {/* AI Integration Spec Banner */}

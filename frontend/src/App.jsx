@@ -54,14 +54,10 @@ export default function App() {
           </div>
 
           <nav aria-label="Footer navigation" className="footer-nav">
-            <Link to="/docs">Docs</Link>
-            <Link to="/playground">Playground</Link>
-            <Link to="/blog">Blog</Link>
-            <Link to="/about">About &amp; Contact</Link>
-            <Link to="/status">Status</Link>
-            <a href={project.repo} target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="/llms.txt">llms.txt</a>
-            <a href="/openapi.json">OpenAPI</a>
+            <Link to="/about">About &amp; contact</Link>
+            <a href={project.repo} target="_blank" rel="noopener noreferrer">
+              Source on GitHub
+            </a>
           </nav>
         </div>
       </footer>
