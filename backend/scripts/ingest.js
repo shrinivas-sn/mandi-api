@@ -23,6 +23,10 @@ if (RELAY_SECRET && !RELAY_URL) {
 const RESOURCE_ID = '9ef84268-d588-465a-a308-a864a43d0070';
 const BASE_URL = `https://api.data.gov.in/resource/${RESOURCE_ID}`;
 const FETCH_TIMEOUT_MS = 20000;
+// More rows than any state has in a day, so each state comes in one request. data.gov.in does not keep
+// one row order between requests: pages of 100 gave 1,156 of Maharashtra's 1,217 rows.
+const STATE_LIMIT = 10000;
+const UPSERT_BATCH = 500;
 
 function redactSecrets(text) {
   let out = String(text ?? '').replace(/api-key=[^&\s)'"]+/gi, 'api-key=[REDACTED]');
@@ -133,32 +137,21 @@ async function ingestState(state) {
   console.log(`Fetching Mandi prices for state: "${state}"...`);
   console.log(`========================================`);
 
-  const limit = 100;
-  let offset = 0;
-  let totalRecords = 0;
-  let fetchedCount = 0;
   let upsertedCount = 0;
   let tableMissingError = false;
   let upsertError = null;
 
-  do {
-    const { url, options } = buildFetchRequest(state, offset, limit);
-    const data = await fetchWithRetry(url, options);
+  const { url, options } = buildFetchRequest(state, 0, STATE_LIMIT);
+  const data = await fetchWithRetry(url, options);
+  if (!data || !Array.isArray(data.records)) {
+    throw new Error(`Invalid upstream payload for "${state}": missing records array`);
+  }
+  const fetchedCount = data.records.length;
+  const totalRecords = Number(data.total) || 0;
+  console.log(`Total reported records for ${state}: ${totalRecords}`);
 
-    if (!data || !Array.isArray(data.records)) {
-      throw new Error(`Invalid upstream payload for "${state}": missing records array`);
-    }
-
-    if (offset === 0) {
-      totalRecords = data.total || 0;
-      console.log(`Total reported records for ${state}: ${totalRecords}`);
-    }
-
-    const records = data.records;
-    if (records.length === 0) break;
-
-    fetchedCount += records.length;
-
+  for (let i = 0; i < fetchedCount; i += UPSERT_BATCH) {
+    const records = data.records.slice(i, i + UPSERT_BATCH);
     const transformed = records
       .map((r) => ({
         state: cleanText(r.state, state),
@@ -199,11 +192,13 @@ async function ingestState(state) {
         upsertedCount += uniqueBatch.length;
       }
     }
+  }
 
-    offset += limit;
-    // Pacing delay (400ms) between pagination calls to stay under government burst limits
-    await new Promise((resolve) => setTimeout(resolve, 400));
-  } while (offset < totalRecords && !tableMissingError && !upsertError);
+  // data.gov.in serves only the current day, so keep the rows that came, but fail the run.
+  if (!tableMissingError && !upsertError && fetchedCount < totalRecords) {
+    upsertError = `Incomplete data.gov.in answer: ${fetchedCount} of ${totalRecords} rows`;
+    console.error(`❌ ${state}: ${upsertError}`);
+  }
 
   if (fetchedCount === 0) {
     console.warn(`\n⚠️ WARNING: State "${state}" returned 0 records on this ingestion run! Please check spelling on data.gov.in if this persists.\n`);

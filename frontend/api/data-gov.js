@@ -80,10 +80,10 @@ export default async function handler(req, res) {
 
   const offset = Number(offsetRaw);
   const limit = Number(limitRaw);
-  if (limit < 1 || limit > 1000) {
+  if (limit < 1 || limit > 10000) {
     return res.status(400).json({
       success: false,
-      error: { code: 'INVALID_PAGINATION', message: 'Query parameter "limit" must be between 1 and 1000.' },
+      error: { code: 'INVALID_PAGINATION', message: 'Query parameter "limit" must be between 1 and 10000.' },
     });
   }
 

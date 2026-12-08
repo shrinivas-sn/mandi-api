@@ -55,7 +55,7 @@ function buildAllStatesPayload(perStateCount = 1) {
 
 test('J1-1: ingests paginated 5-state records, trims whitespace before defaults, works via Mumbai relay & workflow, and deduplicates', async () => {
   const pagesByState = buildAllStatesPayload(1);
-  // Maharashtra has 102 records across 2 pages plus trailing-space duplicates that must collapse to one row
+  // Maharashtra has 103 records in one request, with trailing-space duplicates that must collapse to one row
   pagesByState.Maharashtra = [
     ...Array.from({ length: 101 }, (_, i) => makeRecord('Maharashtra', i + 1)),
     makeRecord('Maharashtra', 200, {
@@ -89,7 +89,7 @@ test('J1-1: ingests paginated 5-state records, trims whitespace before defaults,
   const mhFetchOffsets = res.fetchCalls
     .filter((c) => c.state === 'Maharashtra')
     .map((c) => c.offset);
-  assert.deepEqual(mhFetchOffsets, [0, 100]);
+  assert.deepEqual(mhFetchOffsets, [0]);
   assert.ok(
     res.fetchCalls.every(
       (c) => c.pathname === '/api/data-gov'

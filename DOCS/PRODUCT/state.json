@@ -7,9 +7,7 @@
     "http-api",
     "data-pipeline"
   ],
-  "skips": {
-    "design": "no visual changes in this backend and ingestion fix"
-  },
+  "skips": {},
   "na": {
     "J1/live/data-gov-in-api": "owner: \"go with your recommended\" (secondary-account Supabase; test remotely without local/test DB)",
     "J1/live/supabase-database": "owner: \"go with your recommended\" (secondary-account Supabase; test remotely without local/test DB)",
@@ -192,14 +190,241 @@
   },
   "job": {
     "kind": "fix",
-    "reason": "fix daily ingestion failing on CI and backend 1000-row truncation bugs",
-    "start": "652c5398f6ba096be1d0f2362cb85e50721b5de2",
-    "at": "2026-11-27T16:53:29.096Z",
-    "plan_at_start": "59bcdbefd6e5adad82a27ad8a5df03809c40af2429b98485dacfe1162797d276"
+    "reason": "Measure air quality and address parser first, then fix what loses rows, test first. (owner on the old job: Park it)",
+    "start": "4bd0d456942d5ce728600747b84ec3cc797befb6",
+    "at": "2026-12-08T02:46:35.905Z",
+    "plan_at_start": "e95b3788c0e5c7d8168cd98fd4e4237a2321cb958e32dec39ad54b45225c44dc"
   },
   "journeys": {
     "J1": "Daily Mandi Price Ingestion",
     "J2": "Query Supported States, Commodities & Markets",
     "J3": "Query Latest Prices & Price History"
+  },
+  "tiny": {
+    "at": "2026-12-08T02:46:05.112Z",
+    "start": "4bd0d456942d5ce728600747b84ec3cc797befb6",
+    "kind": "fix",
+    "commands": {
+      "test": "npm --prefix backend test",
+      "build": null
+    },
+    "baseline": {
+      "test": {
+        "exit": 0,
+        "fail": []
+      },
+      "build": null
+    },
+    "done": null,
+    "escalated": null
+  },
+  "tiny_commands": {
+    "test": "npm --prefix backend test",
+    "build": null
+  },
+  "held": {
+    "version": 1,
+    "size": "small",
+    "size_reason": "bug fix on existing mandi-api ingestion and backend endpoints",
+    "profiles": [
+      "base",
+      "http-api",
+      "data-pipeline"
+    ],
+    "skips": {
+      "design": "no visual changes in this backend and ingestion fix"
+    },
+    "na": {
+      "J1/live/data-gov-in-api": "owner: \"go with your recommended\" (secondary-account Supabase; test remotely without local/test DB)",
+      "J1/live/supabase-database": "owner: \"go with your recommended\" (secondary-account Supabase; test remotely without local/test DB)",
+      "J2/live/supabase-database": "owner: \"go with your recommended\" (secondary-account Supabase; test remotely without local/test DB)",
+      "J3/live/supabase-database": "owner: \"go with your recommended\" (secondary-account Supabase; test remotely without local/test DB)"
+    },
+    "locks": {
+      "J1-1": {
+        "sha256": "4487af95fd8f87896d3f27d20dd79a45d84723edabc5f18b8cc61a82a52956af",
+        "at": "2026-12-05T16:43:44.722Z",
+        "reason": "test/helpers.js gained a fake select for the owner-approved late-run excuse (05/12); no test meaning changed except data-pipeline/freshness-alert",
+        "count": 4
+      },
+      "J1-F1": {
+        "sha256": "5549ca902febc3ce8f2ebd5ad681f59856bdb1a96d122deac39e198af9207dd4",
+        "at": "2026-12-05T16:43:44.722Z",
+        "reason": "test/helpers.js gained a fake select for the owner-approved late-run excuse (05/12); no test meaning changed except data-pipeline/freshness-alert",
+        "count": 4
+      },
+      "J1-F2": {
+        "sha256": "b20d5e5dde05db866e30ebed988981b571c43f2726e702eca5879dba3c169228",
+        "at": "2026-12-05T16:43:44.722Z",
+        "reason": "test/helpers.js gained a fake select for the owner-approved late-run excuse (05/12); no test meaning changed except data-pipeline/freshness-alert",
+        "count": 4
+      },
+      "J1-F3": {
+        "sha256": "2cb5a54ecfbaad1be216c0eaf9178abe622070c276fed1b6ce01a92288490deb",
+        "at": "2026-12-05T16:43:44.722Z",
+        "reason": "test/helpers.js gained a fake select for the owner-approved late-run excuse (05/12); no test meaning changed except data-pipeline/freshness-alert",
+        "count": 4
+      },
+      "J2-1": {
+        "sha256": "6ddcce94bdf3f8002b5c6e32d08112c170e97b840ce8df0404809236df2a349a",
+        "at": "2026-12-05T16:43:44.722Z",
+        "reason": "test/helpers.js gained a fake select for the owner-approved late-run excuse (05/12); no test meaning changed except data-pipeline/freshness-alert",
+        "count": 4
+      },
+      "J2-F1": {
+        "sha256": "111e4b55d620c458f4cd69d7b3178d2b1931a41ca9bfd72e5983b19f69071d1e",
+        "at": "2026-12-05T16:43:44.722Z",
+        "reason": "test/helpers.js gained a fake select for the owner-approved late-run excuse (05/12); no test meaning changed except data-pipeline/freshness-alert",
+        "count": 4
+      },
+      "J2-F2": {
+        "sha256": "268d0bd2c92d17d142811bc6d201175a238c5d8913781fc9f6a0d8fe6ee60d0b",
+        "at": "2026-12-05T16:43:44.722Z",
+        "reason": "test/helpers.js gained a fake select for the owner-approved late-run excuse (05/12); no test meaning changed except data-pipeline/freshness-alert",
+        "count": 4
+      },
+      "J3-1": {
+        "sha256": "cbc36dd33113a138f40daf915322c4bcd93b8587206dc6d0e6f50409f587cc70",
+        "at": "2026-12-05T16:43:44.722Z",
+        "reason": "test/helpers.js gained a fake select for the owner-approved late-run excuse (05/12); no test meaning changed except data-pipeline/freshness-alert",
+        "count": 5
+      },
+      "J3-F1": {
+        "sha256": "9de9537db7dd7f37bb8f47dd9d06e55714e13151ae19e5ad132a0d274188754c",
+        "at": "2026-12-05T16:43:44.722Z",
+        "reason": "test/helpers.js gained a fake select for the owner-approved late-run excuse (05/12); no test meaning changed except data-pipeline/freshness-alert",
+        "count": 4
+      },
+      "J3-F2": {
+        "sha256": "57a8eb9ac907f615625a6d07d23034cac58c216f08cbe13b45de724027e5e1cb",
+        "at": "2026-12-05T16:43:44.722Z",
+        "reason": "test/helpers.js gained a fake select for the owner-approved late-run excuse (05/12); no test meaning changed except data-pipeline/freshness-alert",
+        "count": 4
+      },
+      "base/skeleton": {
+        "sha256": "b9a631cd44fda6faa0e216fb474cf0d5934ce4cc194817c81d7d319d25fbf851",
+        "at": "2026-12-05T16:43:44.722Z",
+        "reason": "test/helpers.js gained a fake select for the owner-approved late-run excuse (05/12); no test meaning changed except data-pipeline/freshness-alert",
+        "count": 4
+      },
+      "base/secrets": {
+        "sha256": "fe41916b88b4f7cd15bfa72cf7bf64702e50b6bd49cb74009ba8b4993b3d984a",
+        "at": "2026-12-05T16:43:44.722Z",
+        "reason": "test/helpers.js gained a fake select for the owner-approved late-run excuse (05/12); no test meaning changed except data-pipeline/freshness-alert",
+        "count": 4
+      },
+      "base/dependencies": {
+        "sha256": "2af96049dba3ccd403533f09d5ad7a37d83e2e18d1601b921e9fe73beb971ea5",
+        "at": "2026-12-05T16:43:44.722Z",
+        "reason": "test/helpers.js gained a fake select for the owner-approved late-run excuse (05/12); no test meaning changed except data-pipeline/freshness-alert",
+        "count": 4
+      },
+      "base/errors-visible": {
+        "sha256": "d7aba818e79fff4193e18128203d05cadde3dc622579649603e8d64fd2267125",
+        "at": "2026-12-05T16:43:44.722Z",
+        "reason": "test/helpers.js gained a fake select for the owner-approved late-run excuse (05/12); no test meaning changed except data-pipeline/freshness-alert",
+        "count": 4
+      },
+      "base/config-checked": {
+        "sha256": "99590bcc1727174629f3361916f7e27b86a52273e463e0c2d1cbf82dd80ba81f",
+        "at": "2026-12-05T16:43:44.722Z",
+        "reason": "test/helpers.js gained a fake select for the owner-approved late-run excuse (05/12); no test meaning changed except data-pipeline/freshness-alert",
+        "count": 4
+      },
+      "base/data-restore": {
+        "sha256": "670e3aaf354c62f872827e28d5340ea1dafa45c176a9d3683dedcc0f51616a5d",
+        "at": "2026-12-05T16:43:44.722Z",
+        "reason": "test/helpers.js gained a fake select for the owner-approved late-run excuse (05/12); no test meaning changed except data-pipeline/freshness-alert",
+        "count": 4
+      },
+      "base/rollback": {
+        "sha256": "137cd06f39db765d16c43dbff9828a874583bdfb16ecfd2ffe2064fe5a92c893",
+        "at": "2026-12-05T16:43:44.722Z",
+        "reason": "test/helpers.js gained a fake select for the owner-approved late-run excuse (05/12); no test meaning changed except data-pipeline/freshness-alert",
+        "count": 4
+      },
+      "http-api/contract": {
+        "sha256": "e687a05edca167f6572e53e21d4e6f09c593abee22a2469f8f1cc52e6898c934",
+        "at": "2026-12-05T16:43:44.722Z",
+        "reason": "test/helpers.js gained a fake select for the owner-approved late-run excuse (05/12); no test meaning changed except data-pipeline/freshness-alert",
+        "count": 4
+      },
+      "http-api/input-validation": {
+        "sha256": "afc9ce353b8b2215ce3f8ed056b4165949e3fc63c94444940f18cdef691040e1",
+        "at": "2026-12-05T16:43:44.722Z",
+        "reason": "test/helpers.js gained a fake select for the owner-approved late-run excuse (05/12); no test meaning changed except data-pipeline/freshness-alert",
+        "count": 4
+      },
+      "http-api/repeat-safe": {
+        "sha256": "4a6e8912c5cb6bb99453a890dddf2200679523893d9feedcd4ea92bdcdc494e6",
+        "at": "2026-12-05T16:43:44.722Z",
+        "reason": "test/helpers.js gained a fake select for the owner-approved late-run excuse (05/12); no test meaning changed except data-pipeline/freshness-alert",
+        "count": 4
+      },
+      "http-api/health": {
+        "sha256": "5947409ca5cc6882b8c53fd9c64d646fe9cb70db4f5c7e5957a1ea6d3590c3b6",
+        "at": "2026-12-05T16:43:44.722Z",
+        "reason": "test/helpers.js gained a fake select for the owner-approved late-run excuse (05/12); no test meaning changed except data-pipeline/freshness-alert",
+        "count": 4
+      },
+      "data-pipeline/rerun-safe": {
+        "sha256": "d47bbf03e73576a870782c0e9d05ca7a74ea473150303aec6066c848ad4ae856",
+        "at": "2026-12-05T16:43:44.722Z",
+        "reason": "test/helpers.js gained a fake select for the owner-approved late-run excuse (05/12); no test meaning changed except data-pipeline/freshness-alert",
+        "count": 4
+      },
+      "data-pipeline/crash-resume": {
+        "sha256": "6b6b007b7e929fedc95f4931ab7c5b581282e120b75a27540f70816fc7b67444",
+        "at": "2026-12-05T16:43:44.722Z",
+        "reason": "test/helpers.js gained a fake select for the owner-approved late-run excuse (05/12); no test meaning changed except data-pipeline/freshness-alert",
+        "count": 4
+      },
+      "data-pipeline/upstream-change": {
+        "sha256": "9e850288da52d08030bd00db5fd6db8c316c72552607c9640b2a12c8faf14480",
+        "at": "2026-12-05T16:43:44.722Z",
+        "reason": "test/helpers.js gained a fake select for the owner-approved late-run excuse (05/12); no test meaning changed except data-pipeline/freshness-alert",
+        "count": 6
+      },
+      "data-pipeline/backfill": {
+        "sha256": "8c03c8b32e6c6022096f4d367c70ebd75e292256793de1da506c3b20a5d9b184",
+        "at": "2026-12-05T16:43:44.722Z",
+        "reason": "test/helpers.js gained a fake select for the owner-approved late-run excuse (05/12); no test meaning changed except data-pipeline/freshness-alert",
+        "count": 4
+      },
+      "data-pipeline/freshness-alert": {
+        "sha256": "cbb4d8a40a7c17550f9048bc95524462ff0f1deac6b8e966da7354424d2a1f68",
+        "at": "2026-12-05T16:43:44.722Z",
+        "reason": "test/helpers.js gained a fake select for the owner-approved late-run excuse (05/12); no test meaning changed except data-pipeline/freshness-alert",
+        "count": 6
+      },
+      "data-pipeline/copy-run": {
+        "sha256": "0421fa96c6b4e9426326058dffac2fcf0ebbd048be1f8fc293b2691aa8060fb0",
+        "at": "2026-12-05T16:43:44.722Z",
+        "reason": "test/helpers.js gained a fake select for the owner-approved late-run excuse (05/12); no test meaning changed except data-pipeline/freshness-alert",
+        "count": 6
+      }
+    },
+    "approvals": {
+      "plan": {
+        "hash": "70b236211c559d3626e4f5cd0d9c6e7dcbcd97bce215ba4cbb5a56461e5f7ad8",
+        "at": "2026-12-05T16:43:08.153Z",
+        "by": "owner",
+        "words": "Approve (Recommended)"
+      },
+      "design": null,
+      "result": null
+    },
+    "job": {
+      "kind": "fix",
+      "reason": "fix daily ingestion failing on CI and backend 1000-row truncation bugs",
+      "start": "652c5398f6ba096be1d0f2362cb85e50721b5de2",
+      "at": "2026-11-27T16:53:29.096Z",
+      "plan_at_start": "59bcdbefd6e5adad82a27ad8a5df03809c40af2429b98485dacfe1162797d276"
+    },
+    "journeys": {
+      "J1": "Daily Mandi Price Ingestion",
+      "J2": "Query Supported States, Commodities & Markets",
+      "J3": "Query Latest Prices & Price History"
+    }
   }
 }
