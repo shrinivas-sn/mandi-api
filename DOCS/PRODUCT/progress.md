@@ -56,7 +56,7 @@
 - 2026-12-05 Build: owner approved plan ("Approve (Recommended)"). Reproduction: pre-fix ingest.js (a355530; its message wrongly says restore) → `wf check data-pipeline/freshness-alert` exit 1; fix restored → `wf check --needed` 14 run, 0 non-zero, `dirty: false`. `wf next` still lists 27 "never failed on the unfixed code" reasons: same tooling issue as Problem 2 (open, owner/accept).
 - 2026-12-08 job fix: Measure air quality and address parser first, then fix what loses rows, test first. (owner on the old job: Park it); cleared skips: design (no visual changes in this backend and ingestion fix)
 - 2026-12-08 tiny fix: Measure air quality and address parser first, then fix what loses rows, test first. (owner on the old job: Park it) (parks the open fix job at build; baseline: test exit 0, 0 failing lines; build none)
-- 2026-12-08 tiny fix: on the old code `node --test test/whole-state.test.js test/ingest.test.js` → 4 fail (3 new tests, and J1-1 after its offsets line changed from [0, 100] to [0]: two pages was the bug). The parked job must re-lock the checks that use `backend/test/ingest.test.js`.
+- 2026-12-08 tiny fix: on the old code `node --test test/ingest.test.js` → 4 fail (3 new tests, and J1-1 after its offsets line changed from [0, 100] to [0]: two pages was the bug). The parked job must re-lock the checks that use `backend/test/ingest.test.js`.
 
 ## Problems
 
