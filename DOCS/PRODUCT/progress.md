@@ -57,6 +57,8 @@
 - 2026-12-08 job fix: Measure air quality and address parser first, then fix what loses rows, test first. (owner on the old job: Park it); cleared skips: design (no visual changes in this backend and ingestion fix)
 - 2026-12-08 tiny fix: Measure air quality and address parser first, then fix what loses rows, test first. (owner on the old job: Park it) (parks the open fix job at build; baseline: test exit 0, 0 failing lines; build none)
 - 2026-12-08 tiny fix: on the old code `node --test test/ingest.test.js` → 4 fail (3 new tests, and J1-1 after its offsets line changed from [0, 100] to [0]: two pages was the bug). The parked job must re-lock the checks that use `backend/test/ingest.test.js`.
+- 2026-12-08 tiny done: 3 files, 49 lines, 2.9 min (first commit after 2.5 min), tests pass, owner questions before the first edit 1
+- 2026-12-08 the parked fix job is back at build
 
 ## Problems
 
