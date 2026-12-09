@@ -33,7 +33,20 @@ jobs:
           cd backend
           npm ci
 
+      # GitHub sometimes starts scheduled runs many hours late. data.gov.in serves only the current
+      # IST day, so a run after midnight IST sees a near-empty new day and fails on zero-row states.
+      # The evening timer (cron-job.org -> workflow_dispatch) already captured the day; skip quietly.
+      - name: Skip late scheduled run
+        if: github.event_name == 'schedule'
+        run: |
+          h=$(TZ=Asia/Kolkata date +%-H)
+          if [ "$h" -lt 20 ]; then
+            echo "::notice::Scheduled run started at ${h}h IST, outside the 20:00-23:59 IST window; skipping."
+            echo "SKIP_INGEST=1" >> "$GITHUB_ENV"
+          fi
+
       - name: Execute Daily Ingestion Script
+        if: env.SKIP_INGEST != '1'
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
