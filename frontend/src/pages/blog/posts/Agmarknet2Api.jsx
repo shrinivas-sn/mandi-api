@@ -17,6 +17,17 @@ export default function Agmarknet2Api() {
         keyless API is another route.
       </p>
 
+      <h2>Where is the Agmarknet 2.0 portal?</h2>
+      <p>
+        The official Agmarknet 2.0 portal runs at{' '}
+        <a href="https://agmarknet.gov.in/" target="_blank" rel="noopener noreferrer">
+          agmarknet.gov.in
+        </a>{' '}
+        (checked live on 12 December 2026), operated by the Directorate of Marketing &amp; Inspection
+        (DMI), Department of Agriculture &amp; Farmers Welfare, Government of India, alongside the
+        Agmarknet 2.0 mobile app for price and arrival reports.
+      </p>
+
       <h2>What changed in Agmarknet 2.0?</h2>
       <p>
         India's Ministry of Agriculture and Farmers Welfare said the portal was technologically

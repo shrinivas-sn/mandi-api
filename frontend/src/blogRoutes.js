@@ -42,8 +42,8 @@ export const BLOG_POSTS = [
   },
   {
     path: '/blog/agmarknet-2-api',
-    title: 'Agmarknet 2.0 API: What Developers Can Use',
-    description: 'What Agmarknet 2.0 changed, what public API documentation exists, and the supported ways to request Indian mandi prices.',
+    title: 'Agmarknet 2.0: What Changed and How to Get Its Prices',
+    description: 'Agmarknet 2.0 is the Ministry of Agriculture’s upgraded mandi portal at agmarknet.gov.in. What changed, API status, and supported ways to get Indian mandi prices.',
     date: '2026-10-14',
     changefreq: 'monthly',
     priority: '0.6'
