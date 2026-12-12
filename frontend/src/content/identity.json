@@ -67,5 +67,122 @@
       "states outside Maharashtra, Uttar Pradesh, Punjab, Madhya Pradesh, and Karnataka",
       "live intraday auction ticks"
     ]
-  }
+  },
+  "portfolio": [
+    {
+      "name": "GST HSN/SAC Classification API",
+      "portal": "https://gst-hsn-sac-api.vercel.app",
+      "oneLiner": "Free, keyless REST API for exploring a community-maintained Indian HSN/SAC classification dataset without tax rates."
+    },
+    {
+      "name": "India Air Quality API",
+      "portal": "https://india-air-quality-api.vercel.app",
+      "oneLiner": "Free, keyless REST API for CPCB/SPCB continuous air quality stations in India with computed National AQI and hourly history."
+    },
+    {
+      "name": "India Census 2011 Demographics API",
+      "portal": "https://india-census-2011-api.vercel.app",
+      "oneLiner": "Free, keyless REST API for India Census 2011 Primary Census Abstract (PCA) demographics across 35 States/UTs and 640 Districts (Total, Rural, Urban)"
+    },
+    {
+      "name": "India Criminal Law Crosswalk API",
+      "portal": "https://india-criminal-law-crosswalk-api.vercel.app",
+      "oneLiner": "Free, keyless REST API providing bidirectional section crosswalks across IPC 1860 <-> BNS 2023, CrPC 1973 <-> BNSS 2023, and IEA 1872 <-> BSA 2023 from…"
+    },
+    {
+      "name": "India Disaster Alerts API",
+      "portal": "https://india-disaster-alerts-api.vercel.app",
+      "oneLiner": "Free, keyless JSON and GeoJSON REST API for official NDMA SACHET CAP 1.2 disaster and weather alerts across India."
+    },
+    {
+      "name": "India Drug Ceiling Prices (NPPA) API",
+      "portal": "https://india-nppa-api.vercel.app",
+      "oneLiner": "Free, keyless REST API for India's NPPA Therapeutic Category Wise Drug Ceiling Prices (Anti-Cancer, Cardio, Anti-Diabetes, Anti-HIV, Anti-TB)"
+    },
+    {
+      "name": "India EV Charging Station Directory API",
+      "portal": "https://ev-charging-stations-api.vercel.app",
+      "oneLiner": "Keyless REST API for India's public EV charging stations from the Bureau of Energy Efficiency list: radius search, per-gun power, connector and vehicle…"
+    },
+    {
+      "name": "India FSSAI Additives API",
+      "portal": "https://india-fssai-additives-api.vercel.app",
+      "oneLiner": "Free, keyless REST API for India's FSSAI Food Category System (1.0-16.0), permitted INS food additives, Annexure-1 groups, and GMP limits"
+    },
+    {
+      "name": "India GI Tags API",
+      "portal": "https://india-gi-tags-api.vercel.app",
+      "oneLiner": "Free, keyless REST API for India's officially registered Geographical Indications (GIs) from IP India"
+    },
+    {
+      "name": "India ISRO Launch & Spacecraft API",
+      "portal": "https://india-isro-missions-api.vercel.app",
+      "oneLiner": "Free, keyless REST API for ISRO launch missions, launch vehicles, and spacecraft catalog from isro.gov.in."
+    },
+    {
+      "name": "India LGD Index API",
+      "portal": "https://india-lgd-index-api.vercel.app",
+      "oneLiner": "LGD India Administrative Hierarchy API - states, districts, sub-districts, blocks with official LGD codes"
+    },
+    {
+      "name": "India National Qualifications Register (NSQF) API",
+      "portal": "https://india-nsqf-api.vercel.app",
+      "oneLiner": "Free, keyless REST API over about 2,800 NCVET National Skills Qualifications Framework (NSQF) qualifications from nqr.gov.in."
+    },
+    {
+      "name": "India NIC-2025 API",
+      "portal": "https://india-nic-2025-api.vercel.app",
+      "oneLiner": "Free, keyless REST API for India's NIC-2025 (6-digit Sub-Classes), NIC-2008 hierarchy, and MoSPI's 4-digit concordance crosswalk"
+    },
+    {
+      "name": "India Petroleum API",
+      "portal": "https://india-petroleum-api.vercel.app",
+      "oneLiner": "Free, keyless REST API for official daily petrol and diesel retail prices in Delhi, Mumbai, Chennai and Kolkata since 16 June 2017 and monthly PPAC petroleum…"
+    },
+    {
+      "name": "India Protected Areas & Wildlife Directory API",
+      "portal": "https://india-protected-areas-api.vercel.app",
+      "oneLiner": "Free, keyless REST API for India's National Parks and Wildlife Sanctuaries (PM GatiShakti / MoEFCC via Bharatlas, CC0-1.0)"
+    },
+    {
+      "name": "India Protected Monuments API",
+      "portal": "https://india-monuments-api.vercel.app",
+      "oneLiner": "Free, keyless REST API over Wikidata's ASI Monument ID (P1371) records by state, district, protection type, and coordinates."
+    },
+    {
+      "name": "India Public Holidays",
+      "portal": "https://calendar-api-web.vercel.app",
+      "oneLiner": "Free, open-source Indian Holiday Calendar REST API for Central & 36 State/UT gazetted holidays."
+    },
+    {
+      "name": "India Railway Station Directory API",
+      "portal": "https://india-railway-stations-api.vercel.app",
+      "oneLiner": "Free, keyless REST API serving Indian railway station codes, names, zones, states, and coordinates."
+    },
+    {
+      "name": "India RTO Directory & Vehicle Registration API",
+      "portal": "https://rto-directory-api.vercel.app",
+      "oneLiner": "Free, keyless REST API for India's Regional Transport Office (RTO) directory and vehicle registration plate parser (MoRTH Parivahan Analytics)"
+    },
+    {
+      "name": "India Supreme Court Judgments API",
+      "portal": "https://india-supreme-court-judgments-api.vercel.app",
+      "oneLiner": "Free, keyless REST API for Indian Supreme Court judgment metadata (1950–2025+) with links to official judgment PDFs."
+    },
+    {
+      "name": "Indian Address Parser API",
+      "portal": "https://indian-address-parser-api.vercel.app",
+      "oneLiner": "Free, keyless REST API for parsing free-text Indian postal addresses and validating PIN codes, districts, states, and delivery status."
+    },
+    {
+      "name": "Indian Minimum Support Price (MSP) & Crop Benchmark API",
+      "portal": "https://msp-benchmarks-api.vercel.app",
+      "oneLiner": "Free, keyless REST API for Indian agricultural Minimum Support Prices (MSP) and CACP cost of production benchmarks (2010–2026/27)."
+    },
+    {
+      "name": "NLEM 2022 Essential Medicines API",
+      "portal": "https://india-nlem-2022-api.vercel.app",
+      "oneLiner": "Free, keyless REST API for India's National List of Essential Medicines (NLEM 2022, S.O."
+    }
+  ]
 }
