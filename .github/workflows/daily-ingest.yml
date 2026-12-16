@@ -6,6 +6,7 @@ on:
     # Two same-day slots ensure daily capture before data.gov.in rolls over; ingest upsert is idempotent.
     - cron: '17 15 * * *' # 15:17 UTC (20:47 IST)
     - cron: '43 17 * * *' # 17:43 UTC (23:13 IST) backup
+    - cron: '35 18 * * *' # 18:35 UTC (00:05 IST) last run for the day that just ended
   workflow_dispatch: {}
 
 concurrency:
@@ -40,7 +41,11 @@ jobs:
         if: github.event_name == 'schedule'
         run: |
           h=$(TZ=Asia/Kolkata date +%-H)
-          if [ "$h" -lt 20 ]; then
+          if [ "$h" -eq 0 ] && [ "${{ github.event.schedule }}" = "35 18 * * *" ]; then
+            INGEST_DATE=$(TZ=Asia/Kolkata date -d 'yesterday' +%F)
+            echo "INGEST_DATE=$INGEST_DATE" >> "$GITHUB_ENV"
+            echo "::notice::00:05 IST last run; ingesting previous IST day ($INGEST_DATE)."
+          elif [ "$h" -lt 20 ]; then
             echo "::notice::Scheduled run started at ${h}h IST, outside the 20:00-23:59 IST window; skipping."
             echo "SKIP_INGEST=1" >> "$GITHUB_ENV"
           fi

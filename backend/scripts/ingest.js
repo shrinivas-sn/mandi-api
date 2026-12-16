@@ -3,21 +3,38 @@ const { supabase } = require('../src/db');
 const { SUPPORTED_STATES } = require('./states.config');
 
 const API_KEY = (process.env.DATA_GOV_API_KEY || '').trim();
-if (!API_KEY) {
-  console.error('FATAL: DATA_GOV_API_KEY environment variable is missing.');
-  process.exit(1);
-}
-
 const RELAY_URL = (process.env.DATA_GOV_RELAY_URL || '').trim();
 const RELAY_SECRET = (process.env.INGEST_RELAY_SECRET || '').trim();
 
-if (RELAY_URL && !RELAY_SECRET) {
-  console.error('FATAL: INGEST_RELAY_SECRET environment variable is required when DATA_GOV_RELAY_URL is set.');
-  process.exit(1);
+function validateEnv() {
+  if (!API_KEY) {
+    console.error('FATAL: DATA_GOV_API_KEY environment variable is missing.');
+    process.exit(1);
+  }
+  if (RELAY_URL && !RELAY_SECRET) {
+    console.error('FATAL: INGEST_RELAY_SECRET environment variable is required when DATA_GOV_RELAY_URL is set.');
+    process.exit(1);
+  }
+  if (RELAY_SECRET && !RELAY_URL) {
+    console.error('FATAL: DATA_GOV_RELAY_URL environment variable is required when INGEST_RELAY_SECRET is set.');
+    process.exit(1);
+  }
 }
-if (RELAY_SECRET && !RELAY_URL) {
-  console.error('FATAL: DATA_GOV_RELAY_URL environment variable is required when INGEST_RELAY_SECRET is set.');
-  process.exit(1);
+
+function resolveIngestDate(env = process.env, now = new Date()) {
+  const explicit = typeof env.INGEST_DATE === 'string' ? env.INGEST_DATE.trim() : '';
+  if (explicit) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(explicit)) {
+      throw new Error(`Invalid INGEST_DATE "${explicit}"; expected YYYY-MM-DD`);
+    }
+    return explicit;
+  }
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(now);
 }
 
 const RESOURCE_ID = '9ef84268-d588-465a-a308-a864a43d0070';
@@ -232,7 +249,10 @@ async function savedRecently(state) {
 }
 
 async function runIngestion() {
+  validateEnv();
+  const ingestDate = resolveIngestDate();
   console.log(`Starting Daily Mandi Price Ingestion at ${new Date().toISOString()}...`);
+  console.log(`Target ingest date (IST): ${ingestDate}`);
   const summary = [];
 
   for (const state of SUPPORTED_STATES) {
@@ -276,4 +296,8 @@ async function runIngestion() {
   }
 }
 
-runIngestion();
+if (require.main === module) {
+  runIngestion();
+}
+
+module.exports = { resolveIngestDate };

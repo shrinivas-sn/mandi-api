@@ -2,6 +2,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { spawnSync } = require('child_process');
 const { pathToFileURL } = require('url');
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -443,4 +444,40 @@ test('the relay passes on a limit of 10000 and refuses more', async () => {
     if (realSecret === undefined) delete process.env.INGEST_RELAY_SECRET;
     else process.env.INGEST_RELAY_SECRET = realSecret;
   }
+});
+
+test('ingest uses INGEST_DATE when set', () => {
+  const prev = process.env.INGEST_DATE;
+  process.env.INGEST_DATE = '2026-12-11';
+  try {
+    const probe = spawnSync(
+      process.execPath,
+      ['-e', "const { resolveIngestDate } = require('./scripts/ingest'); console.log(resolveIngestDate());"],
+      { cwd: path.join(REPO_ROOT, 'backend'), encoding: 'utf8', env: { ...process.env } }
+    );
+    assert.equal(probe.status, 0, probe.stderr);
+    assert.equal(probe.stdout.trim(), '2026-12-11');
+
+    const res = runIngestBoundary({ pagesByState: buildAllStatesPayload(1) });
+    assert.equal(res.exitCode, 0, res.stderr);
+    assert.match(res.stdout, /Target ingest date \(IST\): 2026-12-11/);
+  } finally {
+    if (prev === undefined) delete process.env.INGEST_DATE;
+    else process.env.INGEST_DATE = prev;
+  }
+});
+
+test('ingest defaults to today in IST', () => {
+  const env = { ...process.env };
+  delete env.INGEST_DATE;
+  const probe = spawnSync(
+    process.execPath,
+    [
+      '-e',
+      "const { resolveIngestDate } = require('./scripts/ingest'); console.log(resolveIngestDate({}, new Date('2026-12-15T18:35:00Z')), resolveIngestDate({}, new Date('2026-12-15T18:25:00Z')));",
+    ],
+    { cwd: path.join(REPO_ROOT, 'backend'), encoding: 'utf8', env }
+  );
+  assert.equal(probe.status, 0, probe.stderr);
+  assert.equal(probe.stdout.trim(), '2026-12-16 2026-12-15');
 });
