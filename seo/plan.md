@@ -26,3 +26,18 @@ Console or Bing CSV in `seo/data/` yet, so no row has a number.
 | mandi price today `<state>` / apmc price list today karnataka — consumer pages with today's prices per covered state. Allowed only if each page shows its own state's live data; head terms with heavy competition, and the site has no custom domain | autocomplete, 05/10/2026: "mandi prices today", "mandi price karnataka", "apmc price list today karnataka", "mandi bhav today" | Approved 05/10/2026. Condition: each page shows its own state's live data |
 
 Approved by: owner, 17/10/2026
+
+## Proposed 12/12/2026 (not yet approved; rows above stay approved as they are)
+
+Evidence: Search Console, 90 days to 10/12/2026 (`seo/data/google/2026-12-10/`): 402 clicks, 5,034 impressions in 90 days (best portal). Executed through `E:/OSC/DOCS/PLAN-api-seo.md`.
+
+| Page — search | Intent | Evidence | What to change (spec) | Owner decision |
+|---|---|---|---|---|
+| `/blog/agmarknet-2-api (retitle)` — agmarknet 2.0 (variants: agmarknet 2.0 portal, agmarknet 2.0 api, agmark 2.0) | learn | GSC: "agmarknet 2.0" 257 impressions, 0 clicks, position 6.33; "agmark 2.0" 53 impressions, 0 clicks, position 6.4; page 22 clicks / 1,107 impressions (2.0%). AC: "agmarknet 2.0 portal", "agmarknet 2.0 login", "agmarknet 2.0 go-live date" | Searchers want the portal itself. Change the title from "Agmarknet 2.0 API: What Developers Can Use" to "Agmarknet 2.0: What Changed and How to Get Its Prices" and the description to open with what Agmarknet 2.0 is and where the official portal is. Add one short section near the top: "Where is the Agmarknet 2.0 portal?" with the official link, read live that day. Source: `frontend/src/blogRoutes.js` (search text `Agmarknet 2.0 API: What Developers Can Use`). | pending |
+| `/blog/agmarknet-api-alternative (keep)` — agmarknet api key (already targeted) | compare | GSC: "agmarknet api key" 87 impressions, 6 clicks, position 6.01; "agmarknet api" 65 impressions, 9 clicks, position 8.05 | No change. Title already says "Agmarknet API Key". Re-check at the next review. | pending |
+
+Data:
+- `seo/data/google/2026-09-11/Pages.csv`
+- `seo/data/google/2026-09-11/Queries.csv`
+- `seo/data/google/2026-12-10/Pages.csv`
+- `seo/data/google/2026-12-10/Queries.csv`
