@@ -1,3 +1,4 @@
+import RelatedApis from './components/RelatedApis';
 import React from 'react';
 import { Routes, Route, Link } from 'react-router-dom';
 import Navbar from './components/Navbar';
@@ -39,6 +40,7 @@ export default function App() {
         </Routes>
       </main>
 
+      <RelatedApis />
       <footer className="site-footer">
         <div className="container footer-grid">
           <div>
