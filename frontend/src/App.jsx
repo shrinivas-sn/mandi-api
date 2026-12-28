@@ -1,3 +1,4 @@
+import Credit from './components/Credit';
 import RelatedApis from './components/RelatedApis';
 import React from 'react';
 import { Routes, Route, Link } from 'react-router-dom';
@@ -40,6 +41,7 @@ export default function App() {
         </Routes>
       </main>
 
+      <Credit />
       <RelatedApis />
       <footer className="site-footer">
         <div className="container footer-grid">

@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "postbuild": "node scripts/prerender.js && node scripts/verify-seo.mjs --dist dist",
+    "postbuild": "node scripts/prerender.js && node scripts/verify-seo.mjs --dist dist && node scripts/credit.mjs",
     "preview": "vite preview",
     "test": "node --test scripts/*.test.mjs",
     "test:build": "node --test scripts/after-build/*.test.mjs"
