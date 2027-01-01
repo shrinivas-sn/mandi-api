@@ -8,6 +8,7 @@ const { getCommodities } = require('./controllers/commodities');
 const { getMarkets } = require('./controllers/markets');
 const { getPrices, getPriceHistory } = require('./controllers/prices');
 const { sendError } = require('./validators');
+const { answerCache } = require('./cache');
 
 /**
  * Create the Express application with optional injected Supabase client for testing.
@@ -34,6 +35,7 @@ function createApp({ supabaseClient } = {}) {
   });
 
   app.use('/v1', apiLimiter);
+  app.use('/v1', answerCache());
 
   // Health Check
   app.get('/health', (req, res) => {

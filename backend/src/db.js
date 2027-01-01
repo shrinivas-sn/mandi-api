@@ -19,29 +19,31 @@ const supabase = createClient(
 /**
  * Paginates PostgREST/Supabase reads past the 1,000-row server cap using
  * deterministic `.order('id')` tiebreakers and an explicit row ceiling.
+ * After a full first page the rest are asked for several at a time: one after
+ * another, a large state took over ten seconds.
  */
-async function fetchAllRows(buildQuery, { maxRows = MAX_PAGINATION_ROWS, pageSize = PAGE_SIZE } = {}) {
-  const rows = [];
-  let offset = 0;
-
-  while (rows.length < maxRows) {
-    const remaining = maxRows - rows.length;
-    const step = Math.min(pageSize, remaining);
+async function fetchAllRows(buildQuery, { maxRows = MAX_PAGINATION_ROWS, pageSize = PAGE_SIZE, parallel = 8 } = {}) {
+  const page = async (offset) => {
+    const step = Math.min(pageSize, maxRows - offset);
     const { data, error } = await buildQuery()
       .order('id', { ascending: true })
       .range(offset, offset + step - 1);
+    return { step, error, chunk: Array.isArray(data) ? data : [] };
+  };
 
-    if (error) {
-      return { data: null, error, truncated: false };
+  const rows = [];
+  let offset = 0;
+  while (offset < maxRows) {
+    const offsets = [];
+    for (let i = 0; i < (offset === 0 ? 1 : parallel) && offset + i * pageSize < maxRows; i += 1) {
+      offsets.push(offset + i * pageSize);
     }
-
-    const chunk = Array.isArray(data) ? data : [];
-    rows.push(...chunk);
-
-    if (chunk.length < step) {
-      return { data: rows, error: null, truncated: false };
+    for (const { step, error, chunk } of await Promise.all(offsets.map(page))) {
+      if (error) return { data: null, error, truncated: false };
+      rows.push(...chunk);
+      if (chunk.length < step) return { data: rows, error: null, truncated: false };
     }
-    offset += chunk.length;
+    offset += offsets.length * pageSize;
   }
 
   return { data: rows.slice(0, maxRows), error: null, truncated: true };
