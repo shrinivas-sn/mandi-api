@@ -8,7 +8,7 @@ export const ROUTES = [
     navLabel: 'Overview',
     navEnd: true,
     title: 'Mandi Price API — Free Daily Agmarknet Prices for India',
-    description: 'Free, open, keyless REST API for daily Indian mandi (wholesale market) crop prices across Maharashtra, Uttar Pradesh, Punjab, Madhya Pradesh, and Karnataka. Sourced from data.gov.in.',
+    description: 'Free, keyless REST API for daily Indian mandi crop prices in Maharashtra, Uttar Pradesh, Punjab, Madhya Pradesh and Karnataka. Sourced from data.gov.in.',
     changefreq: 'daily',
     priority: '1.0'
   },
